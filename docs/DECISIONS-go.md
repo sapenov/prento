@@ -25,3 +25,9 @@ Record each substantive decision, alternatives and rationale as the work proceed
 **Decision:** Draft and audit source-referenced specs before Go implementation; preserve evidence and run required local gates before any push. Default to the requested `feat/go-port` draft PR only when gates pass.
 
 **Alternatives:** Push an incomplete port or use historical published results as a fresh comparison. Neither would satisfy the requested validation. An unavailable tool or failed gate is recorded with exact commands and is not represented as passing.
+
+## D5 — Verify wire bytes using production C++ code
+
+**Decision:** A test-only fixture calls the existing C++ encoder and socket decoder; Go tests exchange bytes in both directions. The C++ fixture is compiled explicitly by `make go-wire-interop`. The Go package uses only the standard library.
+
+**Alternatives:** Hard-code Go-only golden bytes or replace C++ framing with test code. A shared independent constant alone cannot show that both production implementations agree. The fixture adds no C++ runtime behavior.

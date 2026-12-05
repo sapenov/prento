@@ -36,3 +36,18 @@ qa-bundle:
 	python3 scripts/bundle.py --results results/2026-11-04-qa --results results/2026-11-04-container --output dist/prento-qa.zip
 clean:
 	rm -rf build
+
+# Go wire-layer targets; further port and comparison targets arrive by milestone.
+GO ?= go
+.PHONY: go-build go-test go-race go-fuzz-smoke go-wire-interop
+go-build:
+	cd go && $(GO) build ./...
+go-test:
+	cd go && $(GO) test ./...
+go-race:
+	cd go && $(GO) test -race ./...
+go-fuzz-smoke:
+	cd go && $(GO) test ./internal/wire -run=^$$ -fuzz=FuzzDecode -fuzztime=30s -parallel=2
+go-wire-interop: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/fixtures/wire_fixture.cpp -o build/wire-fixture
+	cd go && PRENTO_CPP_WIRE_FIXTURE=$(CURDIR)/build/wire-fixture $(GO) test ./internal/wire -run TestCPPInterop -count=1

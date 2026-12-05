@@ -32,3 +32,7 @@ The suite contains 18 core checks and 27 Python tests. The three-service Compose
 The experiment does not establish a production tail SLO, durable completion, exactly-once delivery or multi-node scale. Sink pauses act at batch entry, batches are non-preemptive and producer-local FIFO blocking remains. Kubernetes deployment, actual Homa, telemetry adapters and producer-priority optimizations have not been measured here.
 
 See the [coverage notes](../qa/REVIEW.md), [benchmark findings](../results/2026-11-04-qa/INTERPRETATION.md) and [producer-latency options](PRODUCER_LATENCY.md). A [48-trial reference dataset](VERIFICATION.md) has different sink-timing and load settings and must be considered separately.
+
+## Go port work
+
+The Go port decisions, source-derived specifications, current verification and outstanding gates are recorded in [DECISIONS-go.md](DECISIONS-go.md), [PROTOCOL.md](PROTOCOL.md), [BEHAVIOR.md](BEHAVIOR.md), and [STATUS-go.md](STATUS-go.md). Wire fixture checks use production C++ framing; they do not establish full service or performance parity.
