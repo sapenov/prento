@@ -7,8 +7,8 @@ Updated 2026-12-04. This file records observed results, not intended outcomes. S
 | Area | Status | Verification / next step |
 |---|---|---|
 | G0 baseline | Passed | `docker build --target qa -t prento-go-baseline:qa .` passed its CMake core test (1/1); `docker run --rm prento-go-baseline:qa make test` passed 18 core checks and 27 Python tests in 10.655 seconds. |
-| G0 inventory and plan | Draft | Audit entire repository and update the inventory before closing the milestone. |
-| G1 specs | In progress | Complete source-referenced protocol, behavior and parity checklist. Audit all C++ options, metrics and tests before any Go code. |
+| G0 inventory and plan | Recorded | Source, tests, scripts, build, CI, scenario and historical evidence are inventoried in the execution plan; historical raw data are not fresh results. |
+| G1 specs | Drafted and audited | Source-referenced protocol and behavior written; parity checklist contains all 27 named Python tests and all 29 distinct CLI options (checked against source); the 18 core assertions are inventoried by behavior. Go counterparts remain todo. |
 | G2–G8 | Not started | Wire, collector, producer, tests, interoperability, comparisons, CI, reports and publication remain unverified. |
 | Toolchain | Partially prepared | `golang:1.27-bookworm` reports Go 1.27.4; no Go build or checks claimed yet. |
 

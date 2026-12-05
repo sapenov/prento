@@ -27,7 +27,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 ## Progress log
 
-- 2026-12-04: Work started in a fresh workspace clone to avoid modifying another checkout. The C++ QA Docker build passed its CMake core test (1/1), and `make test` in that image passed 18 core checks and 27 Python tests. The Go Docker image reports Go 1.27.4. The port, parity checks and comparisons remain pending; see status for commands.
+- 2026-12-04: Work started in a fresh workspace clone to avoid modifying another checkout. The C++ QA Docker build passed its CMake core test (1/1), and `make test` in that image passed 18 core checks and 27 Python tests. The Go Docker image reports Go 1.27.4. The Go port, interop checks and comparisons remain pending; see status for commands.
+- 2026-12-04: Drafted source-referenced protocol, behavior, parity and Go design. An inventory check found all 27 Python tests and all 29 distinct C++ CLI option names in PARITY.md; core checks are listed by behavior. No Go implementation has been written.
 
 ## Surprises and open work
 
