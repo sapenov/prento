@@ -44,6 +44,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 ## Surprises and open work
 
+- 2026-12-05: Pushed `feat/go-port` and opened [draft PR #1](https://github.com/sapenov/prento/pull/1). GitHub Actions started for the pushed head and PR; inspect the PR for current remote check results.
+
 - The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.
 - C++ uses seeded `std::mt19937_64` and a modulo threshold for class selection. Go `math/rand/v2` does not generate the same stream from the same seed: implement or otherwise verify the actual C++ sequence before claiming identical message sets.
 - C++ provides fewer timestamp stages than the requested comparison schema; instrumentation must retain the distinction between actual observations and missing values.

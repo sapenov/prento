@@ -15,7 +15,7 @@ Updated 2026-12-05. This file records observed results, not intended outcomes. S
 | G5 tests | Scoped verification passed | `make go-test go-race go-fuzz-smoke go-mutation go-leak go-bench` passed in Go 1.27.4 Docker. The unchanged 16 network and scheduling Python tests passed against the Go binary. Five tagged mutants failed their intended assertions; leak-profile control detected a stranded worker. Additional core tests cover reservation misuse, quota reset, session reuse and controlled-time pause cases. The recorded G6 cross-language matrix also passed. |
 | G6 interop | Verified within the recorded matrix | 64 five-second trials over four scenarios, four modes and four role combinations completed 35,216 messages with zero drops/unknowns. The final validator checked seeded workloads, both classes, role hashes, raw counters and evidence completeness; see [PARITY-RESULTS.md](../compare/PARITY-RESULTS.md) and [provenance](../compare/data/interop-g6/provenance.json). Mixed directions use the C++ sink. |
 | G7 comparison | Integrated report validated | [REPORT.md](../compare/REPORT.md) validates and reports the 288-trial baseline, 16 tail runs, and separate diagnostics, saturation and engineering evidence. The G7 interop matrix also passed. Results are conditional on the recorded host and workloads. |
-| G8 CI and publication | Local gates passed; publication pending | The requested Go, C++, interoperability, quick-comparison and report gates passed locally in Docker, as recorded below. The pinned Go workflow has not yet run on GitHub; push and draft PR are pending. |
+| G8 CI and publication | Local gates passed; draft PR open | The requested Go, C++, interoperability, quick-comparison and report gates passed locally in Docker, as recorded below. Branch `feat/go-port` was pushed and [draft PR #1](https://github.com/sapenov/prento/pull/1) was opened. The Go and existing C++ GitHub workflows started; inspect the PR checks for their current status. |
 | Toolchain | Available in Docker | `golang:1.27-bookworm` reports Go 1.27.4; the native Windows Go installation is older. |
 
 The unchanged C++ QA image was rerun after G3: `docker run --rm prento-go-baseline:qa make test` passed 18 core checks and 27 Python tests in 10.781 seconds.
@@ -26,7 +26,7 @@ An opt-in profile run is retained locally under `results/local-go-profile/` with
 
 G6 used one shared 4-CPU, 1-GiB container (no swap), 512 PID limit, and `GOMEMLIMIT=921MiB` per Go process. C++ used CMake Release; Go used default build flags. The grouped interoperability runs are correctness evidence, not an alternating performance comparison. The earlier preliminary report is retained and labeled as superseded because it used a weaker seed validator.
 
-The original recorded benchmark results are historical references only. The fresh [integrated comparison report](../compare/REPORT.md) presents separate effect sizes, intervals, verdicts and qualified tail results; publication is pending.
+The original recorded benchmark results are historical references only. The fresh [integrated comparison report](../compare/REPORT.md) presents separate effect sizes, intervals, verdicts and qualified tail results.
 
 ## Commands to complete the gates
 
