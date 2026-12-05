@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="438" role="img">
+<title>Final-half completions per second</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="26" font-family="sans-serif" font-size="18">Final-half completions per second</text>
+<text x="12" y="57" font-family="sans-serif" font-size="11">cpp push/fifo offered 200</text>
+<rect x="350" y="45" width="530.33" height="14" fill="#2563eb"/>
+<text x="960" y="57" font-family="sans-serif" font-size="11">108.60</text>
+<text x="12" y="80" font-family="sans-serif" font-size="11">cpp push/fifo offered 400</text>
+<rect x="350" y="68" width="544.33" height="14" fill="#2563eb"/>
+<text x="960" y="80" font-family="sans-serif" font-size="11">111.47</text>
+<text x="12" y="103" font-family="sans-serif" font-size="11">cpp push/priority offered 200</text>
+<rect x="350" y="91" width="546.28" height="14" fill="#2563eb"/>
+<text x="960" y="103" font-family="sans-serif" font-size="11">111.87</text>
+<text x="12" y="126" font-family="sans-serif" font-size="11">cpp push/priority offered 400</text>
+<rect x="350" y="114" width="539.45" height="14" fill="#2563eb"/>
+<text x="960" y="126" font-family="sans-serif" font-size="11">110.47</text>
+<text x="12" y="149" font-family="sans-serif" font-size="11">cpp credit/fifo offered 200</text>
+<rect x="350" y="137" width="540.75" height="14" fill="#2563eb"/>
+<text x="960" y="149" font-family="sans-serif" font-size="11">110.73</text>
+<text x="12" y="172" font-family="sans-serif" font-size="11">cpp credit/fifo offered 400</text>
+<rect x="350" y="160" width="530.01" height="14" fill="#2563eb"/>
+<text x="960" y="172" font-family="sans-serif" font-size="11">108.53</text>
+<text x="12" y="195" font-family="sans-serif" font-size="11">cpp credit/priority offered 200</text>
+<rect x="350" y="183" width="527.73" height="14" fill="#2563eb"/>
+<text x="960" y="195" font-family="sans-serif" font-size="11">108.07</text>
+<text x="12" y="218" font-family="sans-serif" font-size="11">cpp credit/priority offered 400</text>
+<rect x="350" y="206" width="559.96" height="14" fill="#2563eb"/>
+<text x="960" y="218" font-family="sans-serif" font-size="11">114.67</text>
+<text x="12" y="241" font-family="sans-serif" font-size="11">go push/fifo offered 200</text>
+<rect x="350" y="229" width="580.47" height="14" fill="#2563eb"/>
+<text x="960" y="241" font-family="sans-serif" font-size="11">118.87</text>
+<text x="12" y="264" font-family="sans-serif" font-size="11">go push/fifo offered 400</text>
+<rect x="350" y="252" width="600.00" height="14" fill="#2563eb"/>
+<text x="960" y="264" font-family="sans-serif" font-size="11">122.87</text>
+<text x="12" y="287" font-family="sans-serif" font-size="11">go push/priority offered 200</text>
+<rect x="350" y="275" width="570.05" height="14" fill="#2563eb"/>
+<text x="960" y="287" font-family="sans-serif" font-size="11">116.73</text>
+<text x="12" y="310" font-family="sans-serif" font-size="11">go push/priority offered 400</text>
+<rect x="350" y="298" width="595.77" height="14" fill="#2563eb"/>
+<text x="960" y="310" font-family="sans-serif" font-size="11">122.00</text>
+<text x="12" y="333" font-family="sans-serif" font-size="11">go credit/fifo offered 200</text>
+<rect x="350" y="321" width="595.44" height="14" fill="#2563eb"/>
+<text x="960" y="333" font-family="sans-serif" font-size="11">121.93</text>
+<text x="12" y="356" font-family="sans-serif" font-size="11">go credit/fifo offered 400</text>
+<rect x="350" y="344" width="590.23" height="14" fill="#2563eb"/>
+<text x="960" y="356" font-family="sans-serif" font-size="11">120.87</text>
+<text x="12" y="379" font-family="sans-serif" font-size="11">go credit/priority offered 200</text>
+<rect x="350" y="367" width="592.51" height="14" fill="#2563eb"/>
+<text x="960" y="379" font-family="sans-serif" font-size="11">121.33</text>
+<text x="12" y="402" font-family="sans-serif" font-size="11">go credit/priority offered 400</text>
+<rect x="350" y="390" width="593.49" height="14" fill="#2563eb"/>
+<text x="960" y="402" font-family="sans-serif" font-size="11">121.53</text>
+</svg>

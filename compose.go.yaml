@@ -1,0 +1,17 @@
+# Combine with compose.yaml; its service CPU, memory and security limits remain in force.
+x-go-runtime: &go-runtime
+  image: prento-go:local
+  build:
+    context: .
+    dockerfile: go/Dockerfile
+    target: runtime
+  environment:
+    GOMEMLIMIT: 230MiB
+
+services:
+  sink:
+    <<: *go-runtime
+  collector:
+    <<: *go-runtime
+  producer:
+    <<: *go-runtime

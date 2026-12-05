@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "command": "docker image inspect prento-cpp:verify prento-go:verify",
+  "inspected_at_utc": "2026-12-05T05:03:26.5691680Z",
+  "images": [
+    {
+      "Id": "sha256:f3f5ec413587236028251205de8289c99b1fa147ec83319ff2e39dbdf26fa7cf",
+      "RepoTags": [
+        "prento-cpp:verify"
+      ],
+      "Size": 117668648,
+      "Os": "linux",
+      "Architecture": "amd64",
+      "Created": "2026-12-05T05:02:40.985569371Z"
+    },
+    {
+      "Id": "sha256:b3ec749cabdae12cde27712fdab61022ea529a1e558c02fbe89418a8c328b5c5",
+      "RepoTags": [
+        "prento-go:verify"
+      ],
+      "Size": 16479154,
+      "Os": "linux",
+      "Architecture": "amd64",
+      "Created": "2026-12-05T05:02:24.475656623Z"
+    }
+  ],
+  "image_binary_sha256": {
+    "cpp": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+    "go": "2d5cfc618ec303719a3a07d191c511921e8282d594642484b89dc4789fe87600"
+  },
+  "build_scope": "Go image uses CGO_ENABLED=0 for scratch; the performance runner uses the default CGO-enabled Go binary. C++ image binary matches the frozen CMake Release executable.",
+  "go_static_check": "readelf -l build/prento-go-image showed no ELF INTERP program header"
+}

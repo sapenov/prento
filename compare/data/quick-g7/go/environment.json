@@ -1,0 +1,45 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+  "cpu_count": 16,
+  "cgroup_cpu_max": "400000 100000",
+  "cgroup_memory_max": "1073741824",
+  "gomemlimit": "921MiB",
+  "argv": [
+    "scripts/compare_run.py",
+    "--profile",
+    "quick",
+    "--cpp-binary",
+    "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+    "--go-binary",
+    "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+    "--usage-binary",
+    "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+    "--output",
+    "/src/compare/data/quick-g7"
+  ],
+  "gomaxprocs": null,
+  "gogc": null,
+  "runner_image": "sha256:3df4285355674a8698c56990704d59df5af895f68654e189f0d312e4235c8e75",
+  "runner_image_source": "caller-declared PRENTO_RUNNER_IMAGE",
+  "impl": "go",
+  "role_binaries": {
+    "producer": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+    },
+    "collector": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+    },
+    "sink": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+    }
+  },
+  "binary_sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+}

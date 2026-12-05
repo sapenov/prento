@@ -1,0 +1,9 @@
+Change Dir: '/tmp/prento-engineering-t7pnaeb3/cpp-build'
+
+Run Build Command(s): /usr/bin/ninja -v prento
+[1/5] /usr/bin/c++  -I/src/build/source-g6/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror -MD -MT CMakeFiles/prento.dir/src/main.cpp.o -MF CMakeFiles/prento.dir/src/main.cpp.o.d -o CMakeFiles/prento.dir/src/main.cpp.o -c /src/build/source-g6/src/main.cpp
+[2/5] /usr/bin/c++  -I/src/build/source-g6/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror -MD -MT CMakeFiles/prento.dir/src/sink.cpp.o -MF CMakeFiles/prento.dir/src/sink.cpp.o.d -o CMakeFiles/prento.dir/src/sink.cpp.o -c /src/build/source-g6/src/sink.cpp
+[3/5] /usr/bin/c++  -I/src/build/source-g6/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror -MD -MT CMakeFiles/prento.dir/src/producer.cpp.o -MF CMakeFiles/prento.dir/src/producer.cpp.o.d -o CMakeFiles/prento.dir/src/producer.cpp.o -c /src/build/source-g6/src/producer.cpp
+[4/5] /usr/bin/c++  -I/src/build/source-g6/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -Werror -MD -MT CMakeFiles/prento.dir/src/collector.cpp.o -MF CMakeFiles/prento.dir/src/collector.cpp.o.d -o CMakeFiles/prento.dir/src/collector.cpp.o -c /src/build/source-g6/src/collector.cpp
+[5/5] : && /usr/bin/c++ -O3 -DNDEBUG  CMakeFiles/prento.dir/src/main.cpp.o CMakeFiles/prento.dir/src/collector.cpp.o CMakeFiles/prento.dir/src/producer.cpp.o CMakeFiles/prento.dir/src/sink.cpp.o -o prento   && :
+

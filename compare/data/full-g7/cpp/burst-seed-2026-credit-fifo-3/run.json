@@ -1,0 +1,221 @@
+{
+  "rate": 100.0,
+  "sink_rate": 4194304.0,
+  "producers": 16,
+  "queue_items": 16,
+  "buffer_bytes": 262144,
+  "bulk_bytes": 32768,
+  "critical_bytes": 256,
+  "critical_fraction": 0.05,
+  "timeout_ms": 5000,
+  "drain_timeout": 30.0,
+  "duration_ms": 5000,
+  "impl": "cpp",
+  "role_binaries": {
+    "producer": {
+      "implementation": "cpp",
+      "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    },
+    "collector": {
+      "implementation": "cpp",
+      "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    },
+    "sink": {
+      "implementation": "cpp",
+      "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    }
+  },
+  "binary_sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+  "output": "/src/compare/data/full-g7/cpp",
+  "seeds": "7,42,2026",
+  "seed": 2026,
+  "repeats": 3,
+  "skip_report": true,
+  "exact_resources": true,
+  "go_metrics": true,
+  "usage_binary": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+  "order_seed": 42,
+  "scenario": "burst",
+  "admission": "credit",
+  "policy": "fifo",
+  "repeat": 3,
+  "measurements": {
+    "collector_cpu_seconds": 1.342822,
+    "collector_peak_rss_kib": 4780,
+    "producer_cpu_seconds": 0.222678,
+    "producer_peak_rss_kib": 5184,
+    "sink_cpu_seconds": 0.222924,
+    "sink_peak_rss_kib": 4232,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "resource_launcher": {
+      "path": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    },
+    "resource_files": {
+      "collector": {
+        "path": "resources/collector.json",
+        "sha256": "005d63beb824abd447a4fa0eed13091acf213d3d460d83ba3c5f145f34ab39ff"
+      },
+      "producer": {
+        "path": "resources/producer.json",
+        "sha256": "0df662af766e572cfd01a7659a80adad45145981a7665e8afed401aecd17aeed"
+      },
+      "sink": {
+        "path": "resources/sink.json",
+        "sha256": "96f0bab46a2295aa5ab04994cbe2a6dbd53023dfe68c734e287781bcbe07f0b4"
+      }
+    },
+    "collector_final_counters": {
+      "prento_reserved_bytes": 0,
+      "prento_reserved_peak_bytes": 262144,
+      "prento_buffer_limit_bytes": 262144,
+      "prento_admitted_total": 701,
+      "prento_admitted_bytes_total": 21832448,
+      "prento_completed_total": 701,
+      "prento_failed_total": 0,
+      "prento_waiting_announcements": 0,
+      "prento_ready_batches": 0
+    },
+    "go_gc_files": {}
+  },
+  "producer_summary": {
+    "generated": 701,
+    "completed": 701,
+    "failed_unknown": 0,
+    "producer_drop": 0,
+    "sum_per_producer_peak_queued_bytes": 5539584
+  },
+  "elapsed_seconds": 6.561355484998785,
+  "commands": {
+    "sink": [
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sink",
+      "--port",
+      "58339",
+      "--bytes-per-sec",
+      "4194304.0"
+    ],
+    "collector": [
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "collector",
+      "--port",
+      "47263",
+      "--metrics-port",
+      "59447",
+      "--sink",
+      "127.0.0.1:58339",
+      "--admission",
+      "credit",
+      "--policy",
+      "fifo",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "producer",
+      "--target",
+      "127.0.0.1:47263",
+      "--admission",
+      "credit",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "2026",
+      "--output",
+      "/src/compare/data/full-g7/cpp/burst-seed-2026-credit-fifo-3/outcomes.csv",
+      "--burst-factor",
+      "3"
+    ]
+  },
+  "launch_commands": {
+    "sink": [
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/full-g7/cpp/burst-seed-2026-credit-fifo-3/resources/sink.json",
+      "--",
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sink",
+      "--port",
+      "58339",
+      "--bytes-per-sec",
+      "4194304.0"
+    ],
+    "collector": [
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/full-g7/cpp/burst-seed-2026-credit-fifo-3/resources/collector.json",
+      "--",
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "collector",
+      "--port",
+      "47263",
+      "--metrics-port",
+      "59447",
+      "--sink",
+      "127.0.0.1:58339",
+      "--admission",
+      "credit",
+      "--policy",
+      "fifo",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/full-g7/cpp/burst-seed-2026-credit-fifo-3/resources/producer.json",
+      "--",
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "producer",
+      "--target",
+      "127.0.0.1:47263",
+      "--admission",
+      "credit",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "2026",
+      "--output",
+      "/src/compare/data/full-g7/cpp/burst-seed-2026-credit-fifo-3/outcomes.csv",
+      "--burst-factor",
+      "3"
+    ]
+  }
+}

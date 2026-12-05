@@ -1,4 +1,7 @@
 #include "prento/net.hpp"
+#ifdef PRENTO_EVENT_TRACING
+#include "prento/events.hpp"
+#endif
 #include "prento/threads.hpp"
 #include <condition_variable>
 #include <deque>
@@ -59,6 +62,9 @@ struct Gate {
 };
 }
 int collector(const Args& args) {
+#ifdef PRENTO_EVENT_TRACING
+    auto* events=args.events();
+#endif
     auto buffer=args.num("buffer-bytes",1048576), maxbatch=args.num("max-batch-bytes",65536);
     if(!buffer || !maxbatch || maxbatch>buffer || buffer>1073741824) throw std::invalid_argument("invalid buffer/batch sizes");
     auto mode=args.str("admission","push"),policy=args.str("policy","fifo");
@@ -116,6 +122,9 @@ int collector(const Args& args) {
                     try {
                         if(h.credit){h.type=Grant;send_header(fd,h,timeout);h.type=Announce;}
                         std::string payload(h.bytes,'\0');io(fd,payload.data(),payload.size(),false,timeout);
+#ifdef PRENTO_EVENT_TRACING
+                        if(events)events->mark(h.id,"received");
+#endif
                         if(checksum(payload)!=h.hash)throw std::runtime_error("payload checksum mismatch");
                         started=gate.begin(item,timeout);
                         if(started) {

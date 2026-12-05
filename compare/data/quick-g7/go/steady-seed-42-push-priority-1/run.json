@@ -1,0 +1,221 @@
+{
+  "rate": 100.0,
+  "sink_rate": 4194304.0,
+  "producers": 16,
+  "queue_items": 16,
+  "buffer_bytes": 262144,
+  "bulk_bytes": 32768,
+  "critical_bytes": 256,
+  "critical_fraction": 0.05,
+  "timeout_ms": 5000,
+  "drain_timeout": 30.0,
+  "duration_ms": 5000,
+  "impl": "go",
+  "role_binaries": {
+    "producer": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+    },
+    "collector": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+    },
+    "sink": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+    }
+  },
+  "binary_sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+  "output": "/src/compare/data/quick-g7/go",
+  "seeds": "42",
+  "seed": 42,
+  "repeats": 1,
+  "skip_report": true,
+  "exact_resources": true,
+  "go_metrics": true,
+  "usage_binary": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+  "order_seed": 42,
+  "scenario": "steady",
+  "admission": "push",
+  "policy": "priority",
+  "repeat": 1,
+  "measurements": {
+    "collector_cpu_seconds": 0.426262,
+    "collector_peak_rss_kib": 13044,
+    "producer_cpu_seconds": 0.437943,
+    "producer_peak_rss_kib": 12624,
+    "sink_cpu_seconds": 0.422511,
+    "sink_peak_rss_kib": 12548,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "resource_launcher": {
+      "path": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    },
+    "resource_files": {
+      "collector": {
+        "path": "resources/collector.json",
+        "sha256": "c4e9f4191a439402fb1cf257c9bdfecfa836ad660a57909aa16094d29f4a7a7d"
+      },
+      "producer": {
+        "path": "resources/producer.json",
+        "sha256": "351bf96980317a4a205066482eeb16b81178081f58e3e5399d9934721b331408"
+      },
+      "sink": {
+        "path": "resources/sink.json",
+        "sha256": "37ef72f98ef20374b0cafdeb29ea5fdc8d4262e102e4af96c621f9c3927e68a9"
+      }
+    },
+    "collector_final_counters": {
+      "prento_reserved_bytes": 0,
+      "prento_reserved_peak_bytes": 65536,
+      "prento_buffer_limit_bytes": 262144,
+      "prento_admitted_total": 500,
+      "prento_admitted_bytes_total": 15668736,
+      "prento_completed_total": 500,
+      "prento_failed_total": 0,
+      "prento_waiting_announcements": 0,
+      "prento_ready_batches": 0
+    },
+    "go_gc_files": {
+      "producer": "gc/producer-706-gc.json",
+      "collector": "gc/collector-697-gc.json",
+      "sink": "gc/sink-689-gc.json"
+    }
+  },
+  "producer_summary": {
+    "generated": 500,
+    "completed": 500,
+    "failed_unknown": 0,
+    "producer_drop": 0,
+    "sum_per_producer_peak_queued_bytes": 524288
+  },
+  "elapsed_seconds": 5.300183982995804,
+  "commands": {
+    "sink": [
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sink",
+      "--port",
+      "53071",
+      "--bytes-per-sec",
+      "4194304.0"
+    ],
+    "collector": [
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "collector",
+      "--port",
+      "51915",
+      "--metrics-port",
+      "36187",
+      "--sink",
+      "127.0.0.1:53071",
+      "--admission",
+      "push",
+      "--policy",
+      "priority",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "producer",
+      "--target",
+      "127.0.0.1:51915",
+      "--admission",
+      "push",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/quick-g7/go/steady-seed-42-push-priority-1/outcomes.csv"
+    ]
+  },
+  "launch_commands": {
+    "sink": [
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/quick-g7/go/steady-seed-42-push-priority-1/resources/sink.json",
+      "--",
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "sink",
+      "--port",
+      "53071",
+      "--bytes-per-sec",
+      "4194304.0"
+    ],
+    "collector": [
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/quick-g7/go/steady-seed-42-push-priority-1/resources/collector.json",
+      "--",
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "collector",
+      "--port",
+      "51915",
+      "--metrics-port",
+      "36187",
+      "--sink",
+      "127.0.0.1:53071",
+      "--admission",
+      "push",
+      "--policy",
+      "priority",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/quick-g7/go/steady-seed-42-push-priority-1/resources/producer.json",
+      "--",
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "producer",
+      "--target",
+      "127.0.0.1:51915",
+      "--admission",
+      "push",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/quick-g7/go/steady-seed-42-push-priority-1/outcomes.csv"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+collector listening 42461 credit/priority
+prento_reserved_bytes 0
+prento_reserved_peak_bytes 65536
+prento_buffer_limit_bytes 262144
+prento_admitted_total 500
+prento_admitted_bytes_total 15668736
+prento_completed_total 500
+prento_failed_total 0
+prento_waiting_announcements 0
+prento_ready_batches 0

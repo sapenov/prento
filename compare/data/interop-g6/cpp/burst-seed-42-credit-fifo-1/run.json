@@ -1,0 +1,133 @@
+{
+  "binary": null,
+  "cpp_binary": "/src/build-cmake/prento",
+  "go_binary": "/src/build/prento-go",
+  "impl": "cpp",
+  "skip_report": true,
+  "output": "/src/compare/data/interop-g6/cpp",
+  "duration_ms": 5000,
+  "rate": 100,
+  "sink_rate": 4194304,
+  "producers": 16,
+  "queue_items": 16,
+  "buffer_bytes": 262144,
+  "bulk_bytes": 32768,
+  "critical_bytes": 256,
+  "critical_fraction": 0.05,
+  "timeout_ms": 5000,
+  "drain_timeout": 30,
+  "seed": 42,
+  "seeds": "42",
+  "repeats": 1,
+  "scenarios": "steady,burst,slow,outage",
+  "role_binaries": {
+    "producer": {
+      "implementation": "cpp",
+      "path": "/src/build-cmake/prento",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    },
+    "collector": {
+      "implementation": "cpp",
+      "path": "/src/build-cmake/prento",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    },
+    "sink": {
+      "implementation": "cpp",
+      "path": "/src/build-cmake/prento",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    }
+  },
+  "binary_sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+  "order_seed": 42,
+  "scenario": "burst",
+  "admission": "credit",
+  "policy": "fifo",
+  "repeat": 1,
+  "measurements": {
+    "collector_peak_rss_kib": 5076,
+    "producer_peak_rss_kib": 5344,
+    "sink_peak_rss_kib": 4268,
+    "sink_sampled_cpu_seconds": 0.22,
+    "collector_sampled_cpu_seconds": 1.36,
+    "producer_sampled_cpu_seconds": 0.22,
+    "collector_final_counters": {
+      "prento_reserved_bytes": 0,
+      "prento_reserved_peak_bytes": 262144,
+      "prento_buffer_limit_bytes": 262144,
+      "prento_admitted_total": 701,
+      "prento_admitted_bytes_total": 21864960,
+      "prento_completed_total": 701,
+      "prento_failed_total": 0,
+      "prento_waiting_announcements": 0,
+      "prento_ready_batches": 0
+    }
+  },
+  "producer_summary": {
+    "generated": 701,
+    "completed": 701,
+    "failed_unknown": 0,
+    "producer_drop": 0,
+    "sum_per_producer_peak_queued_bytes": 5572096
+  },
+  "elapsed_seconds": 6.576781952004239,
+  "commands": {
+    "sink": [
+      "/src/build-cmake/prento",
+      "sink",
+      "--port",
+      "36165",
+      "--bytes-per-sec",
+      "4194304"
+    ],
+    "collector": [
+      "/src/build-cmake/prento",
+      "collector",
+      "--port",
+      "56815",
+      "--metrics-port",
+      "55133",
+      "--sink",
+      "127.0.0.1:36165",
+      "--admission",
+      "credit",
+      "--policy",
+      "fifo",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/build-cmake/prento",
+      "producer",
+      "--target",
+      "127.0.0.1:56815",
+      "--admission",
+      "credit",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/interop-g6/cpp/burst-seed-42-credit-fifo-1/outcomes.csv",
+      "--burst-factor",
+      "3"
+    ]
+  }
+}

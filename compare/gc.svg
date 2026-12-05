@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1174" role="img">
+<title>Go GC pause milliseconds per role</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="26" font-family="sans-serif" font-size="18">Go GC pause milliseconds per role</text>
+<text x="12" y="57" font-family="sans-serif" font-size="11">go steady push/fifo producer</text>
+<rect x="350" y="45" width="277.96" height="14" fill="#2563eb"/>
+<text x="960" y="57" font-family="sans-serif" font-size="11">0.960</text>
+<text x="12" y="80" font-family="sans-serif" font-size="11">go steady push/fifo collector</text>
+<rect x="350" y="68" width="155.40" height="14" fill="#2563eb"/>
+<text x="960" y="80" font-family="sans-serif" font-size="11">0.537</text>
+<text x="12" y="103" font-family="sans-serif" font-size="11">go steady push/fifo sink</text>
+<rect x="350" y="91" width="185.56" height="14" fill="#2563eb"/>
+<text x="960" y="103" font-family="sans-serif" font-size="11">0.641</text>
+<text x="12" y="126" font-family="sans-serif" font-size="11">go steady push/priority producer</text>
+<rect x="350" y="114" width="308.59" height="14" fill="#2563eb"/>
+<text x="960" y="126" font-family="sans-serif" font-size="11">1.066</text>
+<text x="12" y="149" font-family="sans-serif" font-size="11">go steady push/priority collector</text>
+<rect x="350" y="137" width="215.89" height="14" fill="#2563eb"/>
+<text x="960" y="149" font-family="sans-serif" font-size="11">0.746</text>
+<text x="12" y="172" font-family="sans-serif" font-size="11">go steady push/priority sink</text>
+<rect x="350" y="160" width="197.22" height="14" fill="#2563eb"/>
+<text x="960" y="172" font-family="sans-serif" font-size="11">0.681</text>
+<text x="12" y="195" font-family="sans-serif" font-size="11">go steady credit/fifo producer</text>
+<rect x="350" y="183" width="368.64" height="14" fill="#2563eb"/>
+<text x="960" y="195" font-family="sans-serif" font-size="11">1.274</text>
+<text x="12" y="218" font-family="sans-serif" font-size="11">go steady credit/fifo collector</text>
+<rect x="350" y="206" width="232.14" height="14" fill="#2563eb"/>
+<text x="960" y="218" font-family="sans-serif" font-size="11">0.802</text>
+<text x="12" y="241" font-family="sans-serif" font-size="11">go steady credit/fifo sink</text>
+<rect x="350" y="229" width="228.85" height="14" fill="#2563eb"/>
+<text x="960" y="241" font-family="sans-serif" font-size="11">0.791</text>
+<text x="12" y="264" font-family="sans-serif" font-size="11">go steady credit/priority producer</text>
+<rect x="350" y="252" width="269.08" height="14" fill="#2563eb"/>
+<text x="960" y="264" font-family="sans-serif" font-size="11">0.930</text>
+<text x="12" y="287" font-family="sans-serif" font-size="11">go steady credit/priority collector</text>
+<rect x="350" y="275" width="208.11" height="14" fill="#2563eb"/>
+<text x="960" y="287" font-family="sans-serif" font-size="11">0.719</text>
+<text x="12" y="310" font-family="sans-serif" font-size="11">go steady credit/priority sink</text>
+<rect x="350" y="298" width="194.05" height="14" fill="#2563eb"/>
+<text x="960" y="310" font-family="sans-serif" font-size="11">0.671</text>
+<text x="12" y="333" font-family="sans-serif" font-size="11">go burst push/fifo producer</text>
+<rect x="350" y="321" width="240.08" height="14" fill="#2563eb"/>
+<text x="960" y="333" font-family="sans-serif" font-size="11">0.830</text>
+<text x="12" y="356" font-family="sans-serif" font-size="11">go burst push/fifo collector</text>
+<rect x="350" y="344" width="471.71" height="14" fill="#2563eb"/>
+<text x="960" y="356" font-family="sans-serif" font-size="11">1.630</text>
+<text x="12" y="379" font-family="sans-serif" font-size="11">go burst push/fifo sink</text>
+<rect x="350" y="367" width="202.36" height="14" fill="#2563eb"/>
+<text x="960" y="379" font-family="sans-serif" font-size="11">0.699</text>
+<text x="12" y="402" font-family="sans-serif" font-size="11">go burst push/priority producer</text>
+<rect x="350" y="390" width="183.29" height="14" fill="#2563eb"/>
+<text x="960" y="402" font-family="sans-serif" font-size="11">0.633</text>
+<text x="12" y="425" font-family="sans-serif" font-size="11">go burst push/priority collector</text>
+<rect x="350" y="413" width="573.43" height="14" fill="#2563eb"/>
+<text x="960" y="425" font-family="sans-serif" font-size="11">1.981</text>
+<text x="12" y="448" font-family="sans-serif" font-size="11">go burst push/priority sink</text>
+<rect x="350" y="436" width="169.93" height="14" fill="#2563eb"/>
+<text x="960" y="448" font-family="sans-serif" font-size="11">0.587</text>
+<text x="12" y="471" font-family="sans-serif" font-size="11">go burst credit/fifo producer</text>
+<rect x="350" y="459" width="273.70" height="14" fill="#2563eb"/>
+<text x="960" y="471" font-family="sans-serif" font-size="11">0.946</text>
+<text x="12" y="494" font-family="sans-serif" font-size="11">go burst credit/fifo collector</text>
+<rect x="350" y="482" width="546.94" height="14" fill="#2563eb"/>
+<text x="960" y="494" font-family="sans-serif" font-size="11">1.890</text>
+<text x="12" y="517" font-family="sans-serif" font-size="11">go burst credit/fifo sink</text>
+<rect x="350" y="505" width="178.16" height="14" fill="#2563eb"/>
+<text x="960" y="517" font-family="sans-serif" font-size="11">0.616</text>
+<text x="12" y="540" font-family="sans-serif" font-size="11">go burst credit/priority producer</text>
+<rect x="350" y="528" width="233.37" height="14" fill="#2563eb"/>
+<text x="960" y="540" font-family="sans-serif" font-size="11">0.806</text>
+<text x="12" y="563" font-family="sans-serif" font-size="11">go burst credit/priority collector</text>
+<rect x="350" y="551" width="600.00" height="14" fill="#2563eb"/>
+<text x="960" y="563" font-family="sans-serif" font-size="11">2.073</text>
+<text x="12" y="586" font-family="sans-serif" font-size="11">go burst credit/priority sink</text>
+<rect x="350" y="574" width="177.44" height="14" fill="#2563eb"/>
+<text x="960" y="586" font-family="sans-serif" font-size="11">0.613</text>
+<text x="12" y="609" font-family="sans-serif" font-size="11">go slow push/fifo producer</text>
+<rect x="350" y="597" width="133.17" height="14" fill="#2563eb"/>
+<text x="960" y="609" font-family="sans-serif" font-size="11">0.460</text>
+<text x="12" y="632" font-family="sans-serif" font-size="11">go slow push/fifo collector</text>
+<rect x="350" y="620" width="444.23" height="14" fill="#2563eb"/>
+<text x="960" y="632" font-family="sans-serif" font-size="11">1.535</text>
+<text x="12" y="655" font-family="sans-serif" font-size="11">go slow push/fifo sink</text>
+<rect x="350" y="643" width="204.57" height="14" fill="#2563eb"/>
+<text x="960" y="655" font-family="sans-serif" font-size="11">0.707</text>
+<text x="12" y="678" font-family="sans-serif" font-size="11">go slow push/priority producer</text>
+<rect x="350" y="666" width="139.80" height="14" fill="#2563eb"/>
+<text x="960" y="678" font-family="sans-serif" font-size="11">0.483</text>
+<text x="12" y="701" font-family="sans-serif" font-size="11">go slow push/priority collector</text>
+<rect x="350" y="689" width="352.31" height="14" fill="#2563eb"/>
+<text x="960" y="701" font-family="sans-serif" font-size="11">1.217</text>
+<text x="12" y="724" font-family="sans-serif" font-size="11">go slow push/priority sink</text>
+<rect x="350" y="712" width="197.21" height="14" fill="#2563eb"/>
+<text x="960" y="724" font-family="sans-serif" font-size="11">0.681</text>
+<text x="12" y="747" font-family="sans-serif" font-size="11">go slow credit/fifo producer</text>
+<rect x="350" y="735" width="168.90" height="14" fill="#2563eb"/>
+<text x="960" y="747" font-family="sans-serif" font-size="11">0.584</text>
+<text x="12" y="770" font-family="sans-serif" font-size="11">go slow credit/fifo collector</text>
+<rect x="350" y="758" width="330.38" height="14" fill="#2563eb"/>
+<text x="960" y="770" font-family="sans-serif" font-size="11">1.142</text>
+<text x="12" y="793" font-family="sans-serif" font-size="11">go slow credit/fifo sink</text>
+<rect x="350" y="781" width="171.18" height="14" fill="#2563eb"/>
+<text x="960" y="793" font-family="sans-serif" font-size="11">0.592</text>
+<text x="12" y="816" font-family="sans-serif" font-size="11">go slow credit/priority producer</text>
+<rect x="350" y="804" width="136.96" height="14" fill="#2563eb"/>
+<text x="960" y="816" font-family="sans-serif" font-size="11">0.473</text>
+<text x="12" y="839" font-family="sans-serif" font-size="11">go slow credit/priority collector</text>
+<rect x="350" y="827" width="280.10" height="14" fill="#2563eb"/>
+<text x="960" y="839" font-family="sans-serif" font-size="11">0.968</text>
+<text x="12" y="862" font-family="sans-serif" font-size="11">go slow credit/priority sink</text>
+<rect x="350" y="850" width="183.41" height="14" fill="#2563eb"/>
+<text x="960" y="862" font-family="sans-serif" font-size="11">0.634</text>
+<text x="12" y="885" font-family="sans-serif" font-size="11">go outage push/fifo producer</text>
+<rect x="350" y="873" width="169.36" height="14" fill="#2563eb"/>
+<text x="960" y="885" font-family="sans-serif" font-size="11">0.585</text>
+<text x="12" y="908" font-family="sans-serif" font-size="11">go outage push/fifo collector</text>
+<rect x="350" y="896" width="444.95" height="14" fill="#2563eb"/>
+<text x="960" y="908" font-family="sans-serif" font-size="11">1.538</text>
+<text x="12" y="931" font-family="sans-serif" font-size="11">go outage push/fifo sink</text>
+<rect x="350" y="919" width="239.07" height="14" fill="#2563eb"/>
+<text x="960" y="931" font-family="sans-serif" font-size="11">0.826</text>
+<text x="12" y="954" font-family="sans-serif" font-size="11">go outage push/priority producer</text>
+<rect x="350" y="942" width="163.64" height="14" fill="#2563eb"/>
+<text x="960" y="954" font-family="sans-serif" font-size="11">0.565</text>
+<text x="12" y="977" font-family="sans-serif" font-size="11">go outage push/priority collector</text>
+<rect x="350" y="965" width="356.96" height="14" fill="#2563eb"/>
+<text x="960" y="977" font-family="sans-serif" font-size="11">1.233</text>
+<text x="12" y="1000" font-family="sans-serif" font-size="11">go outage push/priority sink</text>
+<rect x="350" y="988" width="147.11" height="14" fill="#2563eb"/>
+<text x="960" y="1000" font-family="sans-serif" font-size="11">0.508</text>
+<text x="12" y="1023" font-family="sans-serif" font-size="11">go outage credit/fifo producer</text>
+<rect x="350" y="1011" width="182.81" height="14" fill="#2563eb"/>
+<text x="960" y="1023" font-family="sans-serif" font-size="11">0.632</text>
+<text x="12" y="1046" font-family="sans-serif" font-size="11">go outage credit/fifo collector</text>
+<rect x="350" y="1034" width="392.96" height="14" fill="#2563eb"/>
+<text x="960" y="1046" font-family="sans-serif" font-size="11">1.358</text>
+<text x="12" y="1069" font-family="sans-serif" font-size="11">go outage credit/fifo sink</text>
+<rect x="350" y="1057" width="165.35" height="14" fill="#2563eb"/>
+<text x="960" y="1069" font-family="sans-serif" font-size="11">0.571</text>
+<text x="12" y="1092" font-family="sans-serif" font-size="11">go outage credit/priority producer</text>
+<rect x="350" y="1080" width="178.92" height="14" fill="#2563eb"/>
+<text x="960" y="1092" font-family="sans-serif" font-size="11">0.618</text>
+<text x="12" y="1115" font-family="sans-serif" font-size="11">go outage credit/priority collector</text>
+<rect x="350" y="1103" width="399.36" height="14" fill="#2563eb"/>
+<text x="960" y="1115" font-family="sans-serif" font-size="11">1.380</text>
+<text x="12" y="1138" font-family="sans-serif" font-size="11">go outage credit/priority sink</text>
+<rect x="350" y="1126" width="163.41" height="14" fill="#2563eb"/>
+<text x="960" y="1138" font-family="sans-serif" font-size="11">0.565</text>
+</svg>

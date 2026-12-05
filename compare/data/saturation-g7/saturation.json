@@ -1,0 +1,1623 @@
+{
+  "schema_version": 1,
+  "kind": "saturation_sweep",
+  "status": "execution_completed",
+  "validation": "pending",
+  "started_utc": "2026-12-05T07:51:23.000482+00:00",
+  "finished_utc": "2026-12-05T08:00:27.202202+00:00",
+  "config": {
+    "sink_rate": 4194304.0,
+    "producers": 16,
+    "queue_items": 16,
+    "buffer_bytes": 262144,
+    "bulk_bytes": 32768,
+    "critical_bytes": 256,
+    "critical_fraction": 0.05,
+    "timeout_ms": 5000,
+    "drain_timeout": 30.0,
+    "scenario": "steady",
+    "duration_ms": 30000,
+    "rates": [
+      200,
+      400
+    ],
+    "seed": 42,
+    "repeats": 1,
+    "warmup_ms": 1000
+  },
+  "criterion": {
+    "relative_difference_limit": 0.1,
+    "backlog_fraction": 0.01,
+    "backlog_minimum": 10,
+    "window": "final_half_of_offer_in_three_equal_bins",
+    "note": "Descriptive one-run criterion; not a universal capacity or bottleneck claim."
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "cpu_count": 16,
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max": "1073741824",
+    "gomemlimit": "921MiB",
+    "gomaxprocs": null,
+    "gogc": null,
+    "runner_image": "sha256:3df4285355674a8698c56990704d59df5af895f68654e189f0d312e4235c8e75",
+    "runner_image_source": "caller-declared PRENTO_RUNNER_IMAGE",
+    "argv": [
+      "scripts/saturation_run.py",
+      "--cpp-binary",
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "--go-binary",
+      "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "--usage-binary",
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "--output",
+      "/src/compare/data/saturation-g7"
+    ]
+  },
+  "role_binaries": {
+    "cpp": {
+      "producer": {
+        "implementation": "cpp",
+        "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+      },
+      "collector": {
+        "implementation": "cpp",
+        "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+      },
+      "sink": {
+        "implementation": "cpp",
+        "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+      }
+    },
+    "go": {
+      "producer": {
+        "implementation": "go",
+        "path": "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+      },
+      "collector": {
+        "implementation": "go",
+        "path": "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+      },
+      "sink": {
+        "implementation": "go",
+        "path": "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+      }
+    }
+  },
+  "resource_launcher": {
+    "path": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+    "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+  },
+  "instrumentation": {
+    "go_gc_sidecars": true,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "note": "Go-only runtime sampling adds overhead; histogram and MemStats samples are sequential."
+  },
+  "warmup": {
+    "jobs": [
+      {
+        "index": 0,
+        "impl": "cpp",
+        "scenario": "steady",
+        "admission": "push",
+        "policy": "fifo",
+        "rate": 100,
+        "seed": 42,
+        "repeat": 1,
+        "duration_ms": 1000,
+        "status": "completed",
+        "started_utc": "2026-12-05T07:51:23.006350+00:00",
+        "finished_utc": "2026-12-05T07:51:25.150566+00:00",
+        "started_monotonic_ns": 57312687309568,
+        "finished_monotonic_ns": 57314363988552,
+        "error": null,
+        "run_path": "warmup/cpp/100/steady-seed-42-push-fifo-1/run.json",
+        "cgroup_before": {
+          "cpu_max": "400000 100000",
+          "memory_max": "1073741824"
+        },
+        "result": {
+          "generated": 100,
+          "completed": 100,
+          "producer_drop": 0,
+          "failed_unknown": 0,
+          "completion_during_offer": 100,
+          "completed_after_offer": 0,
+          "completion_offer_messages_per_second": 100.0,
+          "completion_offer_megabytes_per_second": 3.11424,
+          "steady_seconds": 0.5,
+          "steady_completed": 50,
+          "steady_bytes": 1508352,
+          "steady_messages_per_second": 100.0,
+          "steady_megabytes_per_second": 3.016704,
+          "bins": [
+            {
+              "start_s": 0.5,
+              "end_s": 0.666666666,
+              "completed": 16,
+              "bytes": 491776,
+              "messages_per_second": 96.000000384,
+              "megabytes_per_second": 2.950656011802624
+            },
+            {
+              "start_s": 0.666666666,
+              "end_s": 0.833333333,
+              "completed": 18,
+              "bytes": 492288,
+              "messages_per_second": 107.99999978400001,
+              "megabytes_per_second": 2.953727994092544
+            },
+            {
+              "start_s": 0.833333333,
+              "end_s": 1.0,
+              "completed": 16,
+              "bytes": 524288,
+              "messages_per_second": 95.99999980800001,
+              "megabytes_per_second": 3.1457279937085443
+            }
+          ]
+        },
+        "artifacts": {
+          "collector.log": "deb7308fccaa62e6870c2165c5a9b28d5ad9595666dc26202b3c6c4f84da3c8c",
+          "collector.prom": "322e03f62da75e8def44255ccf4e7d9580cbe248e4faf809c6ebea7ae9a4d26a",
+          "outcomes.csv": "222ec7ede41df72c8d20f789565cc5f0d2ef29c67b7adb6283992a0bef677c2e",
+          "producer.log": "04893c37820ffbcac652d8189a6a1824eef2b1ef3710ec8d3f5deacc698bd013",
+          "resources/collector.json": "478f8b3a59c3776feed040a1f8856405ccfc4b1c215dd32c180e210e632d97f0",
+          "resources/producer.json": "e489be310424a8e98497a7fd5afa68419991c9252d60120fb7c900acef389fba",
+          "resources/sink.json": "a1bcbc0d32250def6ae723089e99fb5133be21200d90fe5e947776262182ae2c",
+          "run.json": "a28314c7992e9fc3f180e220c382ce17ea1bcacfd49d3ad394551425af912c3b",
+          "sink.log": "b4a8b2d8b511b0d2f9cbecf84b5d21faeaefa54cbeb1bc93e15eae06bdb7da7a"
+        },
+        "cgroup_after": {
+          "cpu_max": "400000 100000",
+          "memory_max": "1073741824"
+        }
+      },
+      {
+        "index": 1,
+        "impl": "go",
+        "scenario": "steady",
+        "admission": "push",
+        "policy": "fifo",
+        "rate": 100,
+        "seed": 42,
+        "repeat": 1,
+        "duration_ms": 1000,
+        "status": "completed",
+        "started_utc": "2026-12-05T07:51:25.157321+00:00",
+        "finished_utc": "2026-12-05T07:51:27.067515+00:00",
+        "started_monotonic_ns": 57314370746079,
+        "finished_monotonic_ns": 57316280937598,
+        "error": null,
+        "run_path": "warmup/go/100/steady-seed-42-push-fifo-1/run.json",
+        "cgroup_before": {
+          "cpu_max": "400000 100000",
+          "memory_max": "1073741824"
+        },
+        "result": {
+          "generated": 100,
+          "completed": 100,
+          "producer_drop": 0,
+          "failed_unknown": 0,
+          "completion_during_offer": 99,
+          "completed_after_offer": 1,
+          "completion_offer_messages_per_second": 99.0,
+          "completion_offer_megabytes_per_second": 3.081472,
+          "steady_seconds": 0.5,
+          "steady_completed": 50,
+          "steady_bytes": 1508352,
+          "steady_messages_per_second": 100.0,
+          "steady_megabytes_per_second": 3.016704,
+          "bins": [
+            {
+              "start_s": 0.5,
+              "end_s": 0.666666666,
+              "completed": 17,
+              "bytes": 524544,
+              "messages_per_second": 102.000000408,
+              "megabytes_per_second": 3.147264012589056
+            },
+            {
+              "start_s": 0.666666666,
+              "end_s": 0.833333333,
+              "completed": 17,
+              "bytes": 492032,
+              "messages_per_second": 101.99999979600001,
+              "megabytes_per_second": 2.952191994095616
+            },
+            {
+              "start_s": 0.833333333,
+              "end_s": 1.0,
+              "completed": 16,
+              "bytes": 491776,
+              "messages_per_second": 95.99999980800001,
+              "megabytes_per_second": 2.950655994098688
+            }
+          ]
+        },
+        "artifacts": {
+          "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "collector.prom": "640b71a1efdfe71978869aec50b1decfd8fea33e97f79fb7a64b1f520849b89e",
+          "gc/collector-58-gc.json": "7ba7ed1dd706fc4fab082d5b2bb47f3240b58ee2b6c709ae61924d4c2149ba96",
+          "gc/producer-67-gc.json": "6de03dc9200bf25588a3d6267408bc6bc94aaadcd63dc32e9f6e5893dee00dca",
+          "gc/sink-50-gc.json": "d2501d621280bdb41a689ea792e3825a853953e97c80179c544acc612ff43fde",
+          "outcomes.csv": "e8d4f591af9e8d34ebef9b9173276f92b44bd27649893bf1dc7c19324b94ffec",
+          "producer.log": "04893c37820ffbcac652d8189a6a1824eef2b1ef3710ec8d3f5deacc698bd013",
+          "resources/collector.json": "7ab193f93ec518dec84c3bf70253a06dc666b437a4cc70032680c44af263d4cd",
+          "resources/producer.json": "fb0f2237ace0d7784e52bc2317ad59c613009bb378faa8d6eee74f2a3138ad23",
+          "resources/sink.json": "02b5da2909d07c39d1af84d98ec652bef7e63ad5dd2e41e554fff095d6070eb3",
+          "run.json": "d492f666af04a40ef64ad92b48b9f2acb36cd9fba59a66bac027b6260517ad95",
+          "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cgroup_after": {
+          "cpu_max": "400000 100000",
+          "memory_max": "1073741824"
+        }
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:51:27.073782+00:00",
+      "finished_utc": "2026-12-05T07:52:00.828298+00:00",
+      "started_monotonic_ns": 57316287206034,
+      "finished_monotonic_ns": 57349590307548,
+      "error": null,
+      "run_path": "cpp/400/steady-seed-42-push-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3640,
+        "producer_drop": 8360,
+        "failed_unknown": 0,
+        "completion_during_offer": 3373,
+        "completed_after_offer": 267,
+        "completion_offer_messages_per_second": 112.43333333333334,
+        "completion_offer_megabytes_per_second": 3.5043157333333332,
+        "steady_seconds": 15.0,
+        "steady_completed": 1657,
+        "steady_bytes": 51500544,
+        "steady_messages_per_second": 110.46666666666667,
+        "steady_megabytes_per_second": 3.4333696000000002,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 552,
+            "bytes": 17307648,
+            "messages_per_second": 110.4,
+            "megabytes_per_second": 3.4615296
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 533,
+            "bytes": 16685056,
+            "messages_per_second": 106.6,
+            "megabytes_per_second": 3.3370112
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 572,
+            "bytes": 17507840,
+            "messages_per_second": 114.4,
+            "megabytes_per_second": 3.501568
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "30de97638fba3f0eea577fee3f8376dfbffdce2d4f94e7c102db70728f9a2c8e",
+        "collector.prom": "f88a23eed176b3f87ca234f8b91bb2e7a7b7000d72165822cb0148cfd80cbd1d",
+        "outcomes.csv": "76a72c87fe72f1b3b5de058baada0292938676b4faff774883251b0c3ad97d3d",
+        "producer.log": "eebf5784438d7af8fbb0bde56b4ccb827b54b6f910041c7c15d423a898ed5ab1",
+        "resources/collector.json": "b82e738de655d4e24f7dc182e960469273e450da8b8ae7dcf10ed2a83cd4cd4b",
+        "resources/producer.json": "8832f227765f8f3f418ac7f7b5b52d27536303ee566245bb3d3532ff875de924",
+        "resources/sink.json": "a23bbea1b0315f35c8134a3b79ddceccc19c46e135f7a79c70e86317916123cf",
+        "run.json": "5384f7ef67346e7284d4807222a4e4800bb54c079819aa53b2055a6d84e53a7a",
+        "sink.log": "ab8a371d7e21dd37410fcee73ff8209e74be1823b170934cb015c8ffc5fba21f"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 1,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:52:00.834434+00:00",
+      "finished_utc": "2026-12-05T07:52:34.685163+00:00",
+      "started_monotonic_ns": 57349596441224,
+      "finished_monotonic_ns": 57383010177103,
+      "error": null,
+      "run_path": "go/400/steady-seed-42-push-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3920,
+        "producer_drop": 8080,
+        "failed_unknown": 0,
+        "completion_during_offer": 3651,
+        "completed_after_offer": 269,
+        "completion_offer_messages_per_second": 121.7,
+        "completion_offer_megabytes_per_second": 3.7862912,
+        "steady_seconds": 15.0,
+        "steady_completed": 1830,
+        "steady_bytes": 57039360,
+        "steady_messages_per_second": 122.0,
+        "steady_megabytes_per_second": 3.802624,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 608,
+            "bytes": 19077632,
+            "messages_per_second": 121.6,
+            "megabytes_per_second": 3.8155264
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 611,
+            "bytes": 18948352,
+            "messages_per_second": 122.2,
+            "megabytes_per_second": 3.7896704
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 611,
+            "bytes": 19013376,
+            "messages_per_second": 122.2,
+            "megabytes_per_second": 3.8026752000000004
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "1369d29339e23589f7e88be37733c2e2e1567c13699e199f33dea82505130c33",
+        "gc/collector-127-gc.json": "4990fd0d62adf6761a572faf9ebc591dc0f2981cbd799e1ce2caf8bd740df513",
+        "gc/producer-136-gc.json": "6dc0615dd1191aaa5c7bef1c98fde73f176fc5e11388d846550312f14e41c0d2",
+        "gc/sink-119-gc.json": "7346b54d135d734ca318146c1b79fb13785f6512a5c3d32c73277268b7feea49",
+        "outcomes.csv": "79ef8176f828b775424787e7d477e4e39e1a19a3eaf4238074dce2c486e033f1",
+        "producer.log": "e35fdc672fc3ed03509f4957c598804d99b5c36405652ce2048d63878e4797c9",
+        "resources/collector.json": "92eeedd9325ad9eab7678889fb4f518c973c152d99b6f930cccef015eec463ca",
+        "resources/producer.json": "b936f57ae0d4cd95269c7621c74668025da927c0378c63209b9d377aebbd3cd3",
+        "resources/sink.json": "d4ef63ece1c2951b3d7359db053a425817dc025a29454f7882ca6226b96a81a9",
+        "run.json": "b54d8e6c49b0ed3e1cffda6a189c82e9052c11400ea6514fe82b38bbb0b8a225",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 2,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:52:34.691573+00:00",
+      "finished_utc": "2026-12-05T07:53:08.142443+00:00",
+      "started_monotonic_ns": 57383016586464,
+      "finished_monotonic_ns": 57416053156867,
+      "error": null,
+      "run_path": "cpp/200/steady-seed-42-credit-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3681,
+        "producer_drop": 2319,
+        "failed_unknown": 0,
+        "completion_during_offer": 3415,
+        "completed_after_offer": 266,
+        "completion_offer_messages_per_second": 113.83333333333333,
+        "completion_offer_megabytes_per_second": 3.5469397333333332,
+        "steady_seconds": 15.0,
+        "steady_completed": 1661,
+        "steady_bytes": 51826688,
+        "steady_messages_per_second": 110.73333333333333,
+        "steady_megabytes_per_second": 3.4551125333333332,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 584,
+            "bytes": 18193664,
+            "messages_per_second": 116.8,
+            "megabytes_per_second": 3.6387327999999997
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 540,
+            "bytes": 16816896,
+            "messages_per_second": 108.0,
+            "megabytes_per_second": 3.3633792000000002
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 537,
+            "bytes": 16816128,
+            "messages_per_second": 107.4,
+            "megabytes_per_second": 3.3632256000000003
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "59d6019b2cfc343e99dff51a5d6a209c2892eca49430c0f39b2142e266e8b726",
+        "collector.prom": "1d5d9f513ddaa30adff8a9b2ab48ed921c0fb1d9385abbe69255381225019848",
+        "outcomes.csv": "7d24c10f5619cb2adae5f7709e46769afa06373d405dcfd0a8591c644042cd7a",
+        "producer.log": "b4f148a977c20acc146d06154ba89cb8888dca5d06435ad1dd31cb467ff7591c",
+        "resources/collector.json": "cacf979e61d35c7376f1e090868c54f67098a6b5a92fefd3c9a232399ab21172",
+        "resources/producer.json": "b1aa07209c2c472903b3ef04091751b3aa5ac483c4a15d69e98c9a9843248336",
+        "resources/sink.json": "f43ca439e22ab3484eb180eae6d8e06f151f8643dc18cce12fa2644f06c9ad09",
+        "run.json": "ab07286539ae9e5df33966b66ac43f620481e50766029f7d185897ceb2b3ff4a",
+        "sink.log": "363ac4855fb97854a188a39ac7148e914a8f237cdda773beb2739243ae70bcb0"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 3,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:53:08.148978+00:00",
+      "finished_utc": "2026-12-05T07:53:42.046577+00:00",
+      "started_monotonic_ns": 57416059691256,
+      "finished_monotonic_ns": 57449418385127,
+      "error": null,
+      "run_path": "go/200/steady-seed-42-credit-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3876,
+        "producer_drop": 2124,
+        "failed_unknown": 0,
+        "completion_during_offer": 3609,
+        "completed_after_offer": 267,
+        "completion_offer_messages_per_second": 120.3,
+        "completion_offer_megabytes_per_second": 3.7339136,
+        "steady_seconds": 15.0,
+        "steady_completed": 1829,
+        "steady_bytes": 56583936,
+        "steady_messages_per_second": 121.93333333333334,
+        "steady_megabytes_per_second": 3.7722624,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 614,
+            "bytes": 18949120,
+            "messages_per_second": 122.8,
+            "megabytes_per_second": 3.789824
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 616,
+            "bytes": 19079680,
+            "messages_per_second": 123.2,
+            "megabytes_per_second": 3.815936
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 599,
+            "bytes": 18555136,
+            "messages_per_second": 119.8,
+            "megabytes_per_second": 3.7110272
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "9d25722119b5c12768e857e3c8c0c65ae4a976dd41265b25ae0aae175a092b53",
+        "gc/collector-199-gc.json": "6c592c406ed4dff87f4b80f9c19177ddd03ffd58330d5ffe7c5ce7f13c603aae",
+        "gc/producer-207-gc.json": "24bea5ef75796bb2757adebabe494aced00f89c896c926555de7f78e4851043e",
+        "gc/sink-191-gc.json": "db049f98089d1b91428be7c02b59ac94e03876d28aa495069127d286ae300c5f",
+        "outcomes.csv": "a267464ad20f63e72a8334d565a57511902732f19aa40e4c3ef4b0c1a99daf79",
+        "producer.log": "8f1b1f4f1235c16db315fc1d7f4c97a19c13d24aa56245ceb1c0474d1ce46ee6",
+        "resources/collector.json": "5d5f320a18f9524e98c02e7ea2d66627ed113460635c8b799eb884e7b3b43b7f",
+        "resources/producer.json": "3178aa2f50bb7d06f564ec6333299ac7845ed839e5c666f967765c0b51224c35",
+        "resources/sink.json": "a212fb62aab88974a857035fa91484b7459c7c116d8ca56fdb92c64a61560b4a",
+        "run.json": "2f223122624bc108b8d96a738d65c17ea6ef0eab0e478fb65b365b35d13a7073",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 4,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:53:42.053200+00:00",
+      "finished_utc": "2026-12-05T07:54:15.659698+00:00",
+      "started_monotonic_ns": 57449425010470,
+      "finished_monotonic_ns": 57482557733041,
+      "error": null,
+      "run_path": "cpp/200/steady-seed-42-credit-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3627,
+        "producer_drop": 2373,
+        "failed_unknown": 0,
+        "completion_during_offer": 3359,
+        "completed_after_offer": 268,
+        "completion_offer_messages_per_second": 111.96666666666667,
+        "completion_offer_megabytes_per_second": 3.4597632000000003,
+        "steady_seconds": 15.0,
+        "steady_completed": 1621,
+        "steady_bytes": 50255872,
+        "steady_messages_per_second": 108.06666666666666,
+        "steady_megabytes_per_second": 3.3503914666666668,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 523,
+            "bytes": 16162304,
+            "messages_per_second": 104.6,
+            "megabytes_per_second": 3.2324607999999997
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 569,
+            "bytes": 17702144,
+            "messages_per_second": 113.8,
+            "megabytes_per_second": 3.5404288
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 529,
+            "bytes": 16391424,
+            "messages_per_second": 105.8,
+            "megabytes_per_second": 3.2782847999999998
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "9b9102d4dfd7854e63ebcb9fd95bf441fc139c20a6ff87abd8bbbb4bddfa7cd1",
+        "collector.prom": "781816aa4205def1c5c820c3d93a565a7a47636f12a6faaf7103ddbf5a16f8b7",
+        "outcomes.csv": "9fc76d6d9e9b49de2718d5ac86aace50cd625e3eb73cddf957ff4ff0628aae43",
+        "producer.log": "444ca99a97c4383ded141d2014140841aab7ca82f6a28274f4419685f8c6b01a",
+        "resources/collector.json": "bf6c95582f7738e448a71dd5f23a83cb85184d7cd63a4e096a44da32f21a2117",
+        "resources/producer.json": "ab291ea611df31488a7d5407f614fa841f6775ac4f77c186cb8f5277b31044c7",
+        "resources/sink.json": "0f9267ba9feaa44637f9efb825fc4aaa3e98497d68c79ce8187c2693add7c9d5",
+        "run.json": "1ee41a6ae7c211d2ecf7becf6a432f16a566b5f7dc9d26c0a85b50c510a3bacf",
+        "sink.log": "2977d2f42c2076f7ea575b1f3b4ffe6449d5ee0ad0ec7278cd3a0cd3e9c90929"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 5,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:54:15.665786+00:00",
+      "finished_utc": "2026-12-05T07:54:49.548881+00:00",
+      "started_monotonic_ns": 57482563819616,
+      "finished_monotonic_ns": 57515975058180,
+      "error": null,
+      "run_path": "go/200/steady-seed-42-credit-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3909,
+        "producer_drop": 2091,
+        "failed_unknown": 0,
+        "completion_during_offer": 3644,
+        "completed_after_offer": 265,
+        "completion_offer_messages_per_second": 121.46666666666667,
+        "completion_offer_megabytes_per_second": 3.781896533333333,
+        "steady_seconds": 15.0,
+        "steady_completed": 1820,
+        "steady_bytes": 56841728,
+        "steady_messages_per_second": 121.33333333333333,
+        "steady_megabytes_per_second": 3.789448533333333,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 607,
+            "bytes": 18914816,
+            "messages_per_second": 121.4,
+            "megabytes_per_second": 3.7829632
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 605,
+            "bytes": 18979328,
+            "messages_per_second": 121.0,
+            "megabytes_per_second": 3.7958656
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 608,
+            "bytes": 18947584,
+            "messages_per_second": 121.6,
+            "megabytes_per_second": 3.7895168
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "009d770484b01c51baf9a1c2bfa3d1944cb08d2666de9ead46bf279182397e48",
+        "gc/collector-271-gc.json": "85295e602194f1af05759838bd1ab29b10a2251cd0cc9b01373479a3fc9cf2c2",
+        "gc/producer-280-gc.json": "57cd12010d6d948a1b98307e03121cc06521aeef006da84e9cfe29f63dd6f40f",
+        "gc/sink-263-gc.json": "9b48f6327b4e2e0801f059a0ecf4da5cc4481c05e440457c60b7cd99425ad177",
+        "outcomes.csv": "73ce291e1ecd441dc7c415b5dbf5fe4da89bd11c7f4e15327b93cff6d93c053b",
+        "producer.log": "228282f0758230f351cad938c61656dcae87bfc7001bbd9d56cff8a1c8a80674",
+        "resources/collector.json": "fbe2ee360936c884a677f367f5220e53dfec11860a00b9339f3fe0a26ecae131",
+        "resources/producer.json": "1eb980e6b8d564a74f9a2c0e6ab589c49fd5d936ab4e254b47c5c48f52613b76",
+        "resources/sink.json": "eb1a54173bea34ef77b7a56cbf5116ca573c68bc6d10f210f8387cb7a89b2345",
+        "run.json": "97c6d75ad4e1f06b57bc7aafefa8c150f93c7186d6c01f67cab84af533a3e296",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 6,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:54:49.565263+00:00",
+      "finished_utc": "2026-12-05T07:55:23.159879+00:00",
+      "started_monotonic_ns": 57515991440173,
+      "finished_monotonic_ns": 57549107629617,
+      "error": null,
+      "run_path": "cpp/400/steady-seed-42-credit-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3691,
+        "producer_drop": 8309,
+        "failed_unknown": 0,
+        "completion_during_offer": 3421,
+        "completed_after_offer": 270,
+        "completion_offer_messages_per_second": 114.03333333333333,
+        "completion_offer_megabytes_per_second": 3.5361536,
+        "steady_seconds": 15.0,
+        "steady_completed": 1720,
+        "steady_bytes": 53077248,
+        "steady_messages_per_second": 114.66666666666667,
+        "steady_megabytes_per_second": 3.5384832000000004,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 581,
+            "bytes": 18095360,
+            "messages_per_second": 116.2,
+            "megabytes_per_second": 3.619072
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 561,
+            "bytes": 17179904,
+            "messages_per_second": 112.2,
+            "megabytes_per_second": 3.4359808
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 578,
+            "bytes": 17801984,
+            "messages_per_second": 115.6,
+            "megabytes_per_second": 3.5603968
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "8106c264416271d94ad412e31c161e73fb10bb1690749f951eb5043ccb4e8cf6",
+        "collector.prom": "151b5ad1dfae1fe79d00a828168cbe00813dffb6eecda8cf950069a3d336914f",
+        "outcomes.csv": "004e89689a747f6188e6eabb7b28c581f51b93acf666032bde012e5a7d12caaa",
+        "producer.log": "894b2b17da709f6dbd33a09c686525a0561bc82c03cda44984c7bfe7d791f77e",
+        "resources/collector.json": "cf487d0dba799a505b5ad0cd1e81798ee73e1e66b0116891940bece0cfebe93d",
+        "resources/producer.json": "8ee45a26a19e6b7237a3fa4cc0791441cfbe7d4df4cc4dafdddf3cf423e8c18a",
+        "resources/sink.json": "d7d5f17217769e38f6be071a8376516ccebba04ceea8dc5cc98e66b4290c5902",
+        "run.json": "4efb318f598b38d4956a79f0969f6105eac00675c8461e02d7c6334b44233df9",
+        "sink.log": "8107018a1d93baeb9eede06907f3f914d2dcc42b7c7df6df240d0c1ad68e7200"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 7,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:55:23.167009+00:00",
+      "finished_utc": "2026-12-05T07:55:56.974753+00:00",
+      "started_monotonic_ns": 57549114735772,
+      "finished_monotonic_ns": 57582514503216,
+      "error": null,
+      "run_path": "go/400/steady-seed-42-credit-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3915,
+        "producer_drop": 8085,
+        "failed_unknown": 0,
+        "completion_during_offer": 3645,
+        "completed_after_offer": 270,
+        "completion_offer_messages_per_second": 121.5,
+        "completion_offer_megabytes_per_second": 3.7916586666666667,
+        "steady_seconds": 15.0,
+        "steady_completed": 1823,
+        "steady_bytes": 56842496,
+        "steady_messages_per_second": 121.53333333333333,
+        "steady_megabytes_per_second": 3.7894997333333333,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 607,
+            "bytes": 19044864,
+            "messages_per_second": 121.4,
+            "megabytes_per_second": 3.8089728
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 609,
+            "bytes": 18980352,
+            "messages_per_second": 121.8,
+            "megabytes_per_second": 3.7960704
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 607,
+            "bytes": 18817280,
+            "messages_per_second": 121.4,
+            "megabytes_per_second": 3.763456
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "640bbdf8e69e370cae44037640cf7fa019a7701180df8383a8d5af1fdee3ace3",
+        "gc/collector-343-gc.json": "314cc84aafcd3045c447b49dc1676c983763c9654ee4bad060fd4695ecf9e44a",
+        "gc/producer-351-gc.json": "e7c83d0eb2be69f2ef933765cde366c741fdda833df62ed51bbdc18653273291",
+        "gc/sink-335-gc.json": "ff6e8e4d54c8c04abb27d148a5651fe888d49cc94470dc2a88c9c8a6e4e18f55",
+        "outcomes.csv": "769ac8e29ae11d1f722909255645b5d9ff0ef31900bdaa76820c521fbadaa587",
+        "producer.log": "23eb3bc7f17322187135f0c09fb673ea3ecf83064f64a275312f2d9e149323e0",
+        "resources/collector.json": "7e346ffe8aa756bbd46776b51448c9f2e85ee7837b60419a8bd3e79d305bfcb1",
+        "resources/producer.json": "46f0123b570e62eab8e134ddc54b86c5cc0cd977cf6207c16b217e3885bae8c2",
+        "resources/sink.json": "157d6fc0e884188d87d82afc13f3ccbf6774efa804809edb8911d5b465ae92d9",
+        "run.json": "24457dc51b4074bc7bf655177a03a53573a69efb903cc463243a7cbe2f42f165",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 8,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:55:56.981559+00:00",
+      "finished_utc": "2026-12-05T07:56:30.349466+00:00",
+      "started_monotonic_ns": 57582521307184,
+      "finished_monotonic_ns": 57615435485683,
+      "error": null,
+      "run_path": "cpp/200/steady-seed-42-push-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3684,
+        "producer_drop": 2316,
+        "failed_unknown": 0,
+        "completion_during_offer": 3419,
+        "completed_after_offer": 265,
+        "completion_offer_messages_per_second": 113.96666666666667,
+        "completion_offer_megabytes_per_second": 3.5372202666666666,
+        "steady_seconds": 15.0,
+        "steady_completed": 1678,
+        "steady_bytes": 52156160,
+        "steady_messages_per_second": 111.86666666666666,
+        "steady_megabytes_per_second": 3.4770773333333334,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 602,
+            "bytes": 18523392,
+            "messages_per_second": 120.4,
+            "megabytes_per_second": 3.7046783999999997
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 525,
+            "bytes": 16422912,
+            "messages_per_second": 105.0,
+            "megabytes_per_second": 3.2845824
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 551,
+            "bytes": 17209856,
+            "messages_per_second": 110.2,
+            "megabytes_per_second": 3.4419712000000002
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "ac183b1da38178693f4f9792fb6c89e284306ba9c173d648ce8dee7276fbadbc",
+        "collector.prom": "ba2f85dc50fe7fb64007bcecd4bd76a72be399840c13d1e5e2ddfede0aec22f6",
+        "outcomes.csv": "64e98fee857d57f1250b30633f1d7f7220155c9737f16d9866782aafce4a0342",
+        "producer.log": "7dd44ca85aafa205724677076d97075f08d804bb7302abf5c7cfa95697141e9b",
+        "resources/collector.json": "0789e909d24396c10c6f20158fc13bf188b5249c6d66e8d7f0a89f6ee287929e",
+        "resources/producer.json": "26a87f6ad76087973a534f53a509ec1ade1468eaf99833bfb62cecee873cf589",
+        "resources/sink.json": "ce7a31f7a4e1dd18203a95997a73c99865e1737644a9d28b4951d5bafcb89813",
+        "run.json": "b56a178a3440a91aa1fd0e66ea8126ca989dbda8d3f4d4a9a6f41deec8989d89",
+        "sink.log": "3a803dacb18db23509d15b0270dfaf1addc75c36b4290d15715fa1e58a2a3758"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 9,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:56:30.355784+00:00",
+      "finished_utc": "2026-12-05T07:57:04.212245+00:00",
+      "started_monotonic_ns": 57615441804562,
+      "finished_monotonic_ns": 57648834359637,
+      "error": null,
+      "run_path": "go/200/steady-seed-42-push-priority-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3814,
+        "producer_drop": 2186,
+        "failed_unknown": 0,
+        "completion_during_offer": 3547,
+        "completed_after_offer": 267,
+        "completion_offer_messages_per_second": 118.23333333333333,
+        "completion_offer_megabytes_per_second": 3.6922026666666663,
+        "steady_seconds": 15.0,
+        "steady_completed": 1751,
+        "steady_bytes": 54938368,
+        "steady_messages_per_second": 116.73333333333333,
+        "steady_megabytes_per_second": 3.6625578666666665,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 571,
+            "bytes": 18092800,
+            "messages_per_second": 114.2,
+            "megabytes_per_second": 3.61856
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 591,
+            "bytes": 18520576,
+            "messages_per_second": 118.2,
+            "megabytes_per_second": 3.7041152000000004
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 589,
+            "bytes": 18324992,
+            "messages_per_second": 117.8,
+            "megabytes_per_second": 3.6649984
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "e3c273c9bba8729a6ac55a425849c96d2a83d5a05105a31da42c0f9f5df67e53",
+        "gc/collector-414-gc.json": "77365c2ea10fc3a3accaae7f614096653de98091c3580910357f2ffe56cb837d",
+        "gc/producer-423-gc.json": "1c5f705ccbc5c4821ae014a8b4d7153d0e37e4ba51e815bcd57d045342cbebc4",
+        "gc/sink-406-gc.json": "3c25cf63c1fbf10eb1556d91f9245188fdb68df9102a07887908f2c41dcedabe",
+        "outcomes.csv": "5430477a0deee4e863d5e3eb785565a67b899424ec451d0d3a18508826d99013",
+        "producer.log": "85735325cedf569574549524edffdf0186abd7cf5467a27974de9b18f8578414",
+        "resources/collector.json": "01b6d46e47468541ba42ce78bade35d9a4956e9585f8676cbe03b771603b00c6",
+        "resources/producer.json": "f0fa0c27f709793a23f1403ce9e94d40140f59f575f338b88ceea1337b03b304",
+        "resources/sink.json": "a49e4677a39c90116c53261dac8fddf9bdfe1d21c0f7e52a6b046463f7e41be2",
+        "run.json": "dfaeecfa00e711f3b88e1e61f590df8100615d7165b77cb67a4116fed58f198b",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 10,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:57:04.218247+00:00",
+      "finished_utc": "2026-12-05T07:57:38.035289+00:00",
+      "started_monotonic_ns": 57648840361534,
+      "finished_monotonic_ns": 57682136574367,
+      "error": null,
+      "run_path": "cpp/400/steady-seed-42-credit-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3647,
+        "producer_drop": 8353,
+        "failed_unknown": 0,
+        "completion_during_offer": 3377,
+        "completed_after_offer": 270,
+        "completion_offer_messages_per_second": 112.56666666666666,
+        "completion_offer_megabytes_per_second": 3.49568,
+        "steady_seconds": 15.0,
+        "steady_completed": 1628,
+        "steady_bytes": 50810368,
+        "steady_messages_per_second": 108.53333333333333,
+        "steady_megabytes_per_second": 3.3873578666666666,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 553,
+            "bytes": 17242880,
+            "messages_per_second": 110.6,
+            "megabytes_per_second": 3.448576
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 543,
+            "bytes": 16882688,
+            "messages_per_second": 108.6,
+            "megabytes_per_second": 3.3765376000000002
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 532,
+            "bytes": 16684800,
+            "messages_per_second": 106.4,
+            "megabytes_per_second": 3.33696
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "f0b5080b385dcbad633a4b1f902ea6c445d3c8cbcdfc6c9b69b0733f8d74c98a",
+        "collector.prom": "1cd422050d26bc088e1d1c42d28c6d070aab6516c79d364b55c743fadcb5d075",
+        "outcomes.csv": "77d8acbbf0eb733a6ce3412e2c7b0ee7dfa438702aaa0e4d4dad5fa157f26e4e",
+        "producer.log": "5a745d5194d32d5d71068f8e8c9a9061bd942f06f2374e5d900ec527558dcdc5",
+        "resources/collector.json": "bc9899f23807741a6e592f184bd5b115c1e752512289b0c899178dd4d1ea2eba",
+        "resources/producer.json": "51cba6a7ed73f841aedb1239eee30d7eca82965db6bf93eed96e009077eefcd8",
+        "resources/sink.json": "0cb66395c699f4013f6fb71125e065f9a9fb4aae799cd5ddbba77ee29260516c",
+        "run.json": "8ed2d3e2390b7f7647a438820e3d6208ab560980da32c34eb5a26ba1f89434eb",
+        "sink.log": "acc1e3cdcda2cc521af81656d2a457a497c384365b4b29f3824c5c0c1dc471ea"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 11,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:57:38.052406+00:00",
+      "finished_utc": "2026-12-05T07:58:12.046128+00:00",
+      "started_monotonic_ns": 57682153690581,
+      "finished_monotonic_ns": 57715641389070,
+      "error": null,
+      "run_path": "go/400/steady-seed-42-credit-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3908,
+        "producer_drop": 8092,
+        "failed_unknown": 0,
+        "completion_during_offer": 3639,
+        "completed_after_offer": 269,
+        "completion_offer_messages_per_second": 121.3,
+        "completion_offer_megabytes_per_second": 3.7905237333333335,
+        "steady_seconds": 15.0,
+        "steady_completed": 1813,
+        "steady_bytes": 56807424,
+        "steady_messages_per_second": 120.86666666666666,
+        "steady_megabytes_per_second": 3.7871616,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 599,
+            "bytes": 18945280,
+            "messages_per_second": 119.8,
+            "megabytes_per_second": 3.789056
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 607,
+            "bytes": 18979840,
+            "messages_per_second": 121.4,
+            "megabytes_per_second": 3.795968
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 607,
+            "bytes": 18882304,
+            "messages_per_second": 121.4,
+            "megabytes_per_second": 3.7764607999999997
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "fdb3d9ab57419e749bc1ac5a87226e1e63843474f89f591d970d4a4342ab4301",
+        "gc/collector-485-gc.json": "c5f480c230390a9b46df3942d8995153d925d9d452e9972e375dad9c13271764",
+        "gc/producer-493-gc.json": "c7bb6ebb59ab5de37b70f5ee6cb95d7f16a73632a1f51af1aaba5d0f52700f2a",
+        "gc/sink-477-gc.json": "ccb2dcfd8c569c7dc2a4da73f57b99b56aa3dbb05fdf6060157c60b2a093f391",
+        "outcomes.csv": "50a50ee10834a6b89e31e60151882ed044f51fac85e05d94cfcfbc69751fc9f5",
+        "producer.log": "6815a2847e00778a5895d93a79c2071d7426f4115c10b670c50d2aaf2df9f614",
+        "resources/collector.json": "50e006edc6a8c4a17fa95ee1cf9c9f995f5f5eab58c2d54183e19413695d56dc",
+        "resources/producer.json": "063eaafe7401368765e6b56a2fbdc91bfebdde751aa6a754b068a8d7dcf665cf",
+        "resources/sink.json": "cbdb4aea071c8a5526e5718badd14b0d1d6c3fbe2b08e1bf8ce21e8a24b2fcaa",
+        "run.json": "7ec8191e31b746495b7dd9930deef5ccde55e7bd47b23f37b4b3ef52a653286a",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 12,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:58:12.052859+00:00",
+      "finished_utc": "2026-12-05T07:58:45.763553+00:00",
+      "started_monotonic_ns": 57715648121936,
+      "finished_monotonic_ns": 57748888919708,
+      "error": null,
+      "run_path": "cpp/200/steady-seed-42-push-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3599,
+        "producer_drop": 2401,
+        "failed_unknown": 0,
+        "completion_during_offer": 3331,
+        "completed_after_offer": 268,
+        "completion_offer_messages_per_second": 111.03333333333333,
+        "completion_offer_megabytes_per_second": 3.4519381333333334,
+        "steady_seconds": 15.0,
+        "steady_completed": 1629,
+        "steady_bytes": 50810624,
+        "steady_messages_per_second": 108.6,
+        "steady_megabytes_per_second": 3.387374933333333,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 546,
+            "bytes": 17078528,
+            "messages_per_second": 109.2,
+            "megabytes_per_second": 3.4157056
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 547,
+            "bytes": 16948736,
+            "messages_per_second": 109.4,
+            "megabytes_per_second": 3.3897472000000004
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 536,
+            "bytes": 16783360,
+            "messages_per_second": 107.2,
+            "megabytes_per_second": 3.356672
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "f74f98e0ca2fab41724e0ea7761ecb7e4bdaed7b644b85e379d315e5ec32ff83",
+        "collector.prom": "8c0cc9b0ea85f23a9bffa9225d9412511ad3e4d0760fff02a11dffa56f0b2a14",
+        "outcomes.csv": "a4982bb2be604ca60f18bbefe3ecacf1d06c5160c8ee59b854587c7551ccb47f",
+        "producer.log": "b65a090321f4553b223ef88c6dff3c2d473c8bdd2087aeed716754b90866292c",
+        "resources/collector.json": "c7160634b269e5fc644c357fa73149f43f5cb1ac68a431cfa0acab3e049ad9f0",
+        "resources/producer.json": "c4df5faf37e4ec410a428a3591c9c10036cf0785b9214186f3b0140df4e1970e",
+        "resources/sink.json": "f2a2fd058b113d74551c344a8e1b643c36a24980084d618de4d475e4d2f38a99",
+        "run.json": "75e53b94977deed687af48f163ce2de340049fa263999c9f55438bea5fffcdf3",
+        "sink.log": "bfe22c445c8a3d2fc7a7906ed649a363d77d5d8394f95b1eedb7ee6161765ada"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 13,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "rate": 200,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:58:45.770743+00:00",
+      "finished_utc": "2026-12-05T07:59:19.571425+00:00",
+      "started_monotonic_ns": 57748896113811,
+      "finished_monotonic_ns": 57782222747294,
+      "error": null,
+      "run_path": "go/200/steady-seed-42-push-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 6000,
+        "completed": 3839,
+        "producer_drop": 2161,
+        "failed_unknown": 0,
+        "completion_during_offer": 3570,
+        "completed_after_offer": 269,
+        "completion_offer_messages_per_second": 119.0,
+        "completion_offer_megabytes_per_second": 3.6967338666666665,
+        "steady_seconds": 15.0,
+        "steady_completed": 1783,
+        "steady_bytes": 55596800,
+        "steady_messages_per_second": 118.86666666666666,
+        "steady_megabytes_per_second": 3.7064533333333336,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 595,
+            "bytes": 18489088,
+            "messages_per_second": 119.0,
+            "megabytes_per_second": 3.6978176
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 606,
+            "bytes": 18817024,
+            "messages_per_second": 121.2,
+            "megabytes_per_second": 3.7634048
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 582,
+            "bytes": 18290688,
+            "messages_per_second": 116.4,
+            "megabytes_per_second": 3.6581376
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "ecc4722c40e35d8352d1169b089e0bafe3fd8ad1e241617b9bbce888c87a4302",
+        "gc/collector-557-gc.json": "9639a9499b8005a4de2e22d785dc461357a6c4339c8175720ed194365d2a0a7f",
+        "gc/producer-566-gc.json": "42e44413852a9718e3664200683cd455b5c05294fdf7a670fb7a840ff129f09c",
+        "gc/sink-549-gc.json": "eee74918db03d7826c57217507ae6a25db8058c4ffa9308836a40be2011c7500",
+        "outcomes.csv": "cae1cd07b4832aa11150073d071b7771aefcc403b6cd32dcce06057d75457feb",
+        "producer.log": "9d398f2eb258635fee44c1a4d4428d2a051b1f5e1cd86e7bc970ebb7880ac41d",
+        "resources/collector.json": "959227238010199512cdfe460dabc11ea53a971b64de707eee56967abf290ef4",
+        "resources/producer.json": "4f2c5367973ce84a3068bd2f0d89576380f968c012dc277324194f4fbbb334a7",
+        "resources/sink.json": "e8a09946d0d37da586bd734210dccb99da47adca023295c8d37dc10e966e875c",
+        "run.json": "acb672050c7b1a52de308114499425d1f763fae0d9eb58c7869c8e65296bb43f",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 14,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:59:19.578666+00:00",
+      "finished_utc": "2026-12-05T07:59:53.205783+00:00",
+      "started_monotonic_ns": 57782229986871,
+      "finished_monotonic_ns": 57815374760698,
+      "error": null,
+      "run_path": "cpp/400/steady-seed-42-push-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3656,
+        "producer_drop": 8344,
+        "failed_unknown": 0,
+        "completion_during_offer": 3385,
+        "completed_after_offer": 271,
+        "completion_offer_messages_per_second": 112.83333333333333,
+        "completion_offer_megabytes_per_second": 3.515255466666667,
+        "steady_seconds": 15.0,
+        "steady_completed": 1672,
+        "steady_bytes": 52219648,
+        "steady_messages_per_second": 111.46666666666667,
+        "steady_megabytes_per_second": 3.481309866666667,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 528,
+            "bytes": 16586240,
+            "messages_per_second": 105.6,
+            "megabytes_per_second": 3.317248
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 565,
+            "bytes": 17733632,
+            "messages_per_second": 113.0,
+            "megabytes_per_second": 3.5467264
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 579,
+            "bytes": 17899776,
+            "messages_per_second": 115.8,
+            "megabytes_per_second": 3.5799552
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "dfd170c708633691963f460a6d24802043eafc1488582606e3fcff1f512661ef",
+        "collector.prom": "16d6bb0460fe2f2d07172f6549ac966dd741f1bb1f3865e606f88773455f0ec9",
+        "outcomes.csv": "d0e7ce701646accc68f536487190c8a594aca00187e71bbea5f9e7be16bb376a",
+        "producer.log": "117391355adbb3d6974fa483dcd1865f7341da49636974bc9c5e221fddb5977b",
+        "resources/collector.json": "ed9de6c19c3ac820fd9c9d213bde25b8eb5088838e5d66a19f189a0a7f030112",
+        "resources/producer.json": "7a1e5318edd34c33b4ada9ecd153b960900211b7afc39be84ad6ce301d07302f",
+        "resources/sink.json": "d8faa019917638dfbc7ca0edc4c674077f42531c11ecaae2c0e80be295d96565",
+        "run.json": "2dfc21f0753727fca2a2bffb7974caf9daa4d63d975427f7e517112a2184c711",
+        "sink.log": "5e0dd8191e7ab3c46cdd826f3f0c2b88a1fa63c90baae9946a9a63911577632c"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    },
+    {
+      "index": 15,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "rate": 400,
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 30000,
+      "status": "completed",
+      "started_utc": "2026-12-05T07:59:53.212269+00:00",
+      "finished_utc": "2026-12-05T08:00:27.195276+00:00",
+      "started_monotonic_ns": 57815381247506,
+      "finished_monotonic_ns": 57848883664594,
+      "error": null,
+      "run_path": "go/400/steady-seed-42-push-fifo-1/run.json",
+      "cgroup_before": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      },
+      "result": {
+        "generated": 12000,
+        "completed": 3929,
+        "producer_drop": 8071,
+        "failed_unknown": 0,
+        "completion_during_offer": 3660,
+        "completed_after_offer": 269,
+        "completion_offer_messages_per_second": 122.0,
+        "completion_offer_megabytes_per_second": 3.802624,
+        "steady_seconds": 15.0,
+        "steady_completed": 1843,
+        "steady_bytes": 56977664,
+        "steady_messages_per_second": 122.86666666666666,
+        "steady_megabytes_per_second": 3.798510933333333,
+        "bins": [
+          {
+            "start_s": 15.0,
+            "end_s": 20.0,
+            "completed": 611,
+            "bytes": 19045888,
+            "messages_per_second": 122.2,
+            "megabytes_per_second": 3.8091776
+          },
+          {
+            "start_s": 20.0,
+            "end_s": 25.0,
+            "completed": 618,
+            "bytes": 18982656,
+            "messages_per_second": 123.6,
+            "megabytes_per_second": 3.7965312
+          },
+          {
+            "start_s": 25.0,
+            "end_s": 30.0,
+            "completed": 614,
+            "bytes": 18949120,
+            "messages_per_second": 122.8,
+            "megabytes_per_second": 3.789824
+          }
+        ]
+      },
+      "artifacts": {
+        "collector.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "collector.prom": "f224b452219b4339ac74d29a9155e022e91bdb18f9e70fd1585bfffef28861a0",
+        "gc/collector-629-gc.json": "60786d7b6fcdbd59bdbe16c889b5e2e95224f2d8711ae9245983cb4f74f3aa14",
+        "gc/producer-637-gc.json": "a4c2a039929af50315857535ee6df90d69ce106f20494fba47330dd0df2bf1be",
+        "gc/sink-621-gc.json": "891b83dbca8033664047426a0fca40227b1cc3ab937f73c9a007bde26862075e",
+        "outcomes.csv": "3af659ea16b4dcf7cea420e2a1eb9d58a7eefb5823a3934f0fdacc2426352a26",
+        "producer.log": "c6790cf67153f03c02a1aed781bfca6c2a6cedd0f1052e8c184179ed037af1ae",
+        "resources/collector.json": "0ca6d85f5694930c5cb6f08ef870c363402d7f1e0be49ba7da88f0e2f623e3d0",
+        "resources/producer.json": "cdadeb473e2056710dd3f76ac15b76cd743f7b2aebda3597aede616b3ede2e37",
+        "resources/sink.json": "b832884fc2002918f79e01f08d188e317f45b5f47852f534ec6c2dfda349b0c9",
+        "run.json": "93cf1e57f9211f7fe6769e8728f34b3269e880a65f31ce4a5a95a8a48a52f779",
+        "sink.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cgroup_after": {
+        "cpu_max": "400000 100000",
+        "memory_max": "1073741824"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "impl": "cpp",
+      "admission": "push",
+      "policy": "fifo",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8615,
+      "environment_eligible": true
+    },
+    {
+      "impl": "cpp",
+      "admission": "push",
+      "policy": "priority",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8627,
+      "environment_eligible": true
+    },
+    {
+      "impl": "cpp",
+      "admission": "credit",
+      "policy": "fifo",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8623,
+      "environment_eligible": true
+    },
+    {
+      "impl": "cpp",
+      "admission": "credit",
+      "policy": "priority",
+      "status": "inconclusive",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8579,
+      "environment_eligible": true
+    },
+    {
+      "impl": "go",
+      "admission": "push",
+      "policy": "fifo",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8340,
+      "environment_eligible": true
+    },
+    {
+      "impl": "go",
+      "admission": "push",
+      "policy": "priority",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8349,
+      "environment_eligible": true
+    },
+    {
+      "impl": "go",
+      "admission": "credit",
+      "policy": "fifo",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8361,
+      "environment_eligible": true
+    },
+    {
+      "impl": "go",
+      "admission": "credit",
+      "policy": "priority",
+      "status": "observed_plateau_with_backlog",
+      "relative_difference_limit": 0.1,
+      "backlog_threshold": 120,
+      "known_backlog_or_drops": 8355,
+      "environment_eligible": true
+    }
+  ]
+}

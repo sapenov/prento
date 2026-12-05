@@ -1,0 +1,57 @@
+test_changed_binary_is_not_launched (test_bench.BenchTest.test_changed_binary_is_not_launched) ... ok
+test_cli_mixed_raw_metadata_and_nonempty_protection (test_bench.BenchTest.test_cli_mixed_raw_metadata_and_nonempty_protection) ... ok
+test_future_comparison_jobs_alternate_matched_implementations (test_bench.BenchTest.test_future_comparison_jobs_alternate_matched_implementations) ... ok
+test_legacy_binary_keeps_existing_report_identity (test_bench.BenchTest.test_legacy_binary_keeps_existing_report_identity) ... ok
+test_mixed_requires_raw_output_mode (test_bench.BenchTest.test_mixed_requires_raw_output_mode) ... ok
+test_role_binaries_for_each_implementation (test_bench.BenchTest.test_role_binaries_for_each_implementation) ... ok
+test_schedule_covers_each_combination_and_repeats_order (test_bench.BenchTest.test_schedule_covers_each_combination_and_repeats_order) ... ok
+test_seed_parser_rejects_ambiguous_and_invalid_inputs (test_bench.BenchTest.test_seed_parser_rejects_ambiguous_and_invalid_inputs) ... ok
+test_archive_manifest_detects_changed_files (test_bundle.BundleTest.test_archive_manifest_detects_changed_files) ... ok
+test_bundle_rejects_escape_and_symlinks (test_bundle.BundleTest.test_bundle_rejects_escape_and_symlinks) ... ok
+test_bundle_rejects_reserved_metadata_names (test_bundle.BundleTest.test_bundle_rejects_reserved_metadata_names) ... ok
+test_strict_verification_rejects_unlisted_files (test_bundle.BundleTest.test_strict_verification_rejects_unlisted_files) ... ok
+test_failed_test_retains_process_artifacts (test_diagnostics.DiagnosticsTest.test_failed_test_retains_process_artifacts) ... ok
+test_capacity_overflow_emits_incomplete_trailer_and_fails (test_events.CPPRecorderFailureTest.test_capacity_overflow_emits_incomplete_trailer_and_fails) ... skipped 'set PRENTO_CPP_EVENTS_FIXTURE'
+test_scheduled_conversion_is_inside_clock_bracket (test_events.CPPRecorderFailureTest.test_scheduled_conversion_is_inside_clock_bracket) ... skipped 'set PRENTO_CPP_EVENTS_FIXTURE'
+test_write_error_fails_process (test_events.CPPRecorderFailureTest.test_write_error_fails_process) ... skipped 'set PRENTO_CPP_EVENTS_FIXTURE'
+test_all_language_combinations_emit_complete_stages (test_events.EventInteropTest.test_all_language_combinations_emit_complete_stages) ... skipped 'set PRENTO_CPP_BINARY and PRENTO_GO_BINARY'
+test_unwritable_event_location_fails_before_producer_runs (test_events.EventInteropTest.test_unwritable_event_location_fails_before_producer_runs) ... skipped 'set PRENTO_CPP_BINARY and PRENTO_GO_BINARY'
+test_rejects_credit_body_before_grant (test_go_workload_parity.PeerProtocolTest.test_rejects_credit_body_before_grant) ... ok
+test_rejects_wrong_admission_flag (test_go_workload_parity.PeerProtocolTest.test_rejects_wrong_admission_flag) ... ok
+test_actual_producers_match (test_go_workload_parity.WorkloadParity.test_actual_producers_match) ... skipped 'set PRENTO_CPP_BINARY and PRENTO_GO_BINARY'
+test_all_four_modes_complete_and_respect_budget (test_network.NetworkTest.test_all_four_modes_complete_and_respect_budget) ... ok
+test_corrupt_body_never_gets_success_ack (test_network.NetworkTest.test_corrupt_body_never_gets_success_ack) ... ok
+test_idle_sink_connection_can_be_reused (test_network.NetworkTest.test_idle_sink_connection_can_be_reused) ... ok
+test_invalid_options_fail (test_network.NetworkTest.test_invalid_options_fail) ... ok
+test_low_rate_producers_keep_idle_connections (test_network.NetworkTest.test_low_rate_producers_keep_idle_connections) ... ok
+test_overload_accounts_for_every_generated_item (test_network.NetworkTest.test_overload_accounts_for_every_generated_item) ... ok
+test_oversized_header_is_rejected_without_body (test_network.NetworkTest.test_oversized_header_is_rejected_without_body) ... ok
+test_producer_termination_interrupts_scheduled_wait (test_network.NetworkTest.test_producer_termination_interrupts_scheduled_wait) ... ok
+test_reused_port_candidate_keeps_service_endpoints_distinct (test_network.NetworkTest.test_reused_port_candidate_keeps_service_endpoints_distinct) ... ok
+test_sink_loss_produces_explicit_unknown_outcomes (test_network.NetworkTest.test_sink_loss_produces_explicit_unknown_outcomes) ... ok
+test_stalled_body_releases_reservation (test_network.NetworkTest.test_stalled_body_releases_reservation) ... ok
+test_impossible_completed_timestamps_are_rejected (test_report.ReportTest.test_impossible_completed_timestamps_are_rejected) ... ok
+test_matching_modes_require_same_experiment_and_binary (test_report.ReportTest.test_matching_modes_require_same_experiment_and_binary) ... ok
+test_paired_comparison_validates_inputs_and_preserves_failures (test_report.ReportTest.test_paired_comparison_validates_inputs_and_preserves_failures) ... ok
+test_report_includes_losses_and_uses_nearest_rank (test_report.ReportTest.test_report_includes_losses_and_uses_nearest_rank) ... ok
+test_reaps_completed_child_with_cpu_and_peak_rss (test_resource_capture.ResourceCaptureTest.test_reaps_completed_child_with_cpu_and_peak_rss) ... ok
+test_runner_records_final_usage_for_each_role (test_resource_capture.ResourceCaptureTest.test_runner_records_final_usage_for_each_role) ... skipped 'set PRENTO_CPP_BINARY and PRENTO_USAGE_BINARY'
+test_runner_retains_complete_event_sidecars (test_resource_capture.ResourceCaptureTest.test_runner_retains_complete_event_sidecars) ... skipped 'set PRENTO_GO_BINARY and PRENTO_USAGE_BINARY'
+test_runner_retains_gc_sidecars_for_each_go_role (test_resource_capture.ResourceCaptureTest.test_runner_retains_gc_sidecars_for_each_go_role) ... skipped 'set PRENTO_GO_BINARY and PRENTO_USAGE_BINARY'
+test_stop_reaps_running_child (test_resource_capture.ResourceCaptureTest.test_stop_reaps_running_child) ... ok
+test_credit_is_withheld_while_full_then_resumes_after_completion (test_scheduling.SchedulingTest.test_credit_is_withheld_while_full_then_resumes_after_completion) ... ok
+test_fifo_preserves_order_in_both_admission_modes (test_scheduling.SchedulingTest.test_fifo_preserves_order_in_both_admission_modes) ... ok
+test_later_critical_overtakes_earlier_bulk_in_both_admission_modes (test_scheduling.SchedulingTest.test_later_critical_overtakes_earlier_bulk_in_both_admission_modes) ... ok
+test_ready_critical_overtakes_ready_bulk (test_service_priority.ServicePriorityTest.test_ready_critical_overtakes_ready_bulk) ... ok
+test_ready_fifo_preserves_order (test_service_priority.ServicePriorityTest.test_ready_fifo_preserves_order) ... ok
+test_child_dies_when_launcher_is_killed (test_usage.UsageLauncherTest.test_child_dies_when_launcher_is_killed) ... ok
+test_child_streams_and_exit_status (test_usage.UsageLauncherTest.test_child_streams_and_exit_status) ... ok
+test_exec_failure_records_errno_and_exit (test_usage.UsageLauncherTest.test_exec_failure_records_errno_and_exit) ... ok
+test_existing_output_is_not_overwritten_or_launched (test_usage.UsageLauncherTest.test_existing_output_is_not_overwritten_or_launched) ... ok
+test_signal_forwarding_records_termination (test_usage.UsageLauncherTest.test_signal_forwarding_records_termination) ... ok
+test_small_child_rss_excludes_large_python_parent (test_usage.UsageLauncherTest.test_small_child_rss_excludes_large_python_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 11.859s
+
+OK (skipped=9)

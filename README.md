@@ -2,7 +2,7 @@
 
 **Timely telemetry under load.**
 
-C++20 · Linux / TCP · Docker / OCI
+C++20 · Go 1.27 · Linux / TCP · Docker / OCI
 
 [![CI](https://github.com/sapenov/prento/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sapenov/prento/actions/workflows/ci.yml)
 
@@ -10,7 +10,7 @@ When a telemetry pipeline backs up, critical failure signals arrive late—leavi
 
 Prento investigates how to get critical telemetry through sooner when ingestion is under pressure.
 
-**Measured result:** priority-aware push cut mean critical end-to-end latency by **10.4% during bursts** and **13.3% with a slow sink**, versus FIFO push. Across **144 Docker trials**, all **79,236 synthetic messages completed after drain**, with no drops or unknown outcomes.
+**Historical C++ result:** priority-aware push cut mean critical end-to-end latency by **10.4% during bursts** and **13.3% with a slow sink**, versus FIFO push. Across **144 Docker trials**, all **79,236 synthetic messages completed after drain**, with no drops or unknown outcomes.
 
 [View results](#results) · [Run the experiment](#quickstart) · [Explore the architecture](#architecture)
 
@@ -27,6 +27,35 @@ Five-second offered-load windows plus drain; four CPUs and 1 GiB per container o
 - **Use priority-aware push as the default for this workload.** Credits added coordination without a consistent end-to-end latency gain.
 - **Measure the cost to other traffic.** Burst bulk mean latency rose 0.95%, and some critical messages took longer despite the lower mean.
 - **Most remaining delay happens before transmission.** With priority-aware push, pre-send time accounts for 98.7% of critical mean latency in bursts and 98.1% with a slow sink. This interval includes producer FIFO waiting, scheduling lateness, preparation and connection setup.
+
+## Go implementation
+
+Prento also has a Go implementation of the producer, collector and sink. The
+[Go guide](go/README.md) covers building, tests, a trial and interoperability.
+A [recorded cross-language matrix](compare/PARITY-RESULTS.md) exercised all
+four producer/collector language combinations and recorded 35,216 completed
+messages in total, with no drops or unknown outcomes. That result applies to
+the binaries and workloads identified in the report.
+
+The [fresh C++ and Go comparison](compare/REPORT.md) covers 288 matched
+trials on one host. All 158,472 messages completed after drain, with no drops
+or unknown outcomes. The table shows mean critical latency and the reduction
+from priority versus FIFO under push, calculated separately for each language.
+
+| Workload | C++ | Go |
+|---|---:|---:|
+| Burst: priority vs FIFO reduction | 10.01% | 9.32% |
+| Slow sink: priority vs FIFO reduction | 12.08% | 12.25% |
+| Steady push/FIFO: mean critical latency | 1.31 ms | 3.13 ms |
+| Priority push: pre-send share, burst / slow | 98.72% / 98.27% | 98.36% / 97.85% |
+
+In burst and slow workloads, the measured direction of the priority benefit
+held for both implementations; the report does not claim replication of the
+historical magnitudes without an equivalence margin. These results are specific
+to this host and workload. Bootstrap intervals are conditional on three seeds;
+Go-only GC snapshots add unquantified overhead. The report includes uncertainty,
+tail trials, resource measurements, and separate diagnostic and saturation data.
+Quick runs remain functional smoke tests, not performance findings.
 
 ## Quickstart
 

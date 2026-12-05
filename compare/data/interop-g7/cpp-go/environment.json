@@ -1,0 +1,44 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "argv": [
+    "/src/scripts/bench.py",
+    "--impl",
+    "cpp-go",
+    "--cpp-binary",
+    "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+    "--go-binary",
+    "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+    "--output",
+    "/src/compare/data/interop-g7/cpp-go",
+    "--seeds",
+    "42",
+    "--repeats",
+    "1",
+    "--duration-ms",
+    "5000",
+    "--skip-report"
+  ],
+  "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+  "impl": "cpp-go",
+  "role_binaries": {
+    "producer": {
+      "implementation": "cpp",
+      "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    },
+    "collector": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+    },
+    "sink": {
+      "implementation": "cpp",
+      "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0"
+    }
+  },
+  "cgroup_cpu_max": "400000 100000",
+  "cgroup_memory_max": "1073741824"
+}

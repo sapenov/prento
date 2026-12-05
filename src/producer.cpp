@@ -1,4 +1,7 @@
 #include "prento/net.hpp"
+#ifdef PRENTO_EVENT_TRACING
+#include "prento/events.hpp"
+#endif
 #include <condition_variable>
 #include <deque>
 #include <fstream>
@@ -21,6 +24,9 @@ struct Queue {
 };
 }
 int producer(const Args& args) {
+#ifdef PRENTO_EVENT_TRACING
+    auto* events=args.events();
+#endif
     double rate=args.real("rate",200),fraction=args.real("critical-fraction",.05);
     if(rate<=0 || rate>1000000 || fraction<0 || fraction>1)throw std::invalid_argument("invalid rate/fraction");
     auto duration=bounded_int(args.num("duration-ms",3000),"duration-ms",1,3600000);
@@ -44,6 +50,9 @@ int producer(const Args& args) {
     std::vector<Queue> queues(count);
     auto record=[&](const Header& h,int worker,std::uint64_t sent,const char* status) {
         auto end=now_ns();
+#ifdef PRENTO_EVENT_TRACING
+        if(events)events->mark(h.id,"terminal",status);
+#endif
         std::lock_guard lock(outmutex);
         output<<h.id<<','<<worker<<','<<(h.critical?"critical":"bulk")<<','<<h.bytes<<','
               <<h.intended_ns<<','<<sent<<','<<end<<','<<std::fixed<<std::setprecision(6)
@@ -60,6 +69,9 @@ int producer(const Args& args) {
                 q.changed.wait(lock,[&]{return q.done || !q.work.empty();});
                 if(q.work.empty())break;
                 h=q.work.front().header;q.work.pop_front();q.bytes-=h.bytes;
+#ifdef PRENTO_EVENT_TRACING
+                if(events)events->mark(h.id,"dequeued");
+#endif
             }
             std::uint64_t sent=0;
             try {
@@ -67,7 +79,11 @@ int producer(const Args& args) {
                 std::string body(h.bytes,static_cast<char>(h.id%251));
                 h.hash=checksum(body);
                 if(!connection)connection=connect_to(target,timeout);
-                sent=now_ns();send_header(connection.get(),h,timeout);
+                sent=now_ns();
+#ifdef PRENTO_EVENT_TRACING
+                if(events)events->mark(h.id,"sent");
+#endif
+                send_header(connection.get(),h,timeout);
                 if(h.credit) {
                     auto grant=read_header(connection.get(),timeout);
                     if(grant.type!=Grant || grant.id!=h.id || grant.bytes!=h.bytes)throw std::runtime_error("invalid grant/rejection");
@@ -96,12 +112,19 @@ int producer(const Args& args) {
         bool critical=(random()%1000000)<static_cast<std::uint64_t>(fraction*1000000);
         Header h{Announce,critical,mode=="credit",++generated,
                  static_cast<std::uint32_t>(critical?criticalbytes:bulkbytes),0,intended};
+#ifdef PRENTO_EVENT_TRACING
+        if(events){events->scheduled(h.id,h.intended_ns);events->mark(h.id,"created");}
+#endif
         int worker=static_cast<int>((generated-1)%count);
         auto& q=queues[worker];bool rejected=false;
         {
             std::lock_guard lock(q.mutex);
             if(q.work.size()>=static_cast<std::size_t>(queuecap))rejected=true;
-            else {q.work.push_back({h});q.bytes+=h.bytes;q.peakbytes=std::max(q.peakbytes,q.bytes);q.changed.notify_one();}
+            else {q.work.push_back({h});q.bytes+=h.bytes;q.peakbytes=std::max(q.peakbytes,q.bytes);
+#ifdef PRENTO_EVENT_TRACING
+                if(events)events->mark(h.id,"enqueued");
+#endif
+                q.changed.notify_one();}
         }
         if(rejected){++dropped;record(h,worker,0,"producer_drop");}
         double elapsed_ms=offset/1e6;

@@ -1,4 +1,7 @@
 #include "prento/net.hpp"
+#ifdef PRENTO_EVENT_TRACING
+#include "prento/events.hpp"
+#endif
 #include "prento/threads.hpp"
 #include "prento/timing.hpp"
 #include <iostream>
@@ -8,6 +11,9 @@
 
 namespace prento {
 int sink(const Args& args) {
+#ifdef PRENTO_EVENT_TRACING
+    auto* events=args.events();
+#endif
     auto rate=args.real("bytes-per-sec",1048576);
     auto factor=args.real("slow-factor",10);
     if(rate<=0 || factor<1)throw std::invalid_argument("invalid sink rate/factor");
@@ -49,6 +55,9 @@ int sink(const Args& args) {
                         auto multiplier=elapsed>=slowstart && elapsed<slowstart+slowms?factor:1;
                         pause(1000.0*h.bytes/rate*multiplier);
                         if(stopping)break;
+#ifdef PRENTO_EVENT_TRACING
+                        if(events)events->mark(h.id,"sink_completed");
+#endif
                         h.type=Ack;send_header(fd,h,1000);
                     }
                 }

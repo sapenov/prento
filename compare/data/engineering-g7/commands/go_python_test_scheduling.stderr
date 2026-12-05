@@ -1,0 +1,8 @@
+test_credit_is_withheld_while_full_then_resumes_after_completion (test_scheduling.SchedulingTest.test_credit_is_withheld_while_full_then_resumes_after_completion) ... ok
+test_fifo_preserves_order_in_both_admission_modes (test_scheduling.SchedulingTest.test_fifo_preserves_order_in_both_admission_modes) ... ok
+test_later_critical_overtakes_earlier_bulk_in_both_admission_modes (test_scheduling.SchedulingTest.test_later_critical_overtakes_earlier_bulk_in_both_admission_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.443s
+
+OK

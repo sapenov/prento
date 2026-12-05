@@ -1,0 +1,1718 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at_utc": "2026-12-05T05:22:40.781151+00:00",
+  "finished_at_utc": "2026-12-05T05:23:40.328682+00:00",
+  "source_root": "/src",
+  "source_files_sha256": {
+    "CMakeLists.txt": "057ef7c6844e13d9864aec44b4c5836b8c9e860497f931563d9869bf6193eb7e",
+    "go/cmd/prento/main.go": "ddfb71b4164f9a65ef539569638a63050c0a595dca9dbe185806d19ccfffb4ac",
+    "go/cmd/prento/main_test.go": "c484e922bd1d38bda94f96d40984a2d900bcae29a2e7a300f3c8b3bc8d24d42a",
+    "go/cmd/prento/metrics_integration_test.go": "680992ec31c8059cea1175af641188355b3f6f1ff17b345885b02b20f7accddc",
+    "go/cmd/prento/profiles.go": "d7eb9304ae2bc4e9006b6991eb59f2bcb6f7673ba2451ba8cc525f395196bcbe",
+    "go/cmd/prento/profiles_test.go": "f99d2204c39a4cf917fb764a253f54d0ec81ae21cfb2ba888b4966dd68cdfbb4",
+    "go/go.mod": "8d131c7d1beb61973029221e51b3086fa4305840e3dc1eb7b9be2f1298c64fe4",
+    "go/internal/collector/benchmark_test.go": "ee7e731d94c4073caf8f4f3f348663652e07c6ffb9e1d2de5db4a2a703183bbb",
+    "go/internal/collector/core_parity_test.go": "1acdd9145d87429c997d196e48f7ed973014734703174026082efd27652f73a7",
+    "go/internal/collector/gate.go": "93c4800f3859b607b1d574add266bf814cfb72499f9f25b739a82aef62e83274",
+    "go/internal/collector/gate_test.go": "3f70eba35886f3eb99073fc032a3a7148f47b96791bf05ede1165a81e9e5ce3b",
+    "go/internal/collector/leak_test.go": "4cd7320c9f2000dcccd55e8adbb9618ce1f2e519bae170198f6755ba102d08dc",
+    "go/internal/collector/mutation_support_test.go": "a3a2d150bea7ec7a9212f11bfb50bc5f8158ae031124d2b67717a2fee87d9bd4",
+    "go/internal/collector/server.go": "5e3bcba973b31c023679744425ebcc9400f40cfe54a21719d5cdcce5d1a40f01",
+    "go/internal/collector/server_test.go": "430a6cf2cc19f70c7f68024d3c9d5d5ab9da5f7b8b1cf19126f0725cf63f14c8",
+    "go/internal/config/args.go": "6b04d6be03b0ac767bfa079cffabab15eebe1c2de09af22d1ac7fd47769a276a",
+    "go/internal/config/args_test.go": "6f70c79a82895a952e7733ca5e363c8e28dac12a63b2547b7377db89cdc33e1b",
+    "go/internal/events/events.go": "19c4defb63465cfa31328372ed827ede657e615ae0f2d881ba49057f444102e2",
+    "go/internal/events/events_other.go": "32d713ba58a76dc5b68397a3372561a35669b21410516ecb21bc887a1f66bef6",
+    "go/internal/events/events_test.go": "697386c494f86f783ea8a5fa80e0232e2182e2ccd1065069ffbbf54b1bc95831",
+    "go/internal/metrics/gc.go": "78e1de5e7c482214a0b7b90d586586ec1cbd5e00a822d5b5c9eba67e16fcbd99",
+    "go/internal/metrics/gc_test.go": "435b8c70d69951646df1f6b40f628c7990982a1c811248e5d8a131c25dc2ab89",
+    "go/internal/producer/leak_test.go": "6a0c7ab6d4965926c227bd57d39a00ae6d79fba266bae2a77e3b0bf8593a3354",
+    "go/internal/producer/producer.go": "0b2f6c39da5221388e386ee4bcfc4f176c223843507f5a94688e7dda5c397447",
+    "go/internal/producer/producer_test.go": "3becbdcbd28aa6775eef913028b3796b56b833697db15ff82dca8fe3d31cd73c",
+    "go/internal/producer/schedule_synctest_test.go": "fbfcddfc11820443914208809927ae7ab689f458e905e2cf2495a47dedcb3d6b",
+    "go/internal/scenario/mt.go": "96dc621537322dc9f7a0bf585188791030e67a5dbc1db6d8e24ccd8b155c1843",
+    "go/internal/scenario/mt_test.go": "ae98bbfb5be63c231d04af5d5a0e55fcb227a3ed606bc2dabe31e6f555fac010",
+    "go/internal/sink/leak_test.go": "5f4881cb6a74b156f4c0f4ff8c9ba40647a997aa68648fadf618411ff39c095b",
+    "go/internal/sink/sink.go": "62a42d12ea537e712ea36b83859dad403017ffaa70c4a6b15842b19aa45b0d91",
+    "go/internal/sink/sink_test.go": "a163201e6005a513da5c62c563d79617faf4e7c31a9cf0562bda160005530afd",
+    "go/internal/sink/timing_parity_test.go": "df19e1bd224a16a20ed9bba4e7f902d96dae9203d20c0ecad1e56923ce9042bc",
+    "go/internal/wire/wire.go": "e617325d1b8d4e4d1a3b2f886d7b8a60e1caa62c3c474226fd62ef583f664241",
+    "go/internal/wire/wire_test.go": "84e66c87e60cab24bcb584c8fddd6cedb6ae2aa7b86794b90916b710f198e008",
+    "include/prento/app.hpp": "ca3451710e53932c6891c9ff8fde26978ca581a6d0c97f1d0189648aebecd39b",
+    "include/prento/core.hpp": "3a91c654240266450658452134c4d11770253a4d61c20081cfbfda84c1a6230e",
+    "include/prento/events.hpp": "898b4a065a87e634231b81b21cd8329064324e1aedda3a7eaf7d801300d589d9",
+    "include/prento/net.hpp": "88c829629b059b3421222645a9dca4d19799e3c8e7e862f2c9b459dc6a7fbfc0",
+    "include/prento/threads.hpp": "a2ac63c4305a3d5a2ef0805dcfe0f099599d33550ba76570e2dab64eb091433e",
+    "include/prento/timing.hpp": "3a2f0451db2af7f94271eb415662471ebb9794c6ccbb1728f12679c3539b7d56",
+    "scripts/bench.py": "cbd85ddb8ecb93f8c40cc9a13eeec386c5b49c6a0467be9376881df80b6ed1b7",
+    "scripts/bundle.py": "bcf4674b1556b2c79cd340f446930bfa80689fc8b1920039a5a865e9edc0c706",
+    "scripts/compare_report.py": "02e9d5b46d323111268ce31211065aa8a93f429335b1ff6163326ec3222894b5",
+    "scripts/compare_run.py": "41840be48f48154a5cdb299ca50cd66ede5dd479c48b2609c5f8e6b9e1b053f5",
+    "scripts/engineering.py": "589d1778110e0b116d1e16a760fb5d640b6ffb3d3913677c1f8774fdf76af333",
+    "scripts/event_diagnostics.py": "0125af5ffcb1163ff0e709844ba954af7f1025349443afc36d00839961bc84f2",
+    "scripts/export_events.py": "212ea19a437e4203bfe4b222db6bbfb4620aa08051685e9cd675abc68a1dde5c",
+    "scripts/go_mutation_checks.py": "596582532d25bbfb2638bc9f7cc550d4abb7b136b8533a8a3cdd47022494497f",
+    "scripts/interop.py": "4135232fcbd2d79a641680d004922a55740b94e26da8beb68376119857234516",
+    "scripts/mutation_checks.py": "bb7b4154d0cd9e748882f1ec675ddfc02023fe5d1f4feba486ad6d683fd9a9f3",
+    "scripts/report.py": "2c2186b1ba72c3ea6686ffeddffe28fc334a9dd9cca69b520fb26c392d533824",
+    "scripts/saturation_run.py": "84a710689e0413c2cd921e9c9f7191eecf5c929d40f3d11b1d259392e0b18d4b",
+    "scripts/test_compare_report.py": "b12f1bd1e7efb188a232a19b43a980a5725399b4cd8a815abdfb49217c44ed0e",
+    "scripts/test_compare_run.py": "1c3dba7064f454288341341601a47278fd55a9fa2745a98aab4451bd6612cc48",
+    "scripts/test_engineering.py": "cd25cb9cbc1a3b2a34ebf89096c5ee7d8492e58070122e603e47df6f305d73be",
+    "scripts/test_event_diagnostics.py": "ad7ec69c2b6e609dfcb1a69083de7276984681cb450ff9b1cfcbd8b1c856cf5e",
+    "scripts/test_export_events.py": "97ed7c195597dcbe6f389ded780e7abdae37f175654235bedd22c864f8ea5509",
+    "scripts/test_go_mutation_checks.py": "b8a5a1d5fbe84d995c01d817f67d516e107513d3768fcbdf5f98096e5c657d71",
+    "scripts/test_interop.py": "db8e834c5329abe91f7ff97b81977d11a203da0eca0b3a2a26b5689d6f9db441",
+    "scripts/test_saturation_run.py": "c5de558ec93376527669e6592a0464259f7557da4c90b5aee292a2a114d0a966",
+    "scripts/verify_bundle.py": "cd4734e3ea62acbd500ca6947e2fd1cd394aaea664f76ce56930cbcbffdfa54d",
+    "src/collector.cpp": "ce63aa1c07d9e5bf2eb9cd2f9d9ccd77919c154179b5015490fc50eccbcc7778",
+    "src/main.cpp": "8ce2e2f5daf8ce1b061918ed8db4a175d58c5407f8b95b54bd817ff761479e50",
+    "src/producer.cpp": "92584d3720114ca53a33a843489cff3e912adc74d8e15eec9da2ee1d3ce68e50",
+    "src/sink.cpp": "c15e023378e4aeb0ccb4f0bf1c3028826d835b73422f8a2d29e587d6ef041e99",
+    "tests/core_test.cpp": "8739f6b63634d5f4516ea0594fec26ec2778dfc8d01b3cd01459e8a530b01a58",
+    "tests/fixtures/events_fixture.cpp": "de6fb02c42dcbbcc2ec87408a82ff4c8af5bd8c4c82158294a201c000739c2c1",
+    "tests/fixtures/monotonic_clock.cpp": "afc9303f8a56bcd62c25bf179c31bf1f15fa917da034bc53a945f738c55bbfe1",
+    "tests/fixtures/mt_fixture.cpp": "a025ec158977086b92b4c9f23da3cbc0140719096974c7a4e06bd8991f28d7e1",
+    "tests/fixtures/wire_fixture.cpp": "6b228bc89223bbff301bcba32b1aee3b633f23ef4211389fa5a975a4702a2b78",
+    "tests/test_bench.py": "82ad1cf7470dd247809b87181bd0ba6f9a15daf8619942282fdc737249fe0326",
+    "tests/test_bundle.py": "89d789bf838d8688acdbced267178f02801fcec70f1d3906f8d18ac6e76d07bd",
+    "tests/test_diagnostics.py": "fba5197e82278c80a43eddbbdd86f3397d2a8e0cade0635c0a65bbb884a4ee98",
+    "tests/test_events.py": "02f511d87b017e48f7ba15cbfbbdc14f423a79fbe92186af9126c283ec5541c4",
+    "tests/test_go_workload_parity.py": "17d7c8250a41dcec69b47fb186c4911ef175fc0b70ad7d530163b1ed32b3efd2",
+    "tests/test_network.py": "e2cc0d66ba2ee94d2c42a55b76e18d2cf9fbe329f05131966dc66bac8a48d715",
+    "tests/test_report.py": "c1402862b7bbab5c6beb13029e6fd6f47f60f4a98824e0ccdac3e9d90fb51af1",
+    "tests/test_resource_capture.py": "538dcd8da7435cab962eb053a649b8edf4943a1a666fb881d8c20978404e7bf0",
+    "tests/test_scheduling.py": "e23efd329a733d90084ede30c3fa56cebf4157a71f2fbf42474ed25d5076d09a",
+    "tests/test_service_priority.py": "a891f51626d78ba3078a4075b7e7adb85a60b9d1d9722eec21f2f20e91406f22",
+    "tests/test_usage.py": "1c39577199686beff7164bd0a7aef16c8ab6e21b209a9f5235b8728679078607",
+    "tools/prento_usage.cpp": "645a18f12a863ec279371e4029079a5fb8c30c87c931cd21df838429877c7f94"
+  },
+  "source_stable": true,
+  "cpp_source_root": "/src/build/source-g6",
+  "cpp_source_files_sha256": {
+    "CMakeLists.txt": "057ef7c6844e13d9864aec44b4c5836b8c9e860497f931563d9869bf6193eb7e",
+    "go/cmd/prento/main.go": "453b022588f42b1eb85000e442039cec607e48755f9257203682c1876bb4a464",
+    "go/cmd/prento/main_test.go": "c484e922bd1d38bda94f96d40984a2d900bcae29a2e7a300f3c8b3bc8d24d42a",
+    "go/cmd/prento/profiles.go": "d7eb9304ae2bc4e9006b6991eb59f2bcb6f7673ba2451ba8cc525f395196bcbe",
+    "go/cmd/prento/profiles_test.go": "f99d2204c39a4cf917fb764a253f54d0ec81ae21cfb2ba888b4966dd68cdfbb4",
+    "go/go.mod": "8d131c7d1beb61973029221e51b3086fa4305840e3dc1eb7b9be2f1298c64fe4",
+    "go/internal/collector/benchmark_test.go": "ee7e731d94c4073caf8f4f3f348663652e07c6ffb9e1d2de5db4a2a703183bbb",
+    "go/internal/collector/core_parity_test.go": "1acdd9145d87429c997d196e48f7ed973014734703174026082efd27652f73a7",
+    "go/internal/collector/gate.go": "93c4800f3859b607b1d574add266bf814cfb72499f9f25b739a82aef62e83274",
+    "go/internal/collector/gate_test.go": "3f70eba35886f3eb99073fc032a3a7148f47b96791bf05ede1165a81e9e5ce3b",
+    "go/internal/collector/leak_test.go": "4cd7320c9f2000dcccd55e8adbb9618ce1f2e519bae170198f6755ba102d08dc",
+    "go/internal/collector/mutation_support_test.go": "a3a2d150bea7ec7a9212f11bfb50bc5f8158ae031124d2b67717a2fee87d9bd4",
+    "go/internal/collector/server.go": "7d7bf055dff4f2d0bdac750309e97a3c019feac763fd11965f3df07e6aaf5ff3",
+    "go/internal/collector/server_test.go": "430a6cf2cc19f70c7f68024d3c9d5d5ab9da5f7b8b1cf19126f0725cf63f14c8",
+    "go/internal/config/args.go": "6b04d6be03b0ac767bfa079cffabab15eebe1c2de09af22d1ac7fd47769a276a",
+    "go/internal/config/args_test.go": "6f70c79a82895a952e7733ca5e363c8e28dac12a63b2547b7377db89cdc33e1b",
+    "go/internal/producer/leak_test.go": "6a0c7ab6d4965926c227bd57d39a00ae6d79fba266bae2a77e3b0bf8593a3354",
+    "go/internal/producer/producer.go": "192e60dd8b7ea36930316ebe33b486bb8920c2e768b5074baa178e576db92e31",
+    "go/internal/producer/producer_test.go": "3becbdcbd28aa6775eef913028b3796b56b833697db15ff82dca8fe3d31cd73c",
+    "go/internal/producer/schedule_synctest_test.go": "fbfcddfc11820443914208809927ae7ab689f458e905e2cf2495a47dedcb3d6b",
+    "go/internal/scenario/mt.go": "96dc621537322dc9f7a0bf585188791030e67a5dbc1db6d8e24ccd8b155c1843",
+    "go/internal/scenario/mt_test.go": "ae98bbfb5be63c231d04af5d5a0e55fcb227a3ed606bc2dabe31e6f555fac010",
+    "go/internal/sink/leak_test.go": "5f4881cb6a74b156f4c0f4ff8c9ba40647a997aa68648fadf618411ff39c095b",
+    "go/internal/sink/sink.go": "1f9e83eee11e80c1926b1860d1e3c6dbe8696edb84f1f13fd757a89bbf7ee996",
+    "go/internal/sink/sink_test.go": "a163201e6005a513da5c62c563d79617faf4e7c31a9cf0562bda160005530afd",
+    "go/internal/sink/timing_parity_test.go": "df19e1bd224a16a20ed9bba4e7f902d96dae9203d20c0ecad1e56923ce9042bc",
+    "go/internal/wire/wire.go": "e617325d1b8d4e4d1a3b2f886d7b8a60e1caa62c3c474226fd62ef583f664241",
+    "go/internal/wire/wire_test.go": "84e66c87e60cab24bcb584c8fddd6cedb6ae2aa7b86794b90916b710f198e008",
+    "include/prento/app.hpp": "2bdf7a4130610fcbde1d87bc2904e1e6b7edd759f87ecdfc9e86fc253e89e09c",
+    "include/prento/core.hpp": "3a91c654240266450658452134c4d11770253a4d61c20081cfbfda84c1a6230e",
+    "include/prento/net.hpp": "88c829629b059b3421222645a9dca4d19799e3c8e7e862f2c9b459dc6a7fbfc0",
+    "include/prento/threads.hpp": "a2ac63c4305a3d5a2ef0805dcfe0f099599d33550ba76570e2dab64eb091433e",
+    "include/prento/timing.hpp": "3a2f0451db2af7f94271eb415662471ebb9794c6ccbb1728f12679c3539b7d56",
+    "scripts/bench.py": "619400eb74ea0cc45e9dd7ae6508c2a132ebd394f8969deb4c1e11fa790b5dcb",
+    "scripts/bundle.py": "bcf4674b1556b2c79cd340f446930bfa80689fc8b1920039a5a865e9edc0c706",
+    "scripts/go_mutation_checks.py": "596582532d25bbfb2638bc9f7cc550d4abb7b136b8533a8a3cdd47022494497f",
+    "scripts/interop.py": "09bf421f992ea93762982bf2384236eb8b9ca69fe11f7a427c0dace35b8639da",
+    "scripts/mutation_checks.py": "bb7b4154d0cd9e748882f1ec675ddfc02023fe5d1f4feba486ad6d683fd9a9f3",
+    "scripts/report.py": "2c2186b1ba72c3ea6686ffeddffe28fc334a9dd9cca69b520fb26c392d533824",
+    "scripts/test_go_mutation_checks.py": "b8a5a1d5fbe84d995c01d817f67d516e107513d3768fcbdf5f98096e5c657d71",
+    "scripts/test_interop.py": "8ebc6dabbaa44766d5ea3afb0cfbbd8caae1a6910134c031b21b57719b44c438",
+    "scripts/verify_bundle.py": "cd4734e3ea62acbd500ca6947e2fd1cd394aaea664f76ce56930cbcbffdfa54d",
+    "src/collector.cpp": "d740626cb0ea3a7f6e9467ff4e6122c04d97b0c1b88c89da61ada01c1a1b5bee",
+    "src/main.cpp": "08981c7fa5c0ff9b7393ac1356d3e4baf4715bd8c728cd5a0a8d7cc042e4994b",
+    "src/producer.cpp": "8caae89c1dd1cf991fc103a510dca1d732d8292ef54389460fc3adc0b4eccf6a",
+    "src/sink.cpp": "71a6bcaa00320bddac3d4184843b636534ca1f10a2cefde0da4fba7a387ab3b0",
+    "tests/core_test.cpp": "8739f6b63634d5f4516ea0594fec26ec2778dfc8d01b3cd01459e8a530b01a58",
+    "tests/fixtures/mt_fixture.cpp": "a025ec158977086b92b4c9f23da3cbc0140719096974c7a4e06bd8991f28d7e1",
+    "tests/fixtures/wire_fixture.cpp": "6b228bc89223bbff301bcba32b1aee3b633f23ef4211389fa5a975a4702a2b78",
+    "tests/test_bench.py": "82ad1cf7470dd247809b87181bd0ba6f9a15daf8619942282fdc737249fe0326",
+    "tests/test_bundle.py": "89d789bf838d8688acdbced267178f02801fcec70f1d3906f8d18ac6e76d07bd",
+    "tests/test_diagnostics.py": "fba5197e82278c80a43eddbbdd86f3397d2a8e0cade0635c0a65bbb884a4ee98",
+    "tests/test_go_workload_parity.py": "17d7c8250a41dcec69b47fb186c4911ef175fc0b70ad7d530163b1ed32b3efd2",
+    "tests/test_network.py": "e2cc0d66ba2ee94d2c42a55b76e18d2cf9fbe329f05131966dc66bac8a48d715",
+    "tests/test_report.py": "c1402862b7bbab5c6beb13029e6fd6f47f60f4a98824e0ccdac3e9d90fb51af1",
+    "tests/test_scheduling.py": "e23efd329a733d90084ede30c3fa56cebf4157a71f2fbf42474ed25d5076d09a",
+    "tests/test_service_priority.py": "a891f51626d78ba3078a4075b7e7adb85a60b9d1d9722eec21f2f20e91406f22"
+  },
+  "cpp_source_stable": true,
+  "cpp_source_provenance": {
+    "declared_commit": "e84aa083463aec844ccb0a7211eeaf0b68dea087",
+    "verification": "caller-declared; not verified against Git",
+    "note": "C++ inventory, fresh CMake build and core test use this source root. Shared Python suites use the current tree and the freshly built C++ executable."
+  },
+  "source_fingerprint_scope": "CMakeLists.txt, Go module files, C++ src/include, Go sources, Python/C++/JSON test files, Python scripts and C++ tools; not the entire repository or historical results.",
+  "line_method": "Physical: lines; nonblank: lines with non-whitespace; code-bearing: nonblank lexical lines outside comments or in multiline literals, including braces and directives; not AST statements.",
+  "inventory": {
+    "cpp": {
+      "files": [
+        {
+          "path": "include/prento/app.hpp",
+          "sha256": "2bdf7a4130610fcbde1d87bc2904e1e6b7edd759f87ecdfc9e86fc253e89e09c",
+          "physical": 26,
+          "nonblank": 25,
+          "code_bearing": 25
+        },
+        {
+          "path": "include/prento/core.hpp",
+          "sha256": "3a91c654240266450658452134c4d11770253a4d61c20081cfbfda84c1a6230e",
+          "physical": 59,
+          "nonblank": 56,
+          "code_bearing": 54
+        },
+        {
+          "path": "include/prento/net.hpp",
+          "sha256": "88c829629b059b3421222645a9dca4d19799e3c8e7e862f2c9b459dc6a7fbfc0",
+          "physical": 131,
+          "nonblank": 130,
+          "code_bearing": 128
+        },
+        {
+          "path": "include/prento/threads.hpp",
+          "sha256": "a2ac63c4305a3d5a2ef0805dcfe0f099599d33550ba76570e2dab64eb091433e",
+          "physical": 33,
+          "nonblank": 32,
+          "code_bearing": 31
+        },
+        {
+          "path": "include/prento/timing.hpp",
+          "sha256": "3a2f0451db2af7f94271eb415662471ebb9794c6ccbb1728f12679c3539b7d56",
+          "physical": 17,
+          "nonblank": 16,
+          "code_bearing": 15
+        },
+        {
+          "path": "src/collector.cpp",
+          "sha256": "d740626cb0ea3a7f6e9467ff4e6122c04d97b0c1b88c89da61ada01c1a1b5bee",
+          "physical": 146,
+          "nonblank": 145,
+          "code_bearing": 145
+        },
+        {
+          "path": "src/main.cpp",
+          "sha256": "08981c7fa5c0ff9b7393ac1356d3e4baf4715bd8c728cd5a0a8d7cc042e4994b",
+          "physical": 60,
+          "nonblank": 59,
+          "code_bearing": 59
+        },
+        {
+          "path": "src/producer.cpp",
+          "sha256": "8caae89c1dd1cf991fc103a510dca1d732d8292ef54389460fc3adc0b4eccf6a",
+          "physical": 120,
+          "nonblank": 119,
+          "code_bearing": 118
+        },
+        {
+          "path": "src/sink.cpp",
+          "sha256": "71a6bcaa00320bddac3d4184843b636534ca1f10a2cefde0da4fba7a387ab3b0",
+          "physical": 63,
+          "nonblank": 62,
+          "code_bearing": 62
+        }
+      ],
+      "totals": {
+        "physical": 655,
+        "nonblank": 644,
+        "code_bearing": 637
+      }
+    },
+    "go": {
+      "files": [
+        {
+          "path": "go/cmd/prento/main.go",
+          "sha256": "ddfb71b4164f9a65ef539569638a63050c0a595dca9dbe185806d19ccfffb4ac",
+          "physical": 145,
+          "nonblank": 135,
+          "code_bearing": 135
+        },
+        {
+          "path": "go/cmd/prento/profiles.go",
+          "sha256": "d7eb9304ae2bc4e9006b6991eb59f2bcb6f7673ba2451ba8cc525f395196bcbe",
+          "physical": 44,
+          "nonblank": 42,
+          "code_bearing": 41
+        },
+        {
+          "path": "go/internal/collector/gate.go",
+          "sha256": "93c4800f3859b607b1d574add266bf814cfb72499f9f25b739a82aef62e83274",
+          "physical": 198,
+          "nonblank": 183,
+          "code_bearing": 174
+        },
+        {
+          "path": "go/internal/collector/server.go",
+          "sha256": "5e3bcba973b31c023679744425ebcc9400f40cfe54a21719d5cdcce5d1a40f01",
+          "physical": 287,
+          "nonblank": 274,
+          "code_bearing": 270
+        },
+        {
+          "path": "go/internal/config/args.go",
+          "sha256": "6b04d6be03b0ac767bfa079cffabab15eebe1c2de09af22d1ac7fd47769a276a",
+          "physical": 140,
+          "nonblank": 134,
+          "code_bearing": 125
+        },
+        {
+          "path": "go/internal/events/events.go",
+          "sha256": "19c4defb63465cfa31328372ed827ede657e615ae0f2d881ba49057f444102e2",
+          "physical": 199,
+          "nonblank": 183,
+          "code_bearing": 173
+        },
+        {
+          "path": "go/internal/events/events_other.go",
+          "sha256": "32d713ba58a76dc5b68397a3372561a35669b21410516ecb21bc887a1f66bef6",
+          "physical": 25,
+          "nonblank": 20,
+          "code_bearing": 18
+        },
+        {
+          "path": "go/internal/metrics/gc.go",
+          "sha256": "78e1de5e7c482214a0b7b90d586586ec1cbd5e00a822d5b5c9eba67e16fcbd99",
+          "physical": 130,
+          "nonblank": 121,
+          "code_bearing": 115
+        },
+        {
+          "path": "go/internal/producer/producer.go",
+          "sha256": "0b2f6c39da5221388e386ee4bcfc4f176c223843507f5a94688e7dda5c397447",
+          "physical": 317,
+          "nonblank": 306,
+          "code_bearing": 301
+        },
+        {
+          "path": "go/internal/scenario/mt.go",
+          "sha256": "96dc621537322dc9f7a0bf585188791030e67a5dbc1db6d8e24ccd8b155c1843",
+          "physical": 42,
+          "nonblank": 39,
+          "code_bearing": 34
+        },
+        {
+          "path": "go/internal/sink/sink.go",
+          "sha256": "62a42d12ea537e712ea36b83859dad403017ffaa70c4a6b15842b19aa45b0d91",
+          "physical": 200,
+          "nonblank": 190,
+          "code_bearing": 184
+        },
+        {
+          "path": "go/internal/wire/wire.go",
+          "sha256": "e617325d1b8d4e4d1a3b2f886d7b8a60e1caa62c3c474226fd62ef583f664241",
+          "physical": 92,
+          "nonblank": 82,
+          "code_bearing": 75
+        }
+      ],
+      "totals": {
+        "physical": 1819,
+        "nonblank": 1709,
+        "code_bearing": 1645
+      }
+    }
+  },
+  "frozen_binaries": {
+    "cpp": {
+      "path": "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "size_bytes": 150464
+    },
+    "go": {
+      "path": "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "size_bytes": 10564114
+    }
+  },
+  "builds": {
+    "cpp": {
+      "passed": true,
+      "wall_seconds": 3.5008167830000003,
+      "definition": "CMake Release configure plus prento target",
+      "commands": [
+        "cpp_configure",
+        "cpp_build"
+      ],
+      "built_binary": {
+        "path": "artifacts/prento-cpp",
+        "sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "size_bytes": 150464
+      },
+      "matches_frozen": true
+    },
+    "go": {
+      "passed": true,
+      "wall_seconds": 20.582144869,
+      "definition": "go build with fresh GOCACHE and GOMODCACHE; default build flags",
+      "commands": [
+        "go_build"
+      ],
+      "built_binary": {
+        "path": "artifacts/prento-go",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "size_bytes": 10564114
+      },
+      "matches_frozen": true
+    }
+  },
+  "tests": {
+    "go": {
+      "command": "go_test",
+      "wall_seconds": 9.675763727,
+      "passed": true,
+      "counts": {
+        "top_level_tests": {
+          "passed": 69,
+          "failed": 0,
+          "skipped": 3
+        },
+        "subtests": {
+          "passed": 52,
+          "failed": 0,
+          "skipped": 0
+        },
+        "fuzz_targets": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "fuzz_seed_cases": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "other": {
+          "passed": 0,
+          "failed": 0,
+          "skipped": 0
+        }
+      },
+      "note": "Runs after the fresh Go build, so build cache is partly warm. Top-level Test functions, subtests, fuzz targets and fuzz seed cases are counted separately; no equivalence with C++ assertions implied."
+    },
+    "cpp_core": {
+      "command": "cpp_core_test",
+      "wall_seconds": 0.007741578,
+      "passed": true,
+      "checks": 18,
+      "source_root": "/src/build/source-g6"
+    },
+    "cpp_python": {
+      "command": "cpp_python_tests",
+      "wall_seconds": 12.156451556,
+      "counts": {
+        "methods_run": 52,
+        "reported_seconds": 11.859,
+        "skipped": 9,
+        "passed": true
+      },
+      "note": "Current-tree shared Python unittest methods run against the fresh C++ executable; includes runner/QA tests, skips remain separate."
+    },
+    "go_python_process": [
+      {
+        "command": "go_python_test_network",
+        "wall_seconds": 8.768104582,
+        "counts": {
+          "methods_run": 11,
+          "reported_seconds": 8.624,
+          "skipped": 0,
+          "passed": true
+        }
+      },
+      {
+        "command": "go_python_test_scheduling",
+        "wall_seconds": 0.589262921,
+        "counts": {
+          "methods_run": 3,
+          "reported_seconds": 0.443,
+          "skipped": 0,
+          "passed": true
+        }
+      },
+      {
+        "command": "go_python_test_service_priority",
+        "wall_seconds": 0.316955201,
+        "counts": {
+          "methods_run": 2,
+          "reported_seconds": 0.142,
+          "skipped": 0,
+          "passed": true
+        }
+      }
+    ]
+  },
+  "startup": {
+    "cpp": {
+      "samples": [
+        {
+          "command": "cpp_help_1",
+          "wall_seconds": 0.006380229,
+          "passed": true
+        },
+        {
+          "command": "cpp_help_2",
+          "wall_seconds": 0.006540574,
+          "passed": true
+        },
+        {
+          "command": "cpp_help_3",
+          "wall_seconds": 0.00552946,
+          "passed": true
+        },
+        {
+          "command": "cpp_help_4",
+          "wall_seconds": 0.00516707,
+          "passed": true
+        },
+        {
+          "command": "cpp_help_5",
+          "wall_seconds": 0.005581981,
+          "passed": true
+        }
+      ],
+      "n": 5,
+      "definition": "Fresh process --help elapsed wall time; OS cache state uncontrolled, not a cold-cache measurement."
+    },
+    "go": {
+      "samples": [
+        {
+          "command": "go_help_1",
+          "wall_seconds": 0.038513329,
+          "passed": true
+        },
+        {
+          "command": "go_help_2",
+          "wall_seconds": 0.004691034,
+          "passed": true
+        },
+        {
+          "command": "go_help_3",
+          "wall_seconds": 0.005032935,
+          "passed": true
+        },
+        {
+          "command": "go_help_4",
+          "wall_seconds": 0.004413958,
+          "passed": true
+        },
+        {
+          "command": "go_help_5",
+          "wall_seconds": 0.004313376,
+          "passed": true
+        }
+      ],
+      "n": 5,
+      "definition": "Fresh process --help elapsed wall time; OS cache state uncontrolled, not a cold-cache measurement."
+    }
+  },
+  "images": {
+    "cpp": {
+      "image_id": "sha256:38482d3396bda6a41a72cc318f8f63a360b0de30851dee3cce86d7a825cfacac",
+      "size_bytes": 117643925,
+      "source": "caller-supplied docker image inspect JSON",
+      "tag": "prento-cpp:verify",
+      "os": "linux",
+      "architecture": "amd64",
+      "created": "2026-11-05T19:45:44.370716081Z",
+      "inspect_command": "docker image inspect prento-cpp:verify prento-go:verify",
+      "inspected_at_utc": "2026-12-05T05:11:25.6835692Z",
+      "reported_image_binary_sha256": "5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "matches_frozen_binary": true,
+      "binary_identity_source": "caller-supplied extracted-binary hash",
+      "build_scope": "C++ image built from archived G6 pre-instrumentation source and matches the frozen CMake Release binary. Go image uses CGO_ENABLED=0 for scratch; performance uses the default CGO-enabled Go binary.",
+      "evidence": {
+        "path": "image-inspect.json",
+        "sha256": "3706d88ee31dcf913ebc3c934481219ac059b16965bc39fbab9f80a6495cc940"
+      }
+    },
+    "go": {
+      "image_id": "sha256:54793cae02b6e733c1b0c1909bca58a5c9c3e89ae8f9547c754d614a8a2d5c5a",
+      "size_bytes": 16479154,
+      "source": "caller-supplied docker image inspect JSON",
+      "tag": "prento-go:verify",
+      "os": "linux",
+      "architecture": "amd64",
+      "created": "2026-12-05T05:02:24.475656623Z",
+      "inspect_command": "docker image inspect prento-cpp:verify prento-go:verify",
+      "inspected_at_utc": "2026-12-05T05:11:25.6835692Z",
+      "reported_image_binary_sha256": "2d5cfc618ec303719a3a07d191c511921e8282d594642484b89dc4789fe87600",
+      "matches_frozen_binary": false,
+      "binary_identity_source": "caller-supplied extracted-binary hash",
+      "build_scope": "C++ image built from archived G6 pre-instrumentation source and matches the frozen CMake Release binary. Go image uses CGO_ENABLED=0 for scratch; performance uses the default CGO-enabled Go binary.",
+      "evidence": {
+        "path": "image-inspect.json",
+        "sha256": "3706d88ee31dcf913ebc3c934481219ac059b16965bc39fbab9f80a6495cc940"
+      }
+    }
+  },
+  "commands": {
+    "go_version": {
+      "name": "go_version",
+      "argv": [
+        "go",
+        "version"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.007443234,
+      "stdout": {
+        "path": "commands/go_version.stdout",
+        "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4",
+        "bytes": 32
+      },
+      "stderr": {
+        "path": "commands/go_version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cmake_version": {
+      "name": "cmake_version",
+      "argv": [
+        "cmake",
+        "--version"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.062026578,
+      "stdout": {
+        "path": "commands/cmake_version.stdout",
+        "sha256": "d3d5b682f3f5ef5b24a79ed8cf4b8c5868fc950dad48cab1be0e3c060a77f8ee",
+        "bytes": 91
+      },
+      "stderr": {
+        "path": "commands/cmake_version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "ninja_version": {
+      "name": "ninja_version",
+      "argv": [
+        "ninja",
+        "--version"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.003008291,
+      "stdout": {
+        "path": "commands/ninja_version.stdout",
+        "sha256": "4f9416d650bd28343244b868dfebdb11e70d7b32423536cb87b8c31fde62f993",
+        "bytes": 7
+      },
+      "stderr": {
+        "path": "commands/ninja_version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cxx_version": {
+      "name": "cxx_version",
+      "argv": [
+        "c++",
+        "--version"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.001483235,
+      "stdout": {
+        "path": "commands/cxx_version.stdout",
+        "sha256": "88b7c4b67564a146863224148116065fee418539f0a408f3636a68f3bde51805",
+        "bytes": 246
+      },
+      "stderr": {
+        "path": "commands/cxx_version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "git_head": {
+      "name": "git_head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {},
+      "exit_code": null,
+      "passed": false,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: 'git'",
+      "wall_seconds": 0.000516109,
+      "stdout": {
+        "path": "commands/git_head.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "commands/git_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": true
+    },
+    "git_status": {
+      "name": "git_status",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {},
+      "exit_code": null,
+      "passed": false,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: 'git'",
+      "wall_seconds": 0.000490277,
+      "stdout": {
+        "path": "commands/git_status.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "commands/git_status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": true
+    },
+    "go_env": {
+      "name": "go_env",
+      "argv": [
+        "go",
+        "env",
+        "GOOS",
+        "GOARCH",
+        "CGO_ENABLED",
+        "GOVERSION",
+        "GOFLAGS",
+        "GOEXPERIMENT"
+      ],
+      "cwd": "/src/go",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "GOFLAGS": "",
+        "GOEXPERIMENT": "",
+        "GOTOOLCHAIN": "local",
+        "GOWORK": "off",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOCACHE": "/tmp/prento-engineering-t7pnaeb3/go-cache",
+        "GOMODCACHE": "/tmp/prento-engineering-t7pnaeb3/go-mod-cache"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.006013199,
+      "stdout": {
+        "path": "commands/go_env.stdout",
+        "sha256": "ba62401a2702554325cac759569532935f8ba62cfff257d460e694c2b0b6d564",
+        "bytes": 25
+      },
+      "stderr": {
+        "path": "commands/go_env.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_configure": {
+      "name": "cpp_configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/src/build/source-g6",
+        "-B",
+        "/tmp/prento-engineering-t7pnaeb3/cpp-build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "cwd": "/src/build/source-g6",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.258250331,
+      "stdout": {
+        "path": "commands/cpp_configure.stdout",
+        "sha256": "0187f7f9b1239218c1ca256ef3ddcd1fd03df5a58ce8ac27bb7bc6e3ca733b7b",
+        "bytes": 513
+      },
+      "stderr": {
+        "path": "commands/cpp_configure.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_build": {
+      "name": "cpp_build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/tmp/prento-engineering-t7pnaeb3/cpp-build",
+        "--target",
+        "prento",
+        "--verbose"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 3.242566452,
+      "stdout": {
+        "path": "commands/cpp_build.stdout",
+        "sha256": "961b25b0f71fe4775f022c6c0720cd221f0d484511fa32ef18592eb7d6621c12",
+        "bytes": 1446
+      },
+      "stderr": {
+        "path": "commands/cpp_build.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_build": {
+      "name": "go_build",
+      "argv": [
+        "go",
+        "build",
+        "-o",
+        "/tmp/prento-engineering-t7pnaeb3/prento-go",
+        "./cmd/prento"
+      ],
+      "cwd": "/src/go",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "GOFLAGS": "",
+        "GOEXPERIMENT": "",
+        "GOTOOLCHAIN": "local",
+        "GOWORK": "off",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOCACHE": "/tmp/prento-engineering-t7pnaeb3/go-cache",
+        "GOMODCACHE": "/tmp/prento-engineering-t7pnaeb3/go-mod-cache"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 20.582144869,
+      "stdout": {
+        "path": "commands/go_build.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "commands/go_build.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_test": {
+      "name": "go_test",
+      "argv": [
+        "go",
+        "test",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "cwd": "/src/go",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "GOFLAGS": "",
+        "GOEXPERIMENT": "",
+        "GOTOOLCHAIN": "local",
+        "GOWORK": "off",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOCACHE": "/tmp/prento-engineering-t7pnaeb3/go-cache",
+        "GOMODCACHE": "/tmp/prento-engineering-t7pnaeb3/go-mod-cache"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 9.675763727,
+      "stdout": {
+        "path": "commands/go_test.stdout",
+        "sha256": "eca7374e1d13e59d0830a2ada5dbcca97e5054723cb26ad52fcd8fb759fbadc1",
+        "bytes": 111077
+      },
+      "stderr": {
+        "path": "commands/go_test.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_core_build": {
+      "name": "cpp_core_build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/tmp/prento-engineering-t7pnaeb3/cpp-build",
+        "--target",
+        "core-test"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 1.707309747,
+      "stdout": {
+        "path": "commands/cpp_core_build.stdout",
+        "sha256": "0b8fb52e39aeacbe147ac9408958fd7d270896cab0918585bc0552308c82a2d8",
+        "bytes": 112
+      },
+      "stderr": {
+        "path": "commands/cpp_core_build.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_core_test": {
+      "name": "cpp_core_test",
+      "argv": [
+        "/tmp/prento-engineering-t7pnaeb3/cpp-build/core-test"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.007741578,
+      "stdout": {
+        "path": "commands/cpp_core_test.stdout",
+        "sha256": "76ba39c29e1ba4efef78131ec920611547b74e863f17d31edc4be118a5a48909",
+        "bytes": 23
+      },
+      "stderr": {
+        "path": "commands/cpp_core_test.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_python_tests": {
+      "name": "cpp_python_tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": "/tmp/prento-engineering-t7pnaeb3/cpp-build/prento",
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "PRENTO_FAILURE_DIR": "/src/compare/data/engineering-g7/python-failures"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 12.156451556,
+      "stdout": {
+        "path": "commands/cpp_python_tests.stdout",
+        "sha256": "a7737913bed54640396e2dff9ce57ea67ce6e749537da421173ac1e6c84e62ba",
+        "bytes": 39
+      },
+      "stderr": {
+        "path": "commands/cpp_python_tests.stderr",
+        "sha256": "842112ba6367c40cd43e7b8239ba0b683e493a62a68d856b61808d7e95fc8472",
+        "bytes": 7315
+      },
+      "optional": false
+    },
+    "go_python_test_network": {
+      "name": "go_python_test_network",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_network.py",
+        "-v"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": "/tmp/prento-engineering-t7pnaeb3/prento-go",
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "PRENTO_FAILURE_DIR": "/src/compare/data/engineering-g7/go-python-failures"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 8.768104582,
+      "stdout": {
+        "path": "commands/go_python_test_network.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "commands/go_python_test_network.stderr",
+        "sha256": "1a0dcafbaa1cae9d2ab0337093727f571b39849c2f88b7b48e72fad11e54ec6a",
+        "bytes": 1467
+      },
+      "optional": false
+    },
+    "go_python_test_scheduling": {
+      "name": "go_python_test_scheduling",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_scheduling.py",
+        "-v"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": "/tmp/prento-engineering-t7pnaeb3/prento-go",
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "PRENTO_FAILURE_DIR": "/src/compare/data/engineering-g7/go-python-failures"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.589262921,
+      "stdout": {
+        "path": "commands/go_python_test_scheduling.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "commands/go_python_test_scheduling.stderr",
+        "sha256": "d5fb72a993f66f9e9e0c32ee31b8710534e3592595f5fc57c6b5ac6cbd1fbee0",
+        "bytes": 582
+      },
+      "optional": false
+    },
+    "go_python_test_service_priority": {
+      "name": "go_python_test_service_priority",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_service_priority.py",
+        "-v"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": "/tmp/prento-engineering-t7pnaeb3/prento-go",
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null,
+        "PRENTO_FAILURE_DIR": "/src/compare/data/engineering-g7/go-python-failures"
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.316955201,
+      "stdout": {
+        "path": "commands/go_python_test_service_priority.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "commands/go_python_test_service_priority.stderr",
+        "sha256": "3a0be32ec83f71d5252d848c1f1186da6f53567a8e1b6e645097f33e06e90b5e",
+        "bytes": 346
+      },
+      "optional": false
+    },
+    "cpp_help_1": {
+      "name": "cpp_help_1",
+      "argv": [
+        "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.006380229,
+      "stdout": {
+        "path": "commands/cpp_help_1.stdout",
+        "sha256": "e424cef8d11c500f23092b77917f05f684d8742899101aab28fd1f723260cc89",
+        "bytes": 90
+      },
+      "stderr": {
+        "path": "commands/cpp_help_1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_help_2": {
+      "name": "cpp_help_2",
+      "argv": [
+        "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.006540574,
+      "stdout": {
+        "path": "commands/cpp_help_2.stdout",
+        "sha256": "e424cef8d11c500f23092b77917f05f684d8742899101aab28fd1f723260cc89",
+        "bytes": 90
+      },
+      "stderr": {
+        "path": "commands/cpp_help_2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_help_3": {
+      "name": "cpp_help_3",
+      "argv": [
+        "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.00552946,
+      "stdout": {
+        "path": "commands/cpp_help_3.stdout",
+        "sha256": "e424cef8d11c500f23092b77917f05f684d8742899101aab28fd1f723260cc89",
+        "bytes": 90
+      },
+      "stderr": {
+        "path": "commands/cpp_help_3.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_help_4": {
+      "name": "cpp_help_4",
+      "argv": [
+        "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.00516707,
+      "stdout": {
+        "path": "commands/cpp_help_4.stdout",
+        "sha256": "e424cef8d11c500f23092b77917f05f684d8742899101aab28fd1f723260cc89",
+        "bytes": 90
+      },
+      "stderr": {
+        "path": "commands/cpp_help_4.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "cpp_help_5": {
+      "name": "cpp_help_5",
+      "argv": [
+        "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.005581981,
+      "stdout": {
+        "path": "commands/cpp_help_5.stdout",
+        "sha256": "e424cef8d11c500f23092b77917f05f684d8742899101aab28fd1f723260cc89",
+        "bytes": 90
+      },
+      "stderr": {
+        "path": "commands/cpp_help_5.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_help_1": {
+      "name": "go_help_1",
+      "argv": [
+        "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.038513329,
+      "stdout": {
+        "path": "commands/go_help_1.stdout",
+        "sha256": "b93cda72e68ac58ce55ad052ecd4dd68d6858b14cac09575092526e06539aad2",
+        "bytes": 52
+      },
+      "stderr": {
+        "path": "commands/go_help_1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_help_2": {
+      "name": "go_help_2",
+      "argv": [
+        "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.004691034,
+      "stdout": {
+        "path": "commands/go_help_2.stdout",
+        "sha256": "b93cda72e68ac58ce55ad052ecd4dd68d6858b14cac09575092526e06539aad2",
+        "bytes": 52
+      },
+      "stderr": {
+        "path": "commands/go_help_2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_help_3": {
+      "name": "go_help_3",
+      "argv": [
+        "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.005032935,
+      "stdout": {
+        "path": "commands/go_help_3.stdout",
+        "sha256": "b93cda72e68ac58ce55ad052ecd4dd68d6858b14cac09575092526e06539aad2",
+        "bytes": 52
+      },
+      "stderr": {
+        "path": "commands/go_help_3.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_help_4": {
+      "name": "go_help_4",
+      "argv": [
+        "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.004413958,
+      "stdout": {
+        "path": "commands/go_help_4.stdout",
+        "sha256": "b93cda72e68ac58ce55ad052ecd4dd68d6858b14cac09575092526e06539aad2",
+        "bytes": 52
+      },
+      "stderr": {
+        "path": "commands/go_help_4.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    },
+    "go_help_5": {
+      "name": "go_help_5",
+      "argv": [
+        "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "--help"
+      ],
+      "cwd": "/src",
+      "environment_overrides": {
+        "PRENTO_METRICS_DIR": null,
+        "PRENTO_EVENTS_DIR": null,
+        "PRENTO_PROFILE_DIR": null,
+        "CFLAGS": null,
+        "CXXFLAGS": null,
+        "CPPFLAGS": null,
+        "LDFLAGS": null,
+        "PRENTO_BINARY": null,
+        "PRENTO_CPP_BINARY": null,
+        "PRENTO_GO_BINARY": null,
+        "PRENTO_CPP_MT_FIXTURE": null,
+        "PRENTO_CPP_WIRE_FIXTURE": null,
+        "PRENTO_CPP_CLOCK_FIXTURE": null,
+        "PRENTO_TEST_ROLE": null,
+        "PRENTO_TEST_PORT": null,
+        "PRENTO_TEST_OUT": null,
+        "PRENTO_LEAK_PROFILE_PROBE": null
+      },
+      "exit_code": 0,
+      "passed": true,
+      "error": null,
+      "wall_seconds": 0.004313376,
+      "stdout": {
+        "path": "commands/go_help_5.stdout",
+        "sha256": "b93cda72e68ac58ce55ad052ecd4dd68d6858b14cac09575092526e06539aad2",
+        "bytes": 52
+      },
+      "stderr": {
+        "path": "commands/go_help_5.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "optional": false
+    }
+  },
+  "errors": [],
+  "source_provenance": {
+    "declared_commit": null,
+    "git_head": null,
+    "git_dirty": null,
+    "declared_matches_git": null,
+    "note": "Declared commit is unverified without Git. Source fingerprints cover only the listed scope. Without Git, the default Go build omits Git VCS metadata and may differ from VCS-stamped builds."
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "cpu_count": 16,
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max": "1073741824",
+    "runner_image": "sha256:3df4285355674a8698c56990704d59df5af895f68654e189f0d312e4235c8e75",
+    "runner_image_source": "caller-declared PRENTO_RUNNER_IMAGE",
+    "toolchain_environment": {
+      "CC": null,
+      "CXX": null,
+      "CFLAGS": null,
+      "CXXFLAGS": null,
+      "CPPFLAGS": null,
+      "LDFLAGS": null,
+      "CGO_ENABLED": null,
+      "GOOS": null,
+      "GOARCH": null,
+      "GOAMD64": null,
+      "GOMAXPROCS": null,
+      "GOGC": null,
+      "GOMEMLIMIT": "921MiB",
+      "CMAKE_BUILD_PARALLEL_LEVEL": null
+    },
+    "argv": [
+      "scripts/engineering.py",
+      "--cpp-binary",
+      "/src/build/frozen/prento-cpp-5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0",
+      "--go-binary",
+      "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "--cpp-source-root",
+      "/src/build/source-g6",
+      "--cpp-source-commit",
+      "e84aa083463aec844ccb0a7211eeaf0b68dea087",
+      "--image-inspect",
+      "/src/compare/image-sizes-g7.json",
+      "--output",
+      "/src/compare/data/engineering-g7"
+    ]
+  }
+}

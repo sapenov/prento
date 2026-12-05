@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1641" role="img"><title>Diagnostic producer pre-send stages</title><rect width="100%" height="100%" fill="white"/><text x="12" y="23" font-size="16">Separate diagnostic trials: producer pre-send stages</text><text x="12" y="43" font-size="11">Lateness (blue), creation to enqueue (teal), queue (orange), preparation and connection (purple). Each row is a mean.</text>
+<text x="12" y="69" font-size="10">cpp steady push/fifo critical (n=22)</text>
+<rect x="420.00" y="57" width="0.17" height="14" fill="#2563eb"/>
+<rect x="420.17" y="57" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.17" y="57" width="0.07" height="14" fill="#ea580c"/>
+<rect x="420.24" y="57" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="69" font-size="10">0.350 ms</text>
+<text x="12" y="93" font-size="10">cpp steady push/fifo bulk (n=478)</text>
+<rect x="420.00" y="81" width="0.14" height="14" fill="#2563eb"/>
+<rect x="420.14" y="81" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.14" y="81" width="0.06" height="14" fill="#ea580c"/>
+<rect x="420.20" y="81" width="0.04" height="14" fill="#9333ea"/>
+<text x="1030" y="93" font-size="10">0.346 ms</text>
+<text x="12" y="117" font-size="10">go steady push/fifo critical (n=22)</text>
+<rect x="420.00" y="105" width="0.41" height="14" fill="#2563eb"/>
+<rect x="420.41" y="105" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.41" y="105" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.42" y="105" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="117" font-size="10">0.599 ms</text>
+<text x="12" y="141" font-size="10">go steady push/fifo bulk (n=478)</text>
+<rect x="420.00" y="129" width="0.43" height="14" fill="#2563eb"/>
+<rect x="420.43" y="129" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.43" y="129" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.44" y="129" width="0.12" height="14" fill="#9333ea"/>
+<text x="1030" y="141" font-size="10">0.805 ms</text>
+<text x="12" y="165" font-size="10">cpp steady push/priority critical (n=22)</text>
+<rect x="420.00" y="153" width="0.12" height="14" fill="#2563eb"/>
+<rect x="420.12" y="153" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.12" y="153" width="0.10" height="14" fill="#ea580c"/>
+<rect x="420.22" y="153" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="165" font-size="10">0.319 ms</text>
+<text x="12" y="189" font-size="10">cpp steady push/priority bulk (n=478)</text>
+<rect x="420.00" y="177" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="177" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="177" width="0.09" height="14" fill="#ea580c"/>
+<rect x="420.22" y="177" width="0.07" height="14" fill="#9333ea"/>
+<text x="1030" y="189" font-size="10">0.417 ms</text>
+<text x="12" y="213" font-size="10">go steady push/priority critical (n=22)</text>
+<rect x="420.00" y="201" width="0.46" height="14" fill="#2563eb"/>
+<rect x="420.46" y="201" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.46" y="201" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.47" y="201" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="213" font-size="10">0.671 ms</text>
+<text x="12" y="237" font-size="10">go steady push/priority bulk (n=478)</text>
+<rect x="420.00" y="225" width="0.44" height="14" fill="#2563eb"/>
+<rect x="420.44" y="225" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.45" y="225" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.46" y="225" width="0.13" height="14" fill="#9333ea"/>
+<text x="1030" y="237" font-size="10">0.832 ms</text>
+<text x="12" y="261" font-size="10">cpp steady credit/fifo critical (n=22)</text>
+<rect x="420.00" y="249" width="0.11" height="14" fill="#2563eb"/>
+<rect x="420.11" y="249" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.11" y="249" width="0.07" height="14" fill="#ea580c"/>
+<rect x="420.17" y="249" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="261" font-size="10">0.254 ms</text>
+<text x="12" y="285" font-size="10">cpp steady credit/fifo bulk (n=478)</text>
+<rect x="420.00" y="273" width="0.10" height="14" fill="#2563eb"/>
+<rect x="420.10" y="273" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.10" y="273" width="0.07" height="14" fill="#ea580c"/>
+<rect x="420.17" y="273" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="285" font-size="10">0.312 ms</text>
+<text x="12" y="309" font-size="10">go steady credit/fifo critical (n=22)</text>
+<rect x="420.00" y="297" width="0.43" height="14" fill="#2563eb"/>
+<rect x="420.43" y="297" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.43" y="297" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.44" y="297" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="309" font-size="10">0.632 ms</text>
+<text x="12" y="333" font-size="10">go steady credit/fifo bulk (n=478)</text>
+<rect x="420.00" y="321" width="0.46" height="14" fill="#2563eb"/>
+<rect x="420.46" y="321" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.46" y="321" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.47" y="321" width="0.14" height="14" fill="#9333ea"/>
+<text x="1030" y="333" font-size="10">0.866 ms</text>
+<text x="12" y="357" font-size="10">cpp steady credit/priority critical (n=22)</text>
+<rect x="420.00" y="345" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="345" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="345" width="0.08" height="14" fill="#ea580c"/>
+<rect x="420.21" y="345" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="357" font-size="10">0.305 ms</text>
+<text x="12" y="381" font-size="10">cpp steady credit/priority bulk (n=478)</text>
+<rect x="420.00" y="369" width="0.14" height="14" fill="#2563eb"/>
+<rect x="420.14" y="369" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.14" y="369" width="0.09" height="14" fill="#ea580c"/>
+<rect x="420.23" y="369" width="0.07" height="14" fill="#9333ea"/>
+<text x="1030" y="381" font-size="10">0.421 ms</text>
+<text x="12" y="405" font-size="10">go steady credit/priority critical (n=22)</text>
+<rect x="420.00" y="393" width="0.43" height="14" fill="#2563eb"/>
+<rect x="420.43" y="393" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.43" y="393" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.44" y="393" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="405" font-size="10">0.627 ms</text>
+<text x="12" y="429" font-size="10">go steady credit/priority bulk (n=478)</text>
+<rect x="420.00" y="417" width="0.45" height="14" fill="#2563eb"/>
+<rect x="420.45" y="417" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.45" y="417" width="0.01" height="14" fill="#ea580c"/>
+<rect x="420.46" y="417" width="0.12" height="14" fill="#9333ea"/>
+<text x="1030" y="429" font-size="10">0.820 ms</text>
+<text x="12" y="453" font-size="10">cpp burst push/fifo critical (n=34)</text>
+<rect x="420.00" y="441" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="441" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="441" width="591.44" height="14" fill="#ea580c"/>
+<rect x="1011.57" y="441" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="453" font-size="10">841.906 ms</text>
+<text x="12" y="477" font-size="10">cpp burst push/fifo bulk (n=667)</text>
+<rect x="420.00" y="465" width="0.12" height="14" fill="#2563eb"/>
+<rect x="420.12" y="465" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.12" y="465" width="551.06" height="14" fill="#ea580c"/>
+<rect x="971.18" y="465" width="0.04" height="14" fill="#9333ea"/>
+<text x="1030" y="477" font-size="10">784.483 ms</text>
+<text x="12" y="501" font-size="10">go burst push/fifo critical (n=34)</text>
+<rect x="420.00" y="489" width="0.44" height="14" fill="#2563eb"/>
+<rect x="420.44" y="489" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.44" y="489" width="594.66" height="14" fill="#ea580c"/>
+<rect x="1015.10" y="489" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="501" font-size="10">846.929 ms</text>
+<text x="12" y="525" font-size="10">go burst push/fifo bulk (n=667)</text>
+<rect x="420.00" y="513" width="0.46" height="14" fill="#2563eb"/>
+<rect x="420.46" y="513" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.46" y="513" width="544.69" height="14" fill="#ea580c"/>
+<rect x="965.15" y="513" width="0.14" height="14" fill="#9333ea"/>
+<text x="1030" y="525" font-size="10">776.042 ms</text>
+<text x="12" y="549" font-size="10">cpp burst push/priority critical (n=34)</text>
+<rect x="420.00" y="537" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="537" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="537" width="579.23" height="14" fill="#ea580c"/>
+<rect x="999.36" y="537" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="549" font-size="10">824.523 ms</text>
+<text x="12" y="573" font-size="10">cpp burst push/priority bulk (n=667)</text>
+<rect x="420.00" y="561" width="0.12" height="14" fill="#2563eb"/>
+<rect x="420.12" y="561" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.12" y="561" width="529.24" height="14" fill="#ea580c"/>
+<rect x="949.36" y="561" width="0.04" height="14" fill="#9333ea"/>
+<text x="1030" y="573" font-size="10">753.430 ms</text>
+<text x="12" y="597" font-size="10">go burst push/priority critical (n=34)</text>
+<rect x="420.00" y="585" width="0.43" height="14" fill="#2563eb"/>
+<rect x="420.43" y="585" width="0.01" height="14" fill="#0d9488"/>
+<rect x="420.44" y="585" width="532.46" height="14" fill="#ea580c"/>
+<rect x="952.90" y="585" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="597" font-size="10">758.405 ms</text>
+<text x="12" y="621" font-size="10">go burst push/priority bulk (n=667)</text>
+<rect x="420.00" y="609" width="0.44" height="14" fill="#2563eb"/>
+<rect x="420.44" y="609" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.44" y="609" width="490.51" height="14" fill="#ea580c"/>
+<rect x="910.95" y="609" width="0.09" height="14" fill="#9333ea"/>
+<text x="1030" y="621" font-size="10">698.832 ms</text>
+<text x="12" y="645" font-size="10">cpp burst credit/fifo critical (n=34)</text>
+<rect x="420.00" y="633" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="633" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="633" width="599.87" height="14" fill="#ea580c"/>
+<rect x="1020.00" y="633" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="645" font-size="10">853.899 ms</text>
+<text x="12" y="669" font-size="10">cpp burst credit/fifo bulk (n=667)</text>
+<rect x="420.00" y="657" width="0.14" height="14" fill="#2563eb"/>
+<rect x="420.14" y="657" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.14" y="657" width="551.79" height="14" fill="#ea580c"/>
+<rect x="971.93" y="657" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="669" font-size="10">785.556 ms</text>
+<text x="12" y="693" font-size="10">go burst credit/fifo critical (n=34)</text>
+<rect x="420.00" y="681" width="0.44" height="14" fill="#2563eb"/>
+<rect x="420.44" y="681" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.44" y="681" width="574.31" height="14" fill="#ea580c"/>
+<rect x="994.75" y="681" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="693" font-size="10">817.970 ms</text>
+<text x="12" y="717" font-size="10">go burst credit/fifo bulk (n=667)</text>
+<rect x="420.00" y="705" width="0.46" height="14" fill="#2563eb"/>
+<rect x="420.46" y="705" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.46" y="705" width="529.03" height="14" fill="#ea580c"/>
+<rect x="949.50" y="705" width="0.11" height="14" fill="#9333ea"/>
+<text x="1030" y="717" font-size="10">753.719 ms</text>
+<text x="12" y="741" font-size="10">cpp burst credit/priority critical (n=34)</text>
+<rect x="420.00" y="729" width="0.16" height="14" fill="#2563eb"/>
+<rect x="420.16" y="729" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.17" y="729" width="574.92" height="14" fill="#ea580c"/>
+<rect x="995.08" y="729" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="741" font-size="10">818.438 ms</text>
+<text x="12" y="765" font-size="10">cpp burst credit/priority bulk (n=667)</text>
+<rect x="420.00" y="753" width="0.14" height="14" fill="#2563eb"/>
+<rect x="420.14" y="753" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.14" y="753" width="523.45" height="14" fill="#ea580c"/>
+<rect x="943.59" y="753" width="0.04" height="14" fill="#9333ea"/>
+<text x="1030" y="765" font-size="10">745.210 ms</text>
+<text x="12" y="789" font-size="10">go burst credit/priority critical (n=34)</text>
+<rect x="420.00" y="777" width="0.45" height="14" fill="#2563eb"/>
+<rect x="420.45" y="777" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.45" y="777" width="573.16" height="14" fill="#ea580c"/>
+<rect x="993.61" y="777" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="789" font-size="10">816.352 ms</text>
+<text x="12" y="813" font-size="10">go burst credit/priority bulk (n=667)</text>
+<rect x="420.00" y="801" width="0.44" height="14" fill="#2563eb"/>
+<rect x="420.44" y="801" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.45" y="801" width="522.60" height="14" fill="#ea580c"/>
+<rect x="943.05" y="801" width="0.11" height="14" fill="#9333ea"/>
+<text x="1030" y="813" font-size="10">744.534 ms</text>
+<text x="12" y="837" font-size="10">cpp slow push/fifo critical (n=22)</text>
+<rect x="420.00" y="825" width="0.07" height="14" fill="#2563eb"/>
+<rect x="420.07" y="825" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.07" y="825" width="480.48" height="14" fill="#ea580c"/>
+<rect x="900.56" y="825" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="837" font-size="10">683.919 ms</text>
+<text x="12" y="861" font-size="10">cpp slow push/fifo bulk (n=478)</text>
+<rect x="420.00" y="849" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="849" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="849" width="485.12" height="14" fill="#ea580c"/>
+<rect x="905.25" y="849" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="861" font-size="10">690.673 ms</text>
+<text x="12" y="885" font-size="10">go slow push/fifo critical (n=22)</text>
+<rect x="420.00" y="873" width="0.53" height="14" fill="#2563eb"/>
+<rect x="420.53" y="873" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.54" y="873" width="484.91" height="14" fill="#ea580c"/>
+<rect x="905.44" y="873" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="885" font-size="10">690.876 ms</text>
+<text x="12" y="909" font-size="10">go slow push/fifo bulk (n=478)</text>
+<rect x="420.00" y="897" width="0.52" height="14" fill="#2563eb"/>
+<rect x="420.52" y="897" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.52" y="897" width="488.67" height="14" fill="#ea580c"/>
+<rect x="909.19" y="897" width="0.13" height="14" fill="#9333ea"/>
+<text x="1030" y="909" font-size="10">696.379 ms</text>
+<text x="12" y="933" font-size="10">cpp slow push/priority critical (n=22)</text>
+<rect x="420.00" y="921" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="921" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="921" width="517.16" height="14" fill="#ea580c"/>
+<rect x="937.29" y="921" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="933" font-size="10">736.194 ms</text>
+<text x="12" y="957" font-size="10">cpp slow push/priority bulk (n=478)</text>
+<rect x="420.00" y="945" width="0.14" height="14" fill="#2563eb"/>
+<rect x="420.14" y="945" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.14" y="945" width="506.63" height="14" fill="#ea580c"/>
+<rect x="926.77" y="945" width="0.06" height="14" fill="#9333ea"/>
+<text x="1030" y="957" font-size="10">721.307 ms</text>
+<text x="12" y="981" font-size="10">go slow push/priority critical (n=22)</text>
+<rect x="420.00" y="969" width="0.55" height="14" fill="#2563eb"/>
+<rect x="420.55" y="969" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.56" y="969" width="517.45" height="14" fill="#ea580c"/>
+<rect x="938.01" y="969" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="981" font-size="10">737.225 ms</text>
+<text x="12" y="1005" font-size="10">go slow push/priority bulk (n=478)</text>
+<rect x="420.00" y="993" width="0.51" height="14" fill="#2563eb"/>
+<rect x="420.51" y="993" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.51" y="993" width="509.09" height="14" fill="#ea580c"/>
+<rect x="929.60" y="993" width="0.17" height="14" fill="#9333ea"/>
+<text x="1030" y="1005" font-size="10">725.487 ms</text>
+<text x="12" y="1029" font-size="10">cpp slow credit/fifo critical (n=22)</text>
+<rect x="420.00" y="1017" width="0.10" height="14" fill="#2563eb"/>
+<rect x="420.10" y="1017" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.10" y="1017" width="484.14" height="14" fill="#ea580c"/>
+<rect x="904.25" y="1017" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1029" font-size="10">689.170 ms</text>
+<text x="12" y="1053" font-size="10">cpp slow credit/fifo bulk (n=478)</text>
+<rect x="420.00" y="1041" width="0.11" height="14" fill="#2563eb"/>
+<rect x="420.11" y="1041" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.12" y="1041" width="491.75" height="14" fill="#ea580c"/>
+<rect x="911.87" y="1041" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="1053" font-size="10">700.089 ms</text>
+<text x="12" y="1077" font-size="10">go slow credit/fifo critical (n=22)</text>
+<rect x="420.00" y="1065" width="0.53" height="14" fill="#2563eb"/>
+<rect x="420.53" y="1065" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.53" y="1065" width="466.93" height="14" fill="#ea580c"/>
+<rect x="887.46" y="1065" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="1077" font-size="10">665.276 ms</text>
+<text x="12" y="1101" font-size="10">go slow credit/fifo bulk (n=478)</text>
+<rect x="420.00" y="1089" width="0.53" height="14" fill="#2563eb"/>
+<rect x="420.53" y="1089" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.53" y="1089" width="467.98" height="14" fill="#ea580c"/>
+<rect x="888.51" y="1089" width="0.15" height="14" fill="#9333ea"/>
+<text x="1030" y="1101" font-size="10">666.980 ms</text>
+<text x="12" y="1125" font-size="10">cpp slow credit/priority critical (n=22)</text>
+<rect x="420.00" y="1113" width="0.14" height="14" fill="#2563eb"/>
+<rect x="420.14" y="1113" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.14" y="1113" width="479.40" height="14" fill="#ea580c"/>
+<rect x="899.54" y="1113" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1125" font-size="10">682.467 ms</text>
+<text x="12" y="1149" font-size="10">cpp slow credit/priority bulk (n=478)</text>
+<rect x="420.00" y="1137" width="0.15" height="14" fill="#2563eb"/>
+<rect x="420.15" y="1137" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.15" y="1137" width="473.20" height="14" fill="#ea580c"/>
+<rect x="893.35" y="1137" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="1149" font-size="10">673.727 ms</text>
+<text x="12" y="1173" font-size="10">go slow credit/priority critical (n=22)</text>
+<rect x="420.00" y="1161" width="0.54" height="14" fill="#2563eb"/>
+<rect x="420.54" y="1161" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.54" y="1161" width="476.08" height="14" fill="#ea580c"/>
+<rect x="896.61" y="1161" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="1173" font-size="10">678.307 ms</text>
+<text x="12" y="1197" font-size="10">go slow credit/priority bulk (n=478)</text>
+<rect x="420.00" y="1185" width="0.48" height="14" fill="#2563eb"/>
+<rect x="420.48" y="1185" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.48" y="1185" width="468.16" height="14" fill="#ea580c"/>
+<rect x="888.65" y="1185" width="0.13" height="14" fill="#9333ea"/>
+<text x="1030" y="1197" font-size="10">667.149 ms</text>
+<text x="12" y="1221" font-size="10">cpp outage push/fifo critical (n=22)</text>
+<rect x="420.00" y="1209" width="0.08" height="14" fill="#2563eb"/>
+<rect x="420.08" y="1209" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.08" y="1209" width="494.75" height="14" fill="#ea580c"/>
+<rect x="914.82" y="1209" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1221" font-size="10">704.221 ms</text>
+<text x="12" y="1245" font-size="10">cpp outage push/fifo bulk (n=478)</text>
+<rect x="420.00" y="1233" width="0.08" height="14" fill="#2563eb"/>
+<rect x="420.08" y="1233" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.08" y="1233" width="515.97" height="14" fill="#ea580c"/>
+<rect x="936.05" y="1233" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="1245" font-size="10">734.484 ms</text>
+<text x="12" y="1269" font-size="10">go outage push/fifo critical (n=22)</text>
+<rect x="420.00" y="1257" width="0.41" height="14" fill="#2563eb"/>
+<rect x="420.41" y="1257" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.42" y="1257" width="528.19" height="14" fill="#ea580c"/>
+<rect x="948.60" y="1257" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1269" font-size="10">752.296 ms</text>
+<text x="12" y="1293" font-size="10">go outage push/fifo bulk (n=478)</text>
+<rect x="420.00" y="1281" width="0.43" height="14" fill="#2563eb"/>
+<rect x="420.43" y="1281" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.43" y="1281" width="549.33" height="14" fill="#ea580c"/>
+<rect x="969.77" y="1281" width="0.09" height="14" fill="#9333ea"/>
+<text x="1030" y="1293" font-size="10">782.539 ms</text>
+<text x="12" y="1317" font-size="10">cpp outage push/priority critical (n=22)</text>
+<rect x="420.00" y="1305" width="0.10" height="14" fill="#2563eb"/>
+<rect x="420.10" y="1305" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.10" y="1305" width="544.19" height="14" fill="#ea580c"/>
+<rect x="964.30" y="1305" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1317" font-size="10">774.625 ms</text>
+<text x="12" y="1341" font-size="10">cpp outage push/priority bulk (n=478)</text>
+<rect x="420.00" y="1329" width="0.12" height="14" fill="#2563eb"/>
+<rect x="420.12" y="1329" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.12" y="1329" width="550.76" height="14" fill="#ea580c"/>
+<rect x="970.89" y="1329" width="0.06" height="14" fill="#9333ea"/>
+<text x="1030" y="1341" font-size="10">784.083 ms</text>
+<text x="12" y="1365" font-size="10">go outage push/priority critical (n=22)</text>
+<rect x="420.00" y="1353" width="0.52" height="14" fill="#2563eb"/>
+<rect x="420.52" y="1353" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.52" y="1353" width="549.49" height="14" fill="#ea580c"/>
+<rect x="970.01" y="1353" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="1365" font-size="10">782.772 ms</text>
+<text x="12" y="1389" font-size="10">go outage push/priority bulk (n=478)</text>
+<rect x="420.00" y="1377" width="0.50" height="14" fill="#2563eb"/>
+<rect x="420.50" y="1377" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.50" y="1377" width="557.76" height="14" fill="#ea580c"/>
+<rect x="978.26" y="1377" width="0.13" height="14" fill="#9333ea"/>
+<text x="1030" y="1389" font-size="10">794.672 ms</text>
+<text x="12" y="1413" font-size="10">cpp outage credit/fifo critical (n=22)</text>
+<rect x="420.00" y="1401" width="0.13" height="14" fill="#2563eb"/>
+<rect x="420.13" y="1401" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="1401" width="525.89" height="14" fill="#ea580c"/>
+<rect x="946.02" y="1401" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1413" font-size="10">748.613 ms</text>
+<text x="12" y="1437" font-size="10">cpp outage credit/fifo bulk (n=478)</text>
+<rect x="420.00" y="1425" width="0.12" height="14" fill="#2563eb"/>
+<rect x="420.12" y="1425" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.13" y="1425" width="540.98" height="14" fill="#ea580c"/>
+<rect x="961.10" y="1425" width="0.07" height="14" fill="#9333ea"/>
+<text x="1030" y="1437" font-size="10">770.170 ms</text>
+<text x="12" y="1461" font-size="10">go outage credit/fifo critical (n=22)</text>
+<rect x="420.00" y="1449" width="0.53" height="14" fill="#2563eb"/>
+<rect x="420.53" y="1449" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.53" y="1449" width="566.39" height="14" fill="#ea580c"/>
+<rect x="986.92" y="1449" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="1461" font-size="10">806.837 ms</text>
+<text x="12" y="1485" font-size="10">go outage credit/fifo bulk (n=478)</text>
+<rect x="420.00" y="1473" width="0.53" height="14" fill="#2563eb"/>
+<rect x="420.53" y="1473" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.53" y="1473" width="587.13" height="14" fill="#ea580c"/>
+<rect x="1007.66" y="1473" width="0.15" height="14" fill="#9333ea"/>
+<text x="1030" y="1485" font-size="10">836.548 ms</text>
+<text x="12" y="1509" font-size="10">cpp outage credit/priority critical (n=22)</text>
+<rect x="420.00" y="1497" width="0.10" height="14" fill="#2563eb"/>
+<rect x="420.10" y="1497" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.10" y="1497" width="537.74" height="14" fill="#ea580c"/>
+<rect x="957.84" y="1497" width="0.00" height="14" fill="#9333ea"/>
+<text x="1030" y="1509" font-size="10">765.441 ms</text>
+<text x="12" y="1533" font-size="10">cpp outage credit/priority bulk (n=478)</text>
+<rect x="420.00" y="1521" width="0.12" height="14" fill="#2563eb"/>
+<rect x="420.12" y="1521" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.12" y="1521" width="544.31" height="14" fill="#ea580c"/>
+<rect x="964.43" y="1521" width="0.05" height="14" fill="#9333ea"/>
+<text x="1030" y="1533" font-size="10">774.886 ms</text>
+<text x="12" y="1557" font-size="10">go outage credit/priority critical (n=22)</text>
+<rect x="420.00" y="1545" width="0.52" height="14" fill="#2563eb"/>
+<rect x="420.52" y="1545" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.52" y="1545" width="563.72" height="14" fill="#ea580c"/>
+<rect x="984.24" y="1545" width="0.01" height="14" fill="#9333ea"/>
+<text x="1030" y="1557" font-size="10">803.029 ms</text>
+<text x="12" y="1581" font-size="10">go outage credit/priority bulk (n=478)</text>
+<rect x="420.00" y="1569" width="0.51" height="14" fill="#2563eb"/>
+<rect x="420.51" y="1569" width="0.00" height="14" fill="#0d9488"/>
+<rect x="420.51" y="1569" width="572.42" height="14" fill="#ea580c"/>
+<rect x="992.92" y="1569" width="0.12" height="14" fill="#9333ea"/>
+<text x="1030" y="1581" font-size="10">815.537 ms</text>
+</svg>

@@ -1,0 +1,4270 @@
+{
+  "schema_version": 1,
+  "status": "execution_completed",
+  "scenarios": [
+    "steady",
+    "burst",
+    "slow",
+    "outage"
+  ],
+  "modes": [
+    "push/fifo",
+    "push/priority",
+    "credit/fifo",
+    "credit/priority"
+  ],
+  "seeds": [
+    42
+  ],
+  "repeats": 1,
+  "config": {
+    "rate": 100.0,
+    "sink_rate": 4194304.0,
+    "producers": 16,
+    "queue_items": 16,
+    "buffer_bytes": 262144,
+    "bulk_bytes": 32768,
+    "critical_bytes": 256,
+    "critical_fraction": 0.05,
+    "timeout_ms": 5000,
+    "drain_timeout": 30.0,
+    "duration_ms": 5000
+  },
+  "role_binaries": {
+    "cpp": {
+      "producer": {
+        "implementation": "cpp",
+        "path": "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+        "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+      },
+      "collector": {
+        "implementation": "cpp",
+        "path": "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+        "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+      },
+      "sink": {
+        "implementation": "cpp",
+        "path": "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+        "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+      }
+    },
+    "go": {
+      "producer": {
+        "implementation": "go",
+        "path": "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+      },
+      "collector": {
+        "implementation": "go",
+        "path": "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+      },
+      "sink": {
+        "implementation": "go",
+        "path": "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+        "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+      }
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "cpu_count": 16,
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max": "1073741824",
+    "gomemlimit": "921MiB",
+    "gomaxprocs": null,
+    "gogc": null,
+    "runner_image": "sha256:3df4285355674a8698c56990704d59df5af895f68654e189f0d312e4235c8e75",
+    "argv": [
+      "scripts/event_diagnostics.py",
+      "--cpp-binary",
+      "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "--go-binary",
+      "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "--usage-binary",
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "--output",
+      "/src/compare/data/diagnostic-g7",
+      "--scenarios",
+      "steady,burst,slow,outage",
+      "--duration-ms",
+      "5000"
+    ]
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56857635537723,
+      "finished_monotonic_ns": 56863074647468,
+      "run_path": "cpp/off/steady-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.16816,
+        "producer_peak_rss_kib": 5092,
+        "collector_cpu_seconds": 0.186069,
+        "collector_peak_rss_kib": 4584,
+        "sink_cpu_seconds": 0.17884,
+        "sink_peak_rss_kib": 4496
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "5ec7c0f12bf96397dbcb64bf28a24898d1a93f849d8925846bf1eb36536fedd1"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "50133fbedc214fc2edde4c4478609ecbeb465b9c62dbd0c9e44137d3248f7cfa"
+        },
+        "collector.prom": {
+          "path": "cpp/off/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "cpp/off/steady-seed-42-push-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/off/steady-seed-42-push-fifo-1/collector.log",
+          "sha256": "bb2008a124689fc414e855f597d773c5de5dba636a30f83788893b23a1f6ed87"
+        },
+        "sink.log": {
+          "path": "cpp/off/steady-seed-42-push-fifo-1/sink.log",
+          "sha256": "a77453e1f32dbbadfb4bc2b1de88e2f7003a43c4491ea70531bc40dea9e5cb5c"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56863081289008,
+      "finished_monotonic_ns": 56868761049085,
+      "run_path": "cpp/on/steady-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/events/collector-122-events.jsonl",
+          "sha256": "39782c75138bd974752372004bae48b74ab455dbfe8cc204624f5760a9b5ad88"
+        },
+        "producer": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/events/producer-125-events.jsonl",
+          "sha256": "affbced0c3bc537eebb75a27019449163f714a209dc4d1dd4e426dc8b9332b7a"
+        },
+        "sink": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/events/sink-119-events.jsonl",
+          "sha256": "81a47e14490d6639e168d6ddb6cd5ee8d277ee2c32efe9accf28fe8dd60c5d57"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.156886,
+        "producer_peak_rss_kib": 4900,
+        "collector_cpu_seconds": 0.160741,
+        "collector_peak_rss_kib": 4648,
+        "sink_cpu_seconds": 0.158546,
+        "sink_peak_rss_kib": 4592
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "f91c5baa0ad377e5fc9cbe95b5fc4f98529816b24469b71769228b726a2fe3a2"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "6dcaccabc1986de7d71e33f5421005e920a9f6c91218533de030018cc1d44b01"
+        },
+        "collector.prom": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "9141a392394385999cafbbca57bd6e07c2b3b86ece8d60acd2015a467603814b"
+        },
+        "producer.log": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/collector.log",
+          "sha256": "2cb840114db410737479fe80e16dfc8ac0dd4694c73ebb2071aaad399d21c9ba"
+        },
+        "sink.log": {
+          "path": "cpp/on/steady-seed-42-push-fifo-1/sink.log",
+          "sha256": "bf1a5f1eebc428685a9711a6e366bf13e914b62d4ab0a04a9c9f1c517fb85b0f"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 2,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56868786300519,
+      "finished_monotonic_ns": 56874438536418,
+      "run_path": "go/off/steady-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.336216,
+        "producer_peak_rss_kib": 12796,
+        "collector_cpu_seconds": 0.300392,
+        "collector_peak_rss_kib": 12664,
+        "sink_cpu_seconds": 0.318926,
+        "sink_peak_rss_kib": 11920
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/steady-seed-42-push-fifo-1/gc/collector-168-gc.json",
+          "sha256": "362a81d4ae8a6cef6d445a72c7be0fd2d082651c8febeb6dc295abb009f65d93"
+        },
+        "producer": {
+          "path": "go/off/steady-seed-42-push-fifo-1/gc/producer-177-gc.json",
+          "sha256": "6c35ff199aafd0611f2f7046a76b923060ba6ab7d86219ebb48816673184a1b2"
+        },
+        "sink": {
+          "path": "go/off/steady-seed-42-push-fifo-1/gc/sink-160-gc.json",
+          "sha256": "463381c09a6315a9a2e292626563e59a69e69adbf065b80c9c6c58c74c7aa774"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "7d71c4342bb76001a5edaa336e9c7f34e881d8cf75d0b349d5334ac191975564"
+        },
+        "outcomes.csv": {
+          "path": "go/off/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "6da2727ae916f8cc8b926ab0343acf5948dd4986074ce4e500ad9df2c52de175"
+        },
+        "collector.prom": {
+          "path": "go/off/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "go/off/steady-seed-42-push-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/off/steady-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/steady-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56874445992888,
+      "finished_monotonic_ns": 56881656570605,
+      "run_path": "go/on/steady-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-push-fifo-1/events/collector-197-events.jsonl",
+          "sha256": "71af0990d34eae03a830101c848554d54312593e5d039319a15e6d7277d25e4b"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-push-fifo-1/events/producer-206-events.jsonl",
+          "sha256": "a47415f6fa5ea3b07dac12247cdd38cd160af6c0e1223742b6f3c048ca25b82f"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-push-fifo-1/events/sink-189-events.jsonl",
+          "sha256": "36220fb12dd3169fe860563ff0a68190a13ffc1b289d6229dc8e50758f0dad48"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.585803,
+        "producer_peak_rss_kib": 12528,
+        "collector_cpu_seconds": 0.383232,
+        "collector_peak_rss_kib": 12916,
+        "sink_cpu_seconds": 0.39038,
+        "sink_peak_rss_kib": 12760
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-push-fifo-1/gc/collector-197-gc.json",
+          "sha256": "c44a949b69697d13c1fbc2b27a3d516a534dea87fa818c754cc86c4097345f48"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-push-fifo-1/gc/producer-206-gc.json",
+          "sha256": "a1e0075708cccf42c78ecc9e56aba941a989b432cdebcb4812ffa896e7ea4b19"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-push-fifo-1/gc/sink-189-gc.json",
+          "sha256": "374bcd9e531aa11bde4704f90724eb207c531329dc2598efb20d83466b9765b0"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "0579aa555f4b9f86cab953b5a36cde35129ff7d4cb06bd54fa30227ff41f757c"
+        },
+        "outcomes.csv": {
+          "path": "go/on/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "a9136163a2711c5428ac104a937f1cb9afd159f2d92b7fca9a591e40eb582beb"
+        },
+        "collector.prom": {
+          "path": "go/on/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "go/on/steady-seed-42-push-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/on/steady-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/steady-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 4,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56881681820129,
+      "finished_monotonic_ns": 56887146852658,
+      "run_path": "cpp/off/steady-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.236751,
+        "producer_peak_rss_kib": 4812,
+        "collector_cpu_seconds": 0.245164,
+        "collector_peak_rss_kib": 4536,
+        "sink_cpu_seconds": 0.239708,
+        "sink_peak_rss_kib": 4140
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/steady-seed-42-push-priority-1/run.json",
+          "sha256": "1917cf67f3ddcc227725787a9323c4aca8936010a6acd7ab2ff33ef937e8251d"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/steady-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "6179cd006c535b7c04bf0f775bac366ddb715be54b8722ab83f36d380e1fae9b"
+        },
+        "collector.prom": {
+          "path": "cpp/off/steady-seed-42-push-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "cpp/off/steady-seed-42-push-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/off/steady-seed-42-push-priority-1/collector.log",
+          "sha256": "01ea42a130e05673f2fa9ceeecd2da9fe371d376225b6f1f344959079d597a06"
+        },
+        "sink.log": {
+          "path": "cpp/off/steady-seed-42-push-priority-1/sink.log",
+          "sha256": "61abaec01264b4f37fa5c5c5b78b8f3618b7c166536f5b2348c89deed0dd22dc"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56887154850144,
+      "finished_monotonic_ns": 56892787945036,
+      "run_path": "cpp/on/steady-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/events/collector-263-events.jsonl",
+          "sha256": "f288855b4e45d79dc104cc19d3fb0fc4cee851b9622abd7d682252af3b2489b5"
+        },
+        "producer": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/events/producer-266-events.jsonl",
+          "sha256": "259e5f71fc3b913d4221551adbb4da77fda8b787a5480e267558514b96a075a4"
+        },
+        "sink": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/events/sink-260-events.jsonl",
+          "sha256": "c64435f711f3255b2f6d909edc6be2bb90b68b184a729520c165e045c1d94d10"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.241182,
+        "producer_peak_rss_kib": 5108,
+        "collector_cpu_seconds": 0.254272,
+        "collector_peak_rss_kib": 4856,
+        "sink_cpu_seconds": 0.248481,
+        "sink_peak_rss_kib": 4492
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/run.json",
+          "sha256": "6a94f64c96d6934ad4ef530f3d50930ddf95d2f31c67d8192efe44c24abf5f32"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "f85e084dcf44cdb2d2d727cad95b0aacb58af64c6c9814b1c17d27934a900273"
+        },
+        "collector.prom": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/collector.prom",
+          "sha256": "9141a392394385999cafbbca57bd6e07c2b3b86ece8d60acd2015a467603814b"
+        },
+        "producer.log": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/collector.log",
+          "sha256": "9b0c9d262166ad8533648b96a318c9b206f254508e9cd003fc53d60b178041bd"
+        },
+        "sink.log": {
+          "path": "cpp/on/steady-seed-42-push-priority-1/sink.log",
+          "sha256": "7bd9e58365776449b044321b95c29755271b7f40c4709fa1a0c80b43f6c273b4"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 6,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56892813521360,
+      "finished_monotonic_ns": 56898463656061,
+      "run_path": "go/off/steady-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.371942,
+        "producer_peak_rss_kib": 12468,
+        "collector_cpu_seconds": 0.359221,
+        "collector_peak_rss_kib": 12692,
+        "sink_cpu_seconds": 0.37583,
+        "sink_peak_rss_kib": 12052
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/steady-seed-42-push-priority-1/gc/collector-309-gc.json",
+          "sha256": "575aca94d18df858d099ca00a8476deb7ee983713be5503d6c369a298686f203"
+        },
+        "producer": {
+          "path": "go/off/steady-seed-42-push-priority-1/gc/producer-318-gc.json",
+          "sha256": "9c825f9a80fc0fe7a11238814e8a628ab914ed30f9e3783d9e1ab49676084f1c"
+        },
+        "sink": {
+          "path": "go/off/steady-seed-42-push-priority-1/gc/sink-301-gc.json",
+          "sha256": "49169f75c19b1798091614eb62d285b6137c7e1f72c8fbb55356669888fe8edb"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/steady-seed-42-push-priority-1/run.json",
+          "sha256": "e1e05d36823947a58093b7955c614cd9a4b1e018da5cf5a32650681b458b9c84"
+        },
+        "outcomes.csv": {
+          "path": "go/off/steady-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "60fbb2a4c60cd682138d412ba6b3088ecdeb09500ab741199f8250b21fe55f3e"
+        },
+        "collector.prom": {
+          "path": "go/off/steady-seed-42-push-priority-1/collector.prom",
+          "sha256": "a92cb14bc167a5f3e0702e0d05112fa07120205a8af220b42e740168bd86f0bf"
+        },
+        "producer.log": {
+          "path": "go/off/steady-seed-42-push-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/off/steady-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/steady-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56898470608643,
+      "finished_monotonic_ns": 56905663691324,
+      "run_path": "go/on/steady-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-push-priority-1/events/collector-338-events.jsonl",
+          "sha256": "e5936acfc9061e2cd4ddd9e08a872f42a2e91914ff18ff72bbe3fd8f0ec55587"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-push-priority-1/events/producer-347-events.jsonl",
+          "sha256": "49c387940f110aa2963076658819b94f0eb7b4b590b4fb9a59a5712376ec40e9"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-push-priority-1/events/sink-330-events.jsonl",
+          "sha256": "470bc83e4b48199ec4deec6cbf5be0d0b175bcb3a54e095d761f698158505f8c"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.611515,
+        "producer_peak_rss_kib": 12700,
+        "collector_cpu_seconds": 0.433411,
+        "collector_peak_rss_kib": 12752,
+        "sink_cpu_seconds": 0.446922,
+        "sink_peak_rss_kib": 12264
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-push-priority-1/gc/collector-338-gc.json",
+          "sha256": "5b836d707a4f72e1e4ed5e0787565337b1678606507f80da509c6d49335ee0af"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-push-priority-1/gc/producer-347-gc.json",
+          "sha256": "e05c1d2272ba4a5c4f90581e816aff955dbf4af2abf8f3463182cc2487937caf"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-push-priority-1/gc/sink-330-gc.json",
+          "sha256": "249bd683a66bdfff50c97c77712f806c85d31c598dbe38f1a32e9f3503849a82"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/steady-seed-42-push-priority-1/run.json",
+          "sha256": "22aeee31a2aee7eb92193bcfcc80966a84ffaf93a3e7735707d5f226815409ca"
+        },
+        "outcomes.csv": {
+          "path": "go/on/steady-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "53bacd9c26b97eea85c90f677ea171f17aae4d44b303f62b73659fd53620780e"
+        },
+        "collector.prom": {
+          "path": "go/on/steady-seed-42-push-priority-1/collector.prom",
+          "sha256": "a92cb14bc167a5f3e0702e0d05112fa07120205a8af220b42e740168bd86f0bf"
+        },
+        "producer.log": {
+          "path": "go/on/steady-seed-42-push-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/on/steady-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/steady-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 8,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56905691200972,
+      "finished_monotonic_ns": 56911137247719,
+      "run_path": "cpp/off/steady-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.293479,
+        "producer_peak_rss_kib": 4900,
+        "collector_cpu_seconds": 0.306947,
+        "collector_peak_rss_kib": 4632,
+        "sink_cpu_seconds": 0.267116,
+        "sink_peak_rss_kib": 4360
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/steady-seed-42-credit-fifo-1/run.json",
+          "sha256": "edc5f81bd802a54b278edac2293a9eb0672fcb740ce892b8b9fd76cf6007db44"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/steady-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "f45091f6fda46fc33b43d7c4d1406d342c3b87074c9cb57cdb3ebb31f573e005"
+        },
+        "collector.prom": {
+          "path": "cpp/off/steady-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "cpp/off/steady-seed-42-credit-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/off/steady-seed-42-credit-fifo-1/collector.log",
+          "sha256": "7da948a3893961c35019f4f41be343ac4e06a0a796c44b2cb985cafe5aec8aff"
+        },
+        "sink.log": {
+          "path": "cpp/off/steady-seed-42-credit-fifo-1/sink.log",
+          "sha256": "b2fbf07f7ecf4f441766d0965c793e5491fc8ffb6709093ef2e40c72513d0244"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56911144794918,
+      "finished_monotonic_ns": 56916795491703,
+      "run_path": "cpp/on/steady-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/events/collector-405-events.jsonl",
+          "sha256": "b90b4c327bd6bfc06183a3f4bed5090903f6257a8279a6dff0083607003f44ff"
+        },
+        "producer": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/events/producer-408-events.jsonl",
+          "sha256": "41eab4df43f10f9466703d26a4f4a7ce5f554c9a25a5c48de80bc88faba17aee"
+        },
+        "sink": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/events/sink-402-events.jsonl",
+          "sha256": "ceb4f12ee2feafc49b264b314e8fbc005a1e4d115eaae3e7d861c79271f41e39"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.2074,
+        "producer_peak_rss_kib": 5292,
+        "collector_cpu_seconds": 0.223637,
+        "collector_peak_rss_kib": 4552,
+        "sink_cpu_seconds": 0.19033,
+        "sink_peak_rss_kib": 4500
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/run.json",
+          "sha256": "d0bb9b4106b2f985c4ed48787fa7695e721604daaca02194ec5c160f9801fa3c"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "9b9c1802d1906a297e7bd726ae70a39957bd77a5591cf4b536515f5c15669666"
+        },
+        "collector.prom": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/collector.log",
+          "sha256": "18af0c26ae039d0204328ee2fc3f99d23e553b6bf216d5df54a6a2789ee24ac2"
+        },
+        "sink.log": {
+          "path": "cpp/on/steady-seed-42-credit-fifo-1/sink.log",
+          "sha256": "4e1728a030e129985497060e4b0a38ed204c1f4bdc903c5bc03bd824d8dcb395"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 10,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56916822043498,
+      "finished_monotonic_ns": 56922491266808,
+      "run_path": "go/off/steady-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.555098,
+        "producer_peak_rss_kib": 12636,
+        "collector_cpu_seconds": 0.526465,
+        "collector_peak_rss_kib": 12680,
+        "sink_cpu_seconds": 0.429604,
+        "sink_peak_rss_kib": 12400
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/gc/collector-451-gc.json",
+          "sha256": "22907e62e4317211baa8f0965e8be5785a41b01840474125525100f7247ebfb3"
+        },
+        "producer": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/gc/producer-461-gc.json",
+          "sha256": "69255290d453a970109293f7b81a460809b71ee54262ea3986e3c77dbebc71a2"
+        },
+        "sink": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/gc/sink-443-gc.json",
+          "sha256": "4f777b54943070f51347c800e6b69721193381628c65f69c795b0b9c2904bfa3"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/run.json",
+          "sha256": "89de7de2961eb29caef691088b3ecb51517f2a5bfdf6fe3d836e082ae83b480b"
+        },
+        "outcomes.csv": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "114267cb5b7050760739fc64a5bde5613de58054798e20e03090d89874e2f4bf"
+        },
+        "collector.prom": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/steady-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56922499038961,
+      "finished_monotonic_ns": 56929821640551,
+      "run_path": "go/on/steady-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/events/collector-482-events.jsonl",
+          "sha256": "cbe4a2daf98ea1538a0f9011d00df9a6d19b077595400badc4be2ce440b39c08"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/events/producer-491-events.jsonl",
+          "sha256": "c91cb7e571b739434156c20953905db81ea95b017c336444b28f8e275eb48f26"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/events/sink-474-events.jsonl",
+          "sha256": "6112bd9a5c2b8efea8fb11c7188cd0f233be7a94dcd265ef6d7021c387dcba7f"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.718893,
+        "producer_peak_rss_kib": 12644,
+        "collector_cpu_seconds": 0.507343,
+        "collector_peak_rss_kib": 12196,
+        "sink_cpu_seconds": 0.426003,
+        "sink_peak_rss_kib": 11944
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/gc/collector-482-gc.json",
+          "sha256": "d5de6555f5dfd028884e27d6ce6aaba5bf7af48ce72fadd0ed784b631ffe85aa"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/gc/producer-491-gc.json",
+          "sha256": "67de1c5843ad578c29fbf21a70b925d906d1f6c2a1c2ae3b939f914d37bc2f06"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/gc/sink-474-gc.json",
+          "sha256": "098db12c95c36d9ae81c3127b7b7ac53fe0cecd01f2d4c0f34783f7e69fd362b"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/run.json",
+          "sha256": "ab1f02b30815a61bbc425d1b04991f5fa6323440bdfab67a812b3b95e0bd8559"
+        },
+        "outcomes.csv": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "9d736b9e8eb5ae5a043942f5ec853ed42757cbc9e5a4eb8e3bb66896b4402887"
+        },
+        "collector.prom": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/steady-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 12,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56929848568624,
+      "finished_monotonic_ns": 56935310077142,
+      "run_path": "cpp/off/steady-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.22454,
+        "producer_peak_rss_kib": 4660,
+        "collector_cpu_seconds": 0.236267,
+        "collector_peak_rss_kib": 4480,
+        "sink_cpu_seconds": 0.20751,
+        "sink_peak_rss_kib": 4380
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/steady-seed-42-credit-priority-1/run.json",
+          "sha256": "2a2dfc4de1225d57eda6d3f09a3c429f2da2c513c7784378332316725e4e4905"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/steady-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "7e92ac0a531b26ac58055d19edc14568504af8700adda7a030f0748627bbf179"
+        },
+        "collector.prom": {
+          "path": "cpp/off/steady-seed-42-credit-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "cpp/off/steady-seed-42-credit-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/off/steady-seed-42-credit-priority-1/collector.log",
+          "sha256": "f461a1a931fc0aa5c5da3a56b7e3f42a6df7eea384a925276b5cda06657420a8"
+        },
+        "sink.log": {
+          "path": "cpp/off/steady-seed-42-credit-priority-1/sink.log",
+          "sha256": "7879cdb2b55b05423f60345469e0d6d552347bbbd7a05604e148439afc4f2ecd"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56935317202767,
+      "finished_monotonic_ns": 56941034720749,
+      "run_path": "cpp/on/steady-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/events/collector-548-events.jsonl",
+          "sha256": "ce993a28acb8120b3ad99f4431e28dcd76f72bbdbfa0c67efb614b15ea9bd99a"
+        },
+        "producer": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/events/producer-551-events.jsonl",
+          "sha256": "00290427cccec0107c3f6b09f3dee7e0aa262cd330f67223314c6cdb0bc66fc0"
+        },
+        "sink": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/events/sink-545-events.jsonl",
+          "sha256": "5d06cf523f9097b26250086ae3579f61cf5a400620d3c2b1a660e3d65c56f43f"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.265524,
+        "producer_peak_rss_kib": 5156,
+        "collector_cpu_seconds": 0.28232,
+        "collector_peak_rss_kib": 4676,
+        "sink_cpu_seconds": 0.238411,
+        "sink_peak_rss_kib": 4476
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/run.json",
+          "sha256": "077d5557e3ebbcce2a537a84a6bfaa39b33f1ec2b81a0cda8ddee52bf61282a7"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "631274d8280c5a914d923273edc259e7f072258c71738a8d67c29963fb2a2bfe"
+        },
+        "collector.prom": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/collector.log",
+          "sha256": "1eb2ef49349b95535885b1cbc070e2128775a3bf1c4026689a6e1f3a62fd332f"
+        },
+        "sink.log": {
+          "path": "cpp/on/steady-seed-42-credit-priority-1/sink.log",
+          "sha256": "b339f2af10f613663cfc6681d5cab2e276d4ee01967e407d71d5a81fb1e495cc"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 14,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56941063828061,
+      "finished_monotonic_ns": 56946738538062,
+      "run_path": "go/off/steady-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.547419,
+        "producer_peak_rss_kib": 12520,
+        "collector_cpu_seconds": 0.510541,
+        "collector_peak_rss_kib": 12476,
+        "sink_cpu_seconds": 0.425342,
+        "sink_peak_rss_kib": 12192
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/steady-seed-42-credit-priority-1/gc/collector-594-gc.json",
+          "sha256": "f548b6d8b0c55566229a994341aa49f11276b96046d5eae7b99a7c0aef2e6916"
+        },
+        "producer": {
+          "path": "go/off/steady-seed-42-credit-priority-1/gc/producer-603-gc.json",
+          "sha256": "4d1bec2368ae84e9128a6f539f03741e06bc57ed3a972c6effe826f745f8913d"
+        },
+        "sink": {
+          "path": "go/off/steady-seed-42-credit-priority-1/gc/sink-586-gc.json",
+          "sha256": "78daa4a55ce2c7366cebb375d5bd395088936581c7623cb33e1ca590b3f0e9c6"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/steady-seed-42-credit-priority-1/run.json",
+          "sha256": "e08ada419272a4ff2a0354f1648af238bfc56764754bb6e2766d9ff3a666f25a"
+        },
+        "outcomes.csv": {
+          "path": "go/off/steady-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "5525491a9977a1d9d2b6b93d9699ec5c23be6c8ad45bcedb1dfb57ff164ba1f8"
+        },
+        "collector.prom": {
+          "path": "go/off/steady-seed-42-credit-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        },
+        "producer.log": {
+          "path": "go/off/steady-seed-42-credit-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/off/steady-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/steady-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56946745997729,
+      "finished_monotonic_ns": 56954112556203,
+      "run_path": "go/on/steady-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-credit-priority-1/events/collector-624-events.jsonl",
+          "sha256": "525a44be90f06a397e5e57da497b1773f79361e5dc6bda2b5646c769c72b25c7"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-credit-priority-1/events/producer-632-events.jsonl",
+          "sha256": "d1aadac0ee020f139125ee94649bd1428f6bafd7ec47f62a6fc91a1381066cc3"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-credit-priority-1/events/sink-616-events.jsonl",
+          "sha256": "7974ad03f21a862dd2a41c71b2c55369a75f1a36661b2cb2e37203c12c2faa29"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.651755,
+        "producer_peak_rss_kib": 12508,
+        "collector_cpu_seconds": 0.446984,
+        "collector_peak_rss_kib": 12456,
+        "sink_cpu_seconds": 0.377614,
+        "sink_peak_rss_kib": 12144
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/steady-seed-42-credit-priority-1/gc/collector-624-gc.json",
+          "sha256": "8e9cf05c1975d25cb53f0ef4cb4b72f087cc4bc211bb9eee88f684fde64a4d83"
+        },
+        "producer": {
+          "path": "go/on/steady-seed-42-credit-priority-1/gc/producer-632-gc.json",
+          "sha256": "0c261493eb75bbd77542c39bae0c0b1202a50c16fef6ca8c1b683c5eacc4a364"
+        },
+        "sink": {
+          "path": "go/on/steady-seed-42-credit-priority-1/gc/sink-616-gc.json",
+          "sha256": "61cedb73eae085f5a7683c996f510ae928219aa855bbdb709147270b038f9e3a"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/steady-seed-42-credit-priority-1/run.json",
+          "sha256": "724a0d6afa1952e428ed2a705603a983d489004c79f5b55dc613476b5b41685e"
+        },
+        "outcomes.csv": {
+          "path": "go/on/steady-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "260d4f8430252dd02b77989cc9c14a8379887d507b379f0499bd78db309ec5e3"
+        },
+        "collector.prom": {
+          "path": "go/on/steady-seed-42-credit-priority-1/collector.prom",
+          "sha256": "a92cb14bc167a5f3e0702e0d05112fa07120205a8af220b42e740168bd86f0bf"
+        },
+        "producer.log": {
+          "path": "go/on/steady-seed-42-credit-priority-1/producer.log",
+          "sha256": "5d517d38d8b077d291588aa7f4f3938fcada8d0b5d5cf18fbcecaca9e6382953"
+        },
+        "collector.log": {
+          "path": "go/on/steady-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/steady-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 16,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56954141675638,
+      "finished_monotonic_ns": 56961000437169,
+      "run_path": "cpp/off/burst-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.203625,
+        "producer_peak_rss_kib": 5012,
+        "collector_cpu_seconds": 1.630059,
+        "collector_peak_rss_kib": 4532,
+        "sink_cpu_seconds": 0.266937,
+        "sink_peak_rss_kib": 4048
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/burst-seed-42-push-fifo-1/run.json",
+          "sha256": "74ee7cd2b35c411d2a74305c4385449c9c5149229177e222f7bde166704f3f74"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/burst-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "8fae5898e5a5d7f01443931ed088dee031daeda21f0b7103a0dab8bb2d8ec896"
+        },
+        "collector.prom": {
+          "path": "cpp/off/burst-seed-42-push-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/off/burst-seed-42-push-fifo-1/producer.log",
+          "sha256": "e77216faf828fc39b9eaf4994ccd53f0170e53264355713ea8694535cad0d9d3"
+        },
+        "collector.log": {
+          "path": "cpp/off/burst-seed-42-push-fifo-1/collector.log",
+          "sha256": "ddd3fe5b4c135409d8097519a4d1ac5ec60d6742d1dc23c8cca4fddc2c67af69"
+        },
+        "sink.log": {
+          "path": "cpp/off/burst-seed-42-push-fifo-1/sink.log",
+          "sha256": "9826df86a67fc35f80dd7e8917b53021885f4d37e27fb731a520d144f1c68e5d"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56961008139524,
+      "finished_monotonic_ns": 56967968198863,
+      "run_path": "cpp/on/burst-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/events/collector-690-events.jsonl",
+          "sha256": "2e14e7763c6b63b3d5b81d0d36e5e8c84caad14cb8a8ffcb4cf566ae2243e392"
+        },
+        "producer": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/events/producer-693-events.jsonl",
+          "sha256": "83c43f970b5c4e77a5e86af18305f454d26006998c8508dc41496c89f8297a39"
+        },
+        "sink": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/events/sink-687-events.jsonl",
+          "sha256": "c6947efbf10aecacf8caabfde75a73cf445644a63fb23c738afefc02807be7df"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.181295,
+        "producer_peak_rss_kib": 5012,
+        "collector_cpu_seconds": 1.375031,
+        "collector_peak_rss_kib": 5016,
+        "sink_cpu_seconds": 0.220591,
+        "sink_peak_rss_kib": 4440
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/run.json",
+          "sha256": "bacfb819f9f6ef8ae033ead75a0c8167bd543cdf607398085f8e3f8ee498ca7f"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "0669eb095ab072ffc95ade56dfd49871c8ca42dc625ade4bc9b5adb6fb051f02"
+        },
+        "collector.prom": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/producer.log",
+          "sha256": "099a2138a261d6be9201a0af4b31d59ce2b41ec682f37d4b5b39ac34f79495ff"
+        },
+        "collector.log": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/collector.log",
+          "sha256": "d2c16f8cdea3ab5355ee18f042bf68b6db9b20272f2dbf8c01d910fbb055d9c1"
+        },
+        "sink.log": {
+          "path": "cpp/on/burst-seed-42-push-fifo-1/sink.log",
+          "sha256": "d76d7dcfcd0009f6df671ae19c1cce0ad45d55316cedfb2750dc99763fad560b"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 18,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56967996678488,
+      "finished_monotonic_ns": 56975016070351,
+      "run_path": "go/off/burst-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.542775,
+        "producer_peak_rss_kib": 12392,
+        "collector_cpu_seconds": 0.79396,
+        "collector_peak_rss_kib": 12596,
+        "sink_cpu_seconds": 0.578577,
+        "sink_peak_rss_kib": 12132
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/burst-seed-42-push-fifo-1/gc/collector-736-gc.json",
+          "sha256": "181a3e1f6c09badb2401623a87ec9be88bda93cb93a27280123eace57034d6ba"
+        },
+        "producer": {
+          "path": "go/off/burst-seed-42-push-fifo-1/gc/producer-745-gc.json",
+          "sha256": "c3f50bbb3e12bf22b9e102a7a79e4e8f07c358cd70dd9999be8a40421ae18db3"
+        },
+        "sink": {
+          "path": "go/off/burst-seed-42-push-fifo-1/gc/sink-728-gc.json",
+          "sha256": "0133cdeabf89269ae22521d1b81f491b1199e828fd4a5de9301d9e2af148b4ad"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/burst-seed-42-push-fifo-1/run.json",
+          "sha256": "bcc0fc10422652aeeb4c43c75cd0410d26f0b6f28d1664a32821e6e28efb9ad0"
+        },
+        "outcomes.csv": {
+          "path": "go/off/burst-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "3ec65d00cb25e16c8bc217a443096eb0e3f96fccc7c6be49ab85dde20229aa5a"
+        },
+        "collector.prom": {
+          "path": "go/off/burst-seed-42-push-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/off/burst-seed-42-push-fifo-1/producer.log",
+          "sha256": "36fc8e9d4c6409c03a2b58f48f436aee361af2176a2045405deb2dfc676492db"
+        },
+        "collector.log": {
+          "path": "go/off/burst-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/burst-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56975024747644,
+      "finished_monotonic_ns": 56984531887174,
+      "run_path": "go/on/burst-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-push-fifo-1/events/collector-766-events.jsonl",
+          "sha256": "5519298401cbfecdbe816f537b8cb1ee6f24e046c67bc4a2178d1c83ead3a8cd"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-push-fifo-1/events/producer-774-events.jsonl",
+          "sha256": "2c98f2ab5fc242093579663bde55129c54c349b18e66710d8108a0fd294b1f71"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-push-fifo-1/events/sink-758-events.jsonl",
+          "sha256": "24c7cf22c6a0c91f6a80938858409cb3b1b61ca4b2c5b7a6bcb12845e63211f6"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.867656,
+        "producer_peak_rss_kib": 12688,
+        "collector_cpu_seconds": 0.902414,
+        "collector_peak_rss_kib": 12660,
+        "sink_cpu_seconds": 0.660858,
+        "sink_peak_rss_kib": 12120
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-push-fifo-1/gc/collector-766-gc.json",
+          "sha256": "f6728a392cb129fd0c32bcd26864be8c00f09bf5e8efc0a7f99c155f6b4ad33b"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-push-fifo-1/gc/producer-774-gc.json",
+          "sha256": "9867ba2eed7161a9f87163056e33dac1525dc159f056a3341bbb9ba68e7bb183"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-push-fifo-1/gc/sink-758-gc.json",
+          "sha256": "b2c30109f2f9c132edba3b572bc7750739980dca289b892d6d451d0e2de05ca1"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/burst-seed-42-push-fifo-1/run.json",
+          "sha256": "79bf7a54dd16363dfe9440762d1b2b519fc84d5aaa06017c1044c747f2a05183"
+        },
+        "outcomes.csv": {
+          "path": "go/on/burst-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "e9c16f3829f82d4e720d97bcd8127fe0ba76dac78f693d6da648590760fb4a58"
+        },
+        "collector.prom": {
+          "path": "go/on/burst-seed-42-push-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/on/burst-seed-42-push-fifo-1/producer.log",
+          "sha256": "36fc8e9d4c6409c03a2b58f48f436aee361af2176a2045405deb2dfc676492db"
+        },
+        "collector.log": {
+          "path": "go/on/burst-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/burst-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 20,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56984565867334,
+      "finished_monotonic_ns": 56991370815279,
+      "run_path": "cpp/off/burst-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.186458,
+        "producer_peak_rss_kib": 4940,
+        "collector_cpu_seconds": 1.477009,
+        "collector_peak_rss_kib": 4876,
+        "sink_cpu_seconds": 0.247564,
+        "sink_peak_rss_kib": 4408
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/burst-seed-42-push-priority-1/run.json",
+          "sha256": "c7bbe1007f18dd0de722a8f8bdc5136d9ef09ce431b5caedb23cc8be2cfbbed7"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/burst-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "abdfb921856e2c07e4a94582b1ca37622beacae42936aba70f6cc2bc75c68b7a"
+        },
+        "collector.prom": {
+          "path": "cpp/off/burst-seed-42-push-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/off/burst-seed-42-push-priority-1/producer.log",
+          "sha256": "90139ed25049e77125b29a12a7d9c007117da67590014a39016e27174b00914d"
+        },
+        "collector.log": {
+          "path": "cpp/off/burst-seed-42-push-priority-1/collector.log",
+          "sha256": "0137fe58a0b6915ae9e1c4fceb683f1be3a26a1cc3a0c3ddea326c64a6413774"
+        },
+        "sink.log": {
+          "path": "cpp/off/burst-seed-42-push-priority-1/sink.log",
+          "sha256": "1cf53b9b4ec056507ccdb716a1f74878ca3b9a4153d364f41107f980be6b2365"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 56991379288566,
+      "finished_monotonic_ns": 56998314508148,
+      "run_path": "cpp/on/burst-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/events/collector-833-events.jsonl",
+          "sha256": "3a1d7c2c3e334430d313c36257bd7a07b154e37f0080839ba821fa44523e1eba"
+        },
+        "producer": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/events/producer-836-events.jsonl",
+          "sha256": "b7e0f3baf1da531129c3df98fab2ea2fb3d440a13ca8d4d9a90c138ba31d01c4"
+        },
+        "sink": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/events/sink-830-events.jsonl",
+          "sha256": "d744a85ba72264b7e43735572cf7fb9d50fcf2ccf96ec7da837deb99e02a7e0c"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.177956,
+        "producer_peak_rss_kib": 5300,
+        "collector_cpu_seconds": 1.281094,
+        "collector_peak_rss_kib": 5036,
+        "sink_cpu_seconds": 0.214888,
+        "sink_peak_rss_kib": 4356
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/run.json",
+          "sha256": "713df2ea2433fc9898bc1ac5cd7681571818a1a38423295b3390d2a45c8d0e37"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "767f7914cec7a3c906497e464b21bce518bb3d84d4e94f86f4fda3cc7a83e914"
+        },
+        "collector.prom": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/producer.log",
+          "sha256": "803e848b576b0e9682c4d0f5c047e6dc8b7884d7e997239a79f44cdc19f78fec"
+        },
+        "collector.log": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/collector.log",
+          "sha256": "f9f414d0e5ea98f19e6701fc43a8c327f3664596ddf71467e170b8bd17b35d0b"
+        },
+        "sink.log": {
+          "path": "cpp/on/burst-seed-42-push-priority-1/sink.log",
+          "sha256": "c9b98c16cc1cda57b3485121fc65ed0b66a761ba2f372d92cae6d39602eef3ea"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 22,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56998344828370,
+      "finished_monotonic_ns": 57005273585324,
+      "run_path": "go/off/burst-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.40051,
+        "producer_peak_rss_kib": 12960,
+        "collector_cpu_seconds": 0.618411,
+        "collector_peak_rss_kib": 12868,
+        "sink_cpu_seconds": 0.457456,
+        "sink_peak_rss_kib": 12164
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/burst-seed-42-push-priority-1/gc/collector-879-gc.json",
+          "sha256": "dd1d587617267d7a662adb5c9e4dfc3425d5969fa46139659cc1e3588356e70c"
+        },
+        "producer": {
+          "path": "go/off/burst-seed-42-push-priority-1/gc/producer-888-gc.json",
+          "sha256": "1ff0b4aac8194b507f5800ae6d7562ebc407c827a14bce3ba06c8599f002b191"
+        },
+        "sink": {
+          "path": "go/off/burst-seed-42-push-priority-1/gc/sink-871-gc.json",
+          "sha256": "9bf57405ece59606a28f76ef1630f962c06f015d51ac071ea51ae239f29e5277"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/burst-seed-42-push-priority-1/run.json",
+          "sha256": "09be84c0b4c61dd36ebdd8f224e099eb562062a0a2cf952849cdebd18d1b09b0"
+        },
+        "outcomes.csv": {
+          "path": "go/off/burst-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "f4d6f676260d9985912f21f5fd2acf9eb19c722879bab2681d96881804453f14"
+        },
+        "collector.prom": {
+          "path": "go/off/burst-seed-42-push-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/off/burst-seed-42-push-priority-1/producer.log",
+          "sha256": "90139ed25049e77125b29a12a7d9c007117da67590014a39016e27174b00914d"
+        },
+        "collector.log": {
+          "path": "go/off/burst-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/burst-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57005281197382,
+      "finished_monotonic_ns": 57014428334913,
+      "run_path": "go/on/burst-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-push-priority-1/events/collector-909-events.jsonl",
+          "sha256": "4f62ca0c93a0d4251384798f008ebdc9dba36ecb7a13cdca091062082266d123"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-push-priority-1/events/producer-919-events.jsonl",
+          "sha256": "4e9d96639e51ed10f671fc83ce3979486dcd9ce3bb11ebc70622d834d8087ed4"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-push-priority-1/events/sink-901-events.jsonl",
+          "sha256": "16f4f11ff2cd69c176a159f82d61c1233bd9ec06e9545a526e1fde2a77b10570"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.689886,
+        "producer_peak_rss_kib": 13148,
+        "collector_cpu_seconds": 0.537126,
+        "collector_peak_rss_kib": 12976,
+        "sink_cpu_seconds": 0.412792,
+        "sink_peak_rss_kib": 12320
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-push-priority-1/gc/collector-909-gc.json",
+          "sha256": "ee262e8ca7b15ec67efbcbfa00b72b1c8e9524f8b1d446dc2cf37d81fa26ae18"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-push-priority-1/gc/producer-919-gc.json",
+          "sha256": "f01e4460818658c95f570c5442d85732601122f8759f01a5eb467133c4f1b723"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-push-priority-1/gc/sink-901-gc.json",
+          "sha256": "391b9b9b5a193226ed51391476842a77bc9f864e9dd95622d1cd84171b159413"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/burst-seed-42-push-priority-1/run.json",
+          "sha256": "216f742b6eff7331bde32db31cc119c09bf1ec937577797f4472309334012359"
+        },
+        "outcomes.csv": {
+          "path": "go/on/burst-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "886a3d989c98a95c1745ce84a02f441f34263e625d12631a33ddc1127a06d5d6"
+        },
+        "collector.prom": {
+          "path": "go/on/burst-seed-42-push-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/on/burst-seed-42-push-priority-1/producer.log",
+          "sha256": "7e5dbec82bbcd810125c919ff229a5f2da5fc37b1a50b932a3d78166be6d658f"
+        },
+        "collector.log": {
+          "path": "go/on/burst-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/burst-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 24,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57014459336803,
+      "finished_monotonic_ns": 57021271098581,
+      "run_path": "cpp/off/burst-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.266058,
+        "producer_peak_rss_kib": 5068,
+        "collector_cpu_seconds": 1.552417,
+        "collector_peak_rss_kib": 4348,
+        "sink_cpu_seconds": 0.265257,
+        "sink_peak_rss_kib": 4168
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/burst-seed-42-credit-fifo-1/run.json",
+          "sha256": "f977a62bbaeb97de606b9a52ef57b1a8f1449765d79607574329d9640d69e445"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/burst-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "aebb5aeff2bda9f08c13595f70a5f6345c1655f2a342522ea44483d5c22b708c"
+        },
+        "collector.prom": {
+          "path": "cpp/off/burst-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/off/burst-seed-42-credit-fifo-1/producer.log",
+          "sha256": "a75738464ccb9b557ed6f8c9811ded0009c2d21dc2f95c3b02d4f11adc1ec96f"
+        },
+        "collector.log": {
+          "path": "cpp/off/burst-seed-42-credit-fifo-1/collector.log",
+          "sha256": "c0d7c6ef6fd749a8a50bbec28dd01b51d3c6745729ca21c312e7a8eafe6727cb"
+        },
+        "sink.log": {
+          "path": "cpp/off/burst-seed-42-credit-fifo-1/sink.log",
+          "sha256": "bb039b9dd68d71e1bb587f536d2d63758e19f6888e8059c35f0fed0bcbc65c7f"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57021279999499,
+      "finished_monotonic_ns": 57028358412608,
+      "run_path": "cpp/on/burst-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/events/collector-975-events.jsonl",
+          "sha256": "91c1060f3c2b322d1c532f4b5ac8978f3ec5fec6c8e3a5cf1ab6644406accaf1"
+        },
+        "producer": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/events/producer-978-events.jsonl",
+          "sha256": "e4ba989134d187bfde5d54acd112a1148227fe7dad069518c18fb6c6c57613d1"
+        },
+        "sink": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/events/sink-972-events.jsonl",
+          "sha256": "1a37ffc56355d2aa4763b5fef1f6691b19b7ff8be3515fa0765997122b6abaf9"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.257467,
+        "producer_peak_rss_kib": 5292,
+        "collector_cpu_seconds": 1.519306,
+        "collector_peak_rss_kib": 4844,
+        "sink_cpu_seconds": 0.254142,
+        "sink_peak_rss_kib": 4284
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/run.json",
+          "sha256": "3c5544828c52143b77e738d06544e76b18a7bd60c3410b85ce04524927513820"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "7ff92d9e6692f99b08a7cad027bc13f606bacfa6851be23bcdcd7a88810ae8c6"
+        },
+        "collector.prom": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/producer.log",
+          "sha256": "09719f74296f5fb572c764cb0e8f7eb8d5620794ff3be0e165c1e462184cdd3b"
+        },
+        "collector.log": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/collector.log",
+          "sha256": "35fece24500d26f120b8f94d7d67427fde47eb524d9c30b7eb6af4bafdd202d8"
+        },
+        "sink.log": {
+          "path": "cpp/on/burst-seed-42-credit-fifo-1/sink.log",
+          "sha256": "bec9acae01c70637bd5508ed9e82869aaf599d973016b72460b07c5d60f26fcd"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 26,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57028389355792,
+      "finished_monotonic_ns": 57035337949841,
+      "run_path": "go/off/burst-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.477404,
+        "producer_peak_rss_kib": 12364,
+        "collector_cpu_seconds": 0.672864,
+        "collector_peak_rss_kib": 12544,
+        "sink_cpu_seconds": 0.459879,
+        "sink_peak_rss_kib": 12636
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/gc/collector-1021-gc.json",
+          "sha256": "522b36b92b98134a7709f63dc416ceef58f8d6aa469909b470bf1b5431522a65"
+        },
+        "producer": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/gc/producer-1031-gc.json",
+          "sha256": "dafadc198bb83232544076aeba202358fcaf3cbd8d9dccf668c04f6d88820d80"
+        },
+        "sink": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/gc/sink-1013-gc.json",
+          "sha256": "7ba110c386b03f14cc1a5ec6f6dccb588fb27ae70e0743079ee1d05ac6b15d86"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/run.json",
+          "sha256": "4019a0315fcf24bee6d0a38313b59e4291910ee8f34045a338859788a4cbbf7e"
+        },
+        "outcomes.csv": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "343c26288b94248116062aefd71f1090d9d8e6f8d2d590c252a321b92745460e"
+        },
+        "collector.prom": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/producer.log",
+          "sha256": "d4fdf435ed9ba42715c48960ef82070b99754e76f4f01ee1fe18833c03df7d18"
+        },
+        "collector.log": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/burst-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 27,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57035345865482,
+      "finished_monotonic_ns": 57044473128942,
+      "run_path": "go/on/burst-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/events/collector-1051-events.jsonl",
+          "sha256": "b787e7bf1816081dbcfb839d8521101adbbc042fc691fe80fd76b44cf969a77e"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/events/producer-1060-events.jsonl",
+          "sha256": "05a812734158a0636a17b4233043791d4ea32d387f5d6ff7a84784184f58d07a"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/events/sink-1043-events.jsonl",
+          "sha256": "0b6bb9b01dd8933d7c37aa40da9b58d27935ae6294d1bd5f59b47eeb3899c730"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.794652,
+        "producer_peak_rss_kib": 12660,
+        "collector_cpu_seconds": 0.774753,
+        "collector_peak_rss_kib": 12948,
+        "sink_cpu_seconds": 0.549304,
+        "sink_peak_rss_kib": 12464
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/gc/collector-1051-gc.json",
+          "sha256": "c11b1bec10506ed516aa8983ecf29c70372dc3ca5b5e5738a3892bc138026ed8"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/gc/producer-1060-gc.json",
+          "sha256": "54dcaf7c1d7841b57534903aa218a005dd3d6663a5d67b5d0aa91d184f318ce8"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/gc/sink-1043-gc.json",
+          "sha256": "b25248d71271be03e817c5d4cc9d4386d671867f5bf3d4f09cff25312401f94f"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/run.json",
+          "sha256": "623fe15dd3597df8453bc3a0ed821fff0d876d4ff10b48d9ac04dbea9cb4d4f4"
+        },
+        "outcomes.csv": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "2eeece09840bd55b75af4540b6e48d85eb75003304ca1a5e2cb948bdda8a56d9"
+        },
+        "collector.prom": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/producer.log",
+          "sha256": "d4fdf435ed9ba42715c48960ef82070b99754e76f4f01ee1fe18833c03df7d18"
+        },
+        "collector.log": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/burst-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 28,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57044504623733,
+      "finished_monotonic_ns": 57051285676599,
+      "run_path": "cpp/off/burst-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.221162,
+        "producer_peak_rss_kib": 5096,
+        "collector_cpu_seconds": 1.409089,
+        "collector_peak_rss_kib": 4636,
+        "sink_cpu_seconds": 0.232856,
+        "sink_peak_rss_kib": 4236
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/burst-seed-42-credit-priority-1/run.json",
+          "sha256": "190ea50a4c30af003710ab70d4e4cb27e4df24498c72ea69c8c60c3952ecc650"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/burst-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "818cc5fa07a433cd57ef3faaf133a247207c28be6004445fec318f9d956f426a"
+        },
+        "collector.prom": {
+          "path": "cpp/off/burst-seed-42-credit-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/off/burst-seed-42-credit-priority-1/producer.log",
+          "sha256": "90139ed25049e77125b29a12a7d9c007117da67590014a39016e27174b00914d"
+        },
+        "collector.log": {
+          "path": "cpp/off/burst-seed-42-credit-priority-1/collector.log",
+          "sha256": "f0d7c21b087188efaaa6dbad94cc811d7829a83285615d3ab4f778f22ef278c3"
+        },
+        "sink.log": {
+          "path": "cpp/off/burst-seed-42-credit-priority-1/sink.log",
+          "sha256": "f4558a927b78b96189bfcbcda876f110136eb9e2b47b169a297021a026b451a2"
+        }
+      }
+    },
+    {
+      "index": 29,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57051300015536,
+      "finished_monotonic_ns": 57058318785205,
+      "run_path": "cpp/on/burst-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/events/collector-1117-events.jsonl",
+          "sha256": "aee61216d37188d724fd68742ba5df6cb1cc3c3b538bd620d16a59e591c74a7b"
+        },
+        "producer": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/events/producer-1120-events.jsonl",
+          "sha256": "4bb6a7244a2654428c7a25c55cf2a899465ebd05992231ab10f67f3b11348bbe"
+        },
+        "sink": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/events/sink-1114-events.jsonl",
+          "sha256": "6150121267fed6881520c7647cfa38208e295731115dbbe971765051da98d9c9"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.227957,
+        "producer_peak_rss_kib": 5272,
+        "collector_cpu_seconds": 1.256451,
+        "collector_peak_rss_kib": 4824,
+        "sink_cpu_seconds": 0.221639,
+        "sink_peak_rss_kib": 4404
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/run.json",
+          "sha256": "dcbfe00aa900db23bcac25920961456c1b7e1709967a80a820e1a23cd4315cef"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "939c21fecda004a35d0c2c8e8095c334d18b24c0971780a1c0bbc1e6a3cc04fa"
+        },
+        "collector.prom": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/producer.log",
+          "sha256": "0a586ce3f8194fc80eb0676302356278f6bef803a19da0bafc961f598815b8fb"
+        },
+        "collector.log": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/collector.log",
+          "sha256": "dc8a2c24b08979ab37440f1e730af3ccdf4958e1d531ca06a84d7ff366a5d020"
+        },
+        "sink.log": {
+          "path": "cpp/on/burst-seed-42-credit-priority-1/sink.log",
+          "sha256": "08298860cd5a42534e4d3f9d8c9b81473b6ad01a2da8a44f2c11afe4f049c77d"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 30,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57058349971474,
+      "finished_monotonic_ns": 57065431589109,
+      "run_path": "go/off/burst-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.631005,
+        "producer_peak_rss_kib": 12832,
+        "collector_cpu_seconds": 0.90971,
+        "collector_peak_rss_kib": 12792,
+        "sink_cpu_seconds": 0.598331,
+        "sink_peak_rss_kib": 12508
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/burst-seed-42-credit-priority-1/gc/collector-1163-gc.json",
+          "sha256": "44e039035dc6412fc19876c27dd2ee4c3f51ede89e9f6ed440b3c78f9fb63f86"
+        },
+        "producer": {
+          "path": "go/off/burst-seed-42-credit-priority-1/gc/producer-1172-gc.json",
+          "sha256": "219b44f068b5b07bb1efb2c2558e4fbecc440fc452b2ed2240e7f96dac47fd30"
+        },
+        "sink": {
+          "path": "go/off/burst-seed-42-credit-priority-1/gc/sink-1155-gc.json",
+          "sha256": "3d7d2c68db93db8cf7b8a16a92afcc71d0d412184aa9dfc50761db585b6366eb"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/burst-seed-42-credit-priority-1/run.json",
+          "sha256": "2565ac07aaaa23964f21a63a0e0f29428dbf4e4998ab71e3e3fe5b3171924e75"
+        },
+        "outcomes.csv": {
+          "path": "go/off/burst-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "279aae352249c12abf26c29e3bb08355289bc4ea7c01eb3d177d8c8c60bef58b"
+        },
+        "collector.prom": {
+          "path": "go/off/burst-seed-42-credit-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/off/burst-seed-42-credit-priority-1/producer.log",
+          "sha256": "6a012584ca155c089b73ef97df704e70601e2378eb0ec22a7c1452f687d632fd"
+        },
+        "collector.log": {
+          "path": "go/off/burst-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/burst-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 31,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57065440878387,
+      "finished_monotonic_ns": 57074590901517,
+      "run_path": "go/on/burst-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-credit-priority-1/events/collector-1193-events.jsonl",
+          "sha256": "23a30b5c6d1232b2758f2ec5ac1af253f58d348effa18f6aaf55d553aedb7526"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-credit-priority-1/events/producer-1202-events.jsonl",
+          "sha256": "f48fadafa69143628ace68145de6cb4a81648155a8bfbf5c1c4c96720479ab39"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-credit-priority-1/events/sink-1185-events.jsonl",
+          "sha256": "b1580ff788463766212a5dc019daa6d9a37fdd23548e5bc713948062183a1f46"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.777597,
+        "producer_peak_rss_kib": 12800,
+        "collector_cpu_seconds": 0.742958,
+        "collector_peak_rss_kib": 13164,
+        "sink_cpu_seconds": 0.525693,
+        "sink_peak_rss_kib": 12156
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/burst-seed-42-credit-priority-1/gc/collector-1193-gc.json",
+          "sha256": "37d0e9344b97ae3ca2d48707db3f0c4e51a18e32f3057e230f794c367a8544ca"
+        },
+        "producer": {
+          "path": "go/on/burst-seed-42-credit-priority-1/gc/producer-1202-gc.json",
+          "sha256": "6da40be8443e42313202867fc8615c2e973c2d34e6a21cf29fa7ea42f4c70021"
+        },
+        "sink": {
+          "path": "go/on/burst-seed-42-credit-priority-1/gc/sink-1185-gc.json",
+          "sha256": "8103c21935060f9c466ff327b94206ec5f78f7a198586658c3bb1f1dddfacdc2"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/burst-seed-42-credit-priority-1/run.json",
+          "sha256": "19ddffbfdbe66fe59a6abe7ca56dff3353faf3f072a49352163d931c7f829b2e"
+        },
+        "outcomes.csv": {
+          "path": "go/on/burst-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "ea5c3874dd28041c798a69a526c9f955a441f8e5a7a1b6366b8ca7c174f5a960"
+        },
+        "collector.prom": {
+          "path": "go/on/burst-seed-42-credit-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        },
+        "producer.log": {
+          "path": "go/on/burst-seed-42-credit-priority-1/producer.log",
+          "sha256": "0a586ce3f8194fc80eb0676302356278f6bef803a19da0bafc961f598815b8fb"
+        },
+        "collector.log": {
+          "path": "go/on/burst-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/burst-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 32,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57074622331397,
+      "finished_monotonic_ns": 57080956680416,
+      "run_path": "cpp/off/slow-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.148541,
+        "producer_peak_rss_kib": 5200,
+        "collector_cpu_seconds": 0.930565,
+        "collector_peak_rss_kib": 4596,
+        "sink_cpu_seconds": 0.220225,
+        "sink_peak_rss_kib": 4168
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/slow-seed-42-push-fifo-1/run.json",
+          "sha256": "48367b2315ad9fc6166bc78541321bdca188531a654a181dd9b3344d69083f0a"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/slow-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "b1cce964eab6ce983a8af135aea1df5f3800d3b2d2136b66e7c31e7fefea3c89"
+        },
+        "collector.prom": {
+          "path": "cpp/off/slow-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/slow-seed-42-push-fifo-1/producer.log",
+          "sha256": "510553ba608a5d70c57e708d0504a7d793752e16df9aff99a4af981cdadb7f22"
+        },
+        "collector.log": {
+          "path": "cpp/off/slow-seed-42-push-fifo-1/collector.log",
+          "sha256": "84cac7f1f2f66c9957a694961da9e184ab82473e01115b9a5163b44a0a3d7091"
+        },
+        "sink.log": {
+          "path": "cpp/off/slow-seed-42-push-fifo-1/sink.log",
+          "sha256": "d69bc0d4394ee3147664e55ffdb43b526b68402447b30b179bd68c177f84152a"
+        }
+      }
+    },
+    {
+      "index": 33,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57080968294403,
+      "finished_monotonic_ns": 57087615017833,
+      "run_path": "cpp/on/slow-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/events/collector-1260-events.jsonl",
+          "sha256": "3a083a4505c818b8ffb0b1d877c5aa7c5ad650d79e9477dc755648280394625b"
+        },
+        "producer": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/events/producer-1263-events.jsonl",
+          "sha256": "082497d75ba629d042fcacd782e9151ffcbf841e692c4f048be8c107ef4f4a94"
+        },
+        "sink": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/events/sink-1257-events.jsonl",
+          "sha256": "219a7214c497e124e3bcd5f20bcc35106887db858406eaf05f2b43acca1b1eb0"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.165945,
+        "producer_peak_rss_kib": 5068,
+        "collector_cpu_seconds": 1.054526,
+        "collector_peak_rss_kib": 4640,
+        "sink_cpu_seconds": 0.223378,
+        "sink_peak_rss_kib": 4544
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/run.json",
+          "sha256": "e54a82293e357762fc7ee7cfab73bef890dc4afe8d2637bea46fc5e511460a70"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "601518cc49a8c919dbfa1fb4a925622ccfef3d35aec7d237526c86ae00507a3b"
+        },
+        "collector.prom": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/producer.log",
+          "sha256": "510553ba608a5d70c57e708d0504a7d793752e16df9aff99a4af981cdadb7f22"
+        },
+        "collector.log": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/collector.log",
+          "sha256": "17c6dc0aa93785f6282ba186d8e0ca8e95a9b769da9929d00e57a552d3b825a1"
+        },
+        "sink.log": {
+          "path": "cpp/on/slow-seed-42-push-fifo-1/sink.log",
+          "sha256": "5ecce62b21a58319ec962fe160279b40aa5178a64a772b9a1fc5826690191930"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 34,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57087649497418,
+      "finished_monotonic_ns": 57094267274772,
+      "run_path": "go/off/slow-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.427888,
+        "producer_peak_rss_kib": 12440,
+        "collector_cpu_seconds": 0.565716,
+        "collector_peak_rss_kib": 12736,
+        "sink_cpu_seconds": 0.419887,
+        "sink_peak_rss_kib": 11948
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/slow-seed-42-push-fifo-1/gc/collector-1306-gc.json",
+          "sha256": "9ab33d8e91259f2064871d9804efdac66461a47bf3c13a32ad65be6bec5c52f7"
+        },
+        "producer": {
+          "path": "go/off/slow-seed-42-push-fifo-1/gc/producer-1315-gc.json",
+          "sha256": "a24e5142c5dd7789b7c7ad26f1edb9601a2cab7f52b9e63473996fd41c6448e4"
+        },
+        "sink": {
+          "path": "go/off/slow-seed-42-push-fifo-1/gc/sink-1298-gc.json",
+          "sha256": "adeaff5703f3d084b9db5eb08a0948519f8dc4a9137d3aed8501d7a9f9b718cf"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/slow-seed-42-push-fifo-1/run.json",
+          "sha256": "f79057323c3b9aaa7ac4899a4b2828842a7f9da53a9add863d7bc72198d4bbf7"
+        },
+        "outcomes.csv": {
+          "path": "go/off/slow-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "a4aad1e13ce737f2a6cefd0690e6f4ed7fb9f368d6efbb21219a3da476807a9f"
+        },
+        "collector.prom": {
+          "path": "go/off/slow-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/slow-seed-42-push-fifo-1/producer.log",
+          "sha256": "510553ba608a5d70c57e708d0504a7d793752e16df9aff99a4af981cdadb7f22"
+        },
+        "collector.log": {
+          "path": "go/off/slow-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/slow-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 35,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57094276834353,
+      "finished_monotonic_ns": 57102676786573,
+      "run_path": "go/on/slow-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-push-fifo-1/events/collector-1336-events.jsonl",
+          "sha256": "ddbe4e35ac76826a64f65d42c519856a581c667fc33a568197750cd6f9e03d6f"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-push-fifo-1/events/producer-1345-events.jsonl",
+          "sha256": "eca48499cee7c0a2bf83300c875884c84e8a790a67625478f2ea9529e55a476c"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-push-fifo-1/events/sink-1328-events.jsonl",
+          "sha256": "14e46b9ec4e191aba5e137b88444d9705908ff7dfe044550ed25f99c865bb6f3"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.677939,
+        "producer_peak_rss_kib": 12696,
+        "collector_cpu_seconds": 0.61538,
+        "collector_peak_rss_kib": 13052,
+        "sink_cpu_seconds": 0.466624,
+        "sink_peak_rss_kib": 12424
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-push-fifo-1/gc/collector-1336-gc.json",
+          "sha256": "d719de68106bf2db1ff7a78df05d71788d1e02620221eaacb9c733e60f1c9de6"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-push-fifo-1/gc/producer-1345-gc.json",
+          "sha256": "cb3e291c70edb01bd7d949d2a1be07a78afcaccc501e36c28bb357f98287b8a8"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-push-fifo-1/gc/sink-1328-gc.json",
+          "sha256": "c70905af663fdb7eb3813438f986beee2966326a93c644b4843a861aee395d1b"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/slow-seed-42-push-fifo-1/run.json",
+          "sha256": "41bbdcda2cef24601eaa54e474c6b352c6df0d9cc66b327a0df3c41d02dcf7d8"
+        },
+        "outcomes.csv": {
+          "path": "go/on/slow-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "1ef994278b7f841cb38f440e3ee98ce49dd4001b8fce04008a9838e51fa6e7b3"
+        },
+        "collector.prom": {
+          "path": "go/on/slow-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/slow-seed-42-push-fifo-1/producer.log",
+          "sha256": "38a3a41b8d00e337ba6b638dd3a0d1b2f4e5197f2279e70984b8c9c9169024cc"
+        },
+        "collector.log": {
+          "path": "go/on/slow-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/slow-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 36,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57102714036940,
+      "finished_monotonic_ns": 57109222611583,
+      "run_path": "cpp/off/slow-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.163462,
+        "producer_peak_rss_kib": 4860,
+        "collector_cpu_seconds": 1.245621,
+        "collector_peak_rss_kib": 4632,
+        "sink_cpu_seconds": 0.251486,
+        "sink_peak_rss_kib": 4116
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/slow-seed-42-push-priority-1/run.json",
+          "sha256": "43c08d8c1ef493f2e45230b50a43baf443b29312282254394088572d46174794"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/slow-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "65f34c17551902a1a9b267fb335fa2713f94ddc98cf268cd8f10224660d7d26c"
+        },
+        "collector.prom": {
+          "path": "cpp/off/slow-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/slow-seed-42-push-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "cpp/off/slow-seed-42-push-priority-1/collector.log",
+          "sha256": "02e3c187a4e0cab536382abccf6ebc8f6c75481704517cfb20d243293e47f35f"
+        },
+        "sink.log": {
+          "path": "cpp/off/slow-seed-42-push-priority-1/sink.log",
+          "sha256": "d115c742ce37da93c76790d20487be96500163b0e7d5499bb3e9bb8cf28b869e"
+        }
+      }
+    },
+    {
+      "index": 37,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57109230652143,
+      "finished_monotonic_ns": 57115983502107,
+      "run_path": "cpp/on/slow-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/events/collector-1402-events.jsonl",
+          "sha256": "7472fdb3b68c033b3d5ad476ae4c5a99ed7262e045d6cdcf0dd08cb9a55de688"
+        },
+        "producer": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/events/producer-1405-events.jsonl",
+          "sha256": "e179431d32694a65a09f1dc563d5ca5465459153c1c2df15ea3b111005a086dd"
+        },
+        "sink": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/events/sink-1399-events.jsonl",
+          "sha256": "5bcd5727c5d6ed5f3dfd4f40a8891a04604a01aee6d47911eb76eb502e29eb84"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.182735,
+        "producer_peak_rss_kib": 4760,
+        "collector_cpu_seconds": 1.29937,
+        "collector_peak_rss_kib": 4892,
+        "sink_cpu_seconds": 0.25875,
+        "sink_peak_rss_kib": 4532
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/run.json",
+          "sha256": "8f28f8e21670b7a50e9da739e3f6c097e948eb473b2f47034d8aac2c2781ba66"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "bded2d9d3ee0a20ecc85e8d5063f9d3b08a42b4ecff7519deac25338ec858827"
+        },
+        "collector.prom": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/collector.log",
+          "sha256": "83717eac46590355707fd4976b9abf74f0430778885e83a4f4dafd98589a401e"
+        },
+        "sink.log": {
+          "path": "cpp/on/slow-seed-42-push-priority-1/sink.log",
+          "sha256": "ca6849389a2463a4819c223ee4f8a89439e3976f0f967d855a1570b69d530209"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 38,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57116012875802,
+      "finished_monotonic_ns": 57122720223075,
+      "run_path": "go/off/slow-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.476483,
+        "producer_peak_rss_kib": 12328,
+        "collector_cpu_seconds": 0.656537,
+        "collector_peak_rss_kib": 12764,
+        "sink_cpu_seconds": 0.485284,
+        "sink_peak_rss_kib": 12152
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/slow-seed-42-push-priority-1/gc/collector-1448-gc.json",
+          "sha256": "87605c4a0938ef54ea3364c419b45781901433533f0910b58cd1ea242183766d"
+        },
+        "producer": {
+          "path": "go/off/slow-seed-42-push-priority-1/gc/producer-1458-gc.json",
+          "sha256": "bc19e6e4d1da5ff1f5bdfa9d1a031463eb312dfc17295b56871b39c4cfc68ede"
+        },
+        "sink": {
+          "path": "go/off/slow-seed-42-push-priority-1/gc/sink-1440-gc.json",
+          "sha256": "9bc8749be93c328ca7ba0a03b1b2b23a0bce44d019fc612fe290e3f90ffb25a5"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/slow-seed-42-push-priority-1/run.json",
+          "sha256": "f5e0ccfd4bec507126a75abc6f68f060ca7fc978b68ab45286e48d6ae48fbd79"
+        },
+        "outcomes.csv": {
+          "path": "go/off/slow-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "4985b516249188cc2b46fc6d23644d34c50e24d11cf0ad29dba8e423cf31b5a6"
+        },
+        "collector.prom": {
+          "path": "go/off/slow-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/slow-seed-42-push-priority-1/producer.log",
+          "sha256": "8e298c1615195c9938cff593c92bca12a33ae568a92b234e9ced7502d7272b1e"
+        },
+        "collector.log": {
+          "path": "go/off/slow-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/slow-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 39,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57122728703764,
+      "finished_monotonic_ns": 57131205218488,
+      "run_path": "go/on/slow-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-push-priority-1/events/collector-1478-events.jsonl",
+          "sha256": "8e5f147202a0016fe0cefae9019a5f0837ff8d3f5e45b9362ee2e1caa1efe2db"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-push-priority-1/events/producer-1487-events.jsonl",
+          "sha256": "69b6441359bc9675e83c94eaa816caf6b5b260652377d9915c2a4e18e3f436f6"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-push-priority-1/events/sink-1470-events.jsonl",
+          "sha256": "7a7f59e4153b7910eb4bcbc23f098918321072eb3e8e69746f3b8bca83195d0e"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.7381,
+        "producer_peak_rss_kib": 12896,
+        "collector_cpu_seconds": 0.761029,
+        "collector_peak_rss_kib": 12704,
+        "sink_cpu_seconds": 0.56904,
+        "sink_peak_rss_kib": 12216
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-push-priority-1/gc/collector-1478-gc.json",
+          "sha256": "77229fe8de433cc96b7fc551c8731fbe868a59e1d572bae97e33fb571fe9c991"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-push-priority-1/gc/producer-1487-gc.json",
+          "sha256": "7662b8fcd96be03d7637144f8bae5648d312b3137387bc1b9aec41303cb80b56"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-push-priority-1/gc/sink-1470-gc.json",
+          "sha256": "7e71084737eb6078f34e6facd3f08c88382edae7d377ba40d87f3659bb7943ac"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/slow-seed-42-push-priority-1/run.json",
+          "sha256": "60a233779a038d5acf19cda1ba17e1a9b25e6806d4615c8b1835972940a865b2"
+        },
+        "outcomes.csv": {
+          "path": "go/on/slow-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "4425da59fadff795903da2175602016b65d2bd0a60259e0ba68783079cf746db"
+        },
+        "collector.prom": {
+          "path": "go/on/slow-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/slow-seed-42-push-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "go/on/slow-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/slow-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 40,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57131235312709,
+      "finished_monotonic_ns": 57137632819595,
+      "run_path": "cpp/off/slow-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.192738,
+        "producer_peak_rss_kib": 5000,
+        "collector_cpu_seconds": 1.159785,
+        "collector_peak_rss_kib": 4680,
+        "sink_cpu_seconds": 0.235496,
+        "sink_peak_rss_kib": 4164
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/slow-seed-42-credit-fifo-1/run.json",
+          "sha256": "75de8a1de3f97bc993a6de09b994dffd22163e31648ac4f4785d6f3c4b09cf00"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/slow-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "d6da5d221eec296ec7ac702ba6665bffed369f7c8acff1ceedf434c27f456dd8"
+        },
+        "collector.prom": {
+          "path": "cpp/off/slow-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/slow-seed-42-credit-fifo-1/producer.log",
+          "sha256": "510553ba608a5d70c57e708d0504a7d793752e16df9aff99a4af981cdadb7f22"
+        },
+        "collector.log": {
+          "path": "cpp/off/slow-seed-42-credit-fifo-1/collector.log",
+          "sha256": "5f252560b40abdbdf8cf80bd6db4ca610d3deaf4db8f8039c258fd2d94d24b3c"
+        },
+        "sink.log": {
+          "path": "cpp/off/slow-seed-42-credit-fifo-1/sink.log",
+          "sha256": "05e399ac7f8172d483a50fb52f86c0cdbe6d0ddf0313b8ff92fba8775de778ff"
+        }
+      }
+    },
+    {
+      "index": 41,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57137641926959,
+      "finished_monotonic_ns": 57144293090761,
+      "run_path": "cpp/on/slow-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/events/collector-1544-events.jsonl",
+          "sha256": "6a07b36c5956a4e83b49ec7c865bbdb27c5609eaba67135079d5f7ff82978ac6"
+        },
+        "producer": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/events/producer-1547-events.jsonl",
+          "sha256": "9c409d5829ec79d2d9b9015baa36259ca6edcce111e5cd14931d894f17400808"
+        },
+        "sink": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/events/sink-1541-events.jsonl",
+          "sha256": "a60405d1d95a94bbdb9629f7ed5e212d73ba9dd458281174be406128f9f0e727"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.209752,
+        "producer_peak_rss_kib": 5352,
+        "collector_cpu_seconds": 1.12687,
+        "collector_peak_rss_kib": 5200,
+        "sink_cpu_seconds": 0.230366,
+        "sink_peak_rss_kib": 4376
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/run.json",
+          "sha256": "8b3e9b8750a33e55786f5dc7f0d6387c5744f89c313297dca80774ff695fceca"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "ebaacef835aa74a29f8ff31a0f41f828cfe34efaa80172eb715635d3b1a76f4a"
+        },
+        "collector.prom": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/producer.log",
+          "sha256": "025326d59f0384a71cc472c7da9c418dfa0c8dfc1ef4992eeb0f5f96b90819eb"
+        },
+        "collector.log": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/collector.log",
+          "sha256": "fdcd6359161a4a1a313f6c70d1390c31fbe3a88522387ac512a4bc1ed2dcc6e7"
+        },
+        "sink.log": {
+          "path": "cpp/on/slow-seed-42-credit-fifo-1/sink.log",
+          "sha256": "0dca0d732516654805ea109480cfa2ec8b69a3788159576c9a3ac5ba82eeeeb8"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 42,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57144325519169,
+      "finished_monotonic_ns": 57150920959599,
+      "run_path": "go/off/slow-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.511503,
+        "producer_peak_rss_kib": 12428,
+        "collector_cpu_seconds": 0.64191,
+        "collector_peak_rss_kib": 12792,
+        "sink_cpu_seconds": 0.436978,
+        "sink_peak_rss_kib": 12160
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/gc/collector-1590-gc.json",
+          "sha256": "d64c40f49d63aa6114ddd5899b7306c53d12ec560db874874a4ca41013efb43c"
+        },
+        "producer": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/gc/producer-1600-gc.json",
+          "sha256": "d7f1e8bcaec063e675ae183a87d4329d07282074821cb99090d193037f573b66"
+        },
+        "sink": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/gc/sink-1582-gc.json",
+          "sha256": "d1dc73f466be29f29dbeb46b46af91501dea485b47dd33731dc616e8b5a4fde6"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/run.json",
+          "sha256": "df944ddd6a037fd3663d8bdb22a95e1416332034c6cfd5f2aa51fdbf0ce7edbf"
+        },
+        "outcomes.csv": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "30f4fde00b3b7cfd565d0c82670394883ac93d630b7889267aeb274d5d56de09"
+        },
+        "collector.prom": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/producer.log",
+          "sha256": "510553ba608a5d70c57e708d0504a7d793752e16df9aff99a4af981cdadb7f22"
+        },
+        "collector.log": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/slow-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 43,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57150930053389,
+      "finished_monotonic_ns": 57159147017621,
+      "run_path": "go/on/slow-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/events/collector-1619-events.jsonl",
+          "sha256": "08fa5e5a0bf088ed476ea48128b672c207eea9e4a6ff174c705c56df0fb89328"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/events/producer-1628-events.jsonl",
+          "sha256": "25dd9e347bdcb03ed41d7b5b6b26cea90ff34565e04ca3ff5ca93635e4118d94"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/events/sink-1611-events.jsonl",
+          "sha256": "7455f377a85ddb779595758b4212be247eb84d778d2bdf14ab0856bc4d070ba6"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.743143,
+        "producer_peak_rss_kib": 12836,
+        "collector_cpu_seconds": 0.712757,
+        "collector_peak_rss_kib": 12724,
+        "sink_cpu_seconds": 0.487278,
+        "sink_peak_rss_kib": 12572
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/gc/collector-1619-gc.json",
+          "sha256": "bf4490cecc52041c7bcf6e39c0960880f4b111292cd643345c47f2e6b88a3888"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/gc/producer-1628-gc.json",
+          "sha256": "5c2c6d5a91243be9502988faf7960f4c2045b26cb1d6c2756585199b76a25ed7"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/gc/sink-1611-gc.json",
+          "sha256": "686908578015e114dbc588aacc26302f806f8b44610f49255f4192e6d57e2b5e"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/run.json",
+          "sha256": "1e330729b5a9367e92d00e9623f3f12c16b27abe600c11d23c11379dd7ecce1a"
+        },
+        "outcomes.csv": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "e95e4ee8ba28e4dfdfc6d9a8951045e178fa5828708b4b4db4e7ebb48168d172"
+        },
+        "collector.prom": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/producer.log",
+          "sha256": "510553ba608a5d70c57e708d0504a7d793752e16df9aff99a4af981cdadb7f22"
+        },
+        "collector.log": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/slow-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 44,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57159180293324,
+      "finished_monotonic_ns": 57165523408082,
+      "run_path": "cpp/off/slow-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.171976,
+        "producer_peak_rss_kib": 4876,
+        "collector_cpu_seconds": 0.974337,
+        "collector_peak_rss_kib": 4476,
+        "sink_cpu_seconds": 0.210613,
+        "sink_peak_rss_kib": 4240
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/slow-seed-42-credit-priority-1/run.json",
+          "sha256": "c4ded99f87c51ead1bf24002b521a22aedc28e134410e074d5c509e8539aa720"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/slow-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "ed768431af9c98c806e131a8e94dbd478ced84184db1d7e9bdb7c09f8e1b00b5"
+        },
+        "collector.prom": {
+          "path": "cpp/off/slow-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/slow-seed-42-credit-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "cpp/off/slow-seed-42-credit-priority-1/collector.log",
+          "sha256": "4a07f21456cdca8bc64dbb6c81300448ab134118fa96e59af3f8e50a805cf203"
+        },
+        "sink.log": {
+          "path": "cpp/off/slow-seed-42-credit-priority-1/sink.log",
+          "sha256": "84e5886be11325ef9350295e7b254aad7168e5f3413cbde776fb7f7d69f6f000"
+        }
+      }
+    },
+    {
+      "index": 45,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57165531918972,
+      "finished_monotonic_ns": 57172104799709,
+      "run_path": "cpp/on/slow-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/events/collector-1685-events.jsonl",
+          "sha256": "31001e088d1109862bba21d6fc689b4084176e41b49a7f0926c338525f31f57d"
+        },
+        "producer": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/events/producer-1688-events.jsonl",
+          "sha256": "e96e2e70b42cd06144511f7023c319f137a35b7776bb518dbaa08dd890970dc7"
+        },
+        "sink": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/events/sink-1682-events.jsonl",
+          "sha256": "3f7db0390272206685c1af568b992b89c11991bb5aa98c2e211304023f187756"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.190262,
+        "producer_peak_rss_kib": 5216,
+        "collector_cpu_seconds": 1.031773,
+        "collector_peak_rss_kib": 4800,
+        "sink_cpu_seconds": 0.232519,
+        "sink_peak_rss_kib": 4288
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/run.json",
+          "sha256": "7ba8dcf692a0ede61152215e37f795f866060edd84fcddf396c37420ad8d7ea5"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "b70001b5c6222cbb7bc1623541b578f50c07c83b194aa363b8a6693c4c5df90e"
+        },
+        "collector.prom": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/collector.log",
+          "sha256": "54d99ae0864b2188b5fb72a34639fec69d769ad06a3d1b2172c8aa2bec8b9c3e"
+        },
+        "sink.log": {
+          "path": "cpp/on/slow-seed-42-credit-priority-1/sink.log",
+          "sha256": "800e526705665103e6875e902f83aff02fd60decb71d660ab9974a5abb04dce1"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 46,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57172150848736,
+      "finished_monotonic_ns": 57178721403880,
+      "run_path": "go/off/slow-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.45062,
+        "producer_peak_rss_kib": 12756,
+        "collector_cpu_seconds": 0.539056,
+        "collector_peak_rss_kib": 12524,
+        "sink_cpu_seconds": 0.373888,
+        "sink_peak_rss_kib": 12432
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/slow-seed-42-credit-priority-1/gc/collector-1731-gc.json",
+          "sha256": "10aee94d95264c3b058f4d10363b358e59905e2585bf70a947d6895316191835"
+        },
+        "producer": {
+          "path": "go/off/slow-seed-42-credit-priority-1/gc/producer-1740-gc.json",
+          "sha256": "329f208a0d9c040a65fd5bff25eb2c68e8c6bfeb86ff2702fd30fa8e72c61b9e"
+        },
+        "sink": {
+          "path": "go/off/slow-seed-42-credit-priority-1/gc/sink-1723-gc.json",
+          "sha256": "3316a0182fa268c0d9407879a8062b43621d9fba98528b61d4246606e1dfd444"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/slow-seed-42-credit-priority-1/run.json",
+          "sha256": "911913f663c52fc4db3f3aecdd3d5bccadf3714733df742f700295d7a1186f5f"
+        },
+        "outcomes.csv": {
+          "path": "go/off/slow-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "18896b05f851ab67ea93feb1f21caab6269af3a25af1daa2a638239c9fe942c5"
+        },
+        "collector.prom": {
+          "path": "go/off/slow-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/slow-seed-42-credit-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "go/off/slow-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/slow-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 47,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57178741500662,
+      "finished_monotonic_ns": 57186946489190,
+      "run_path": "go/on/slow-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-credit-priority-1/events/collector-1761-events.jsonl",
+          "sha256": "5fdf565e2ff806f440d09b1b6f97b3a66e481cb512dd7ebc4db5b6f478048f2e"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-credit-priority-1/events/producer-1771-events.jsonl",
+          "sha256": "056ea6431a3b573ad59ff0463a55089c87809c36fbc92e5fdebad2728bb8d749"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-credit-priority-1/events/sink-1753-events.jsonl",
+          "sha256": "eceb6c40f92d3dafadeaac6d0e822fee25e59091c2e569ad949e004f8c716317"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.650079,
+        "producer_peak_rss_kib": 12420,
+        "collector_cpu_seconds": 0.627265,
+        "collector_peak_rss_kib": 12464,
+        "sink_cpu_seconds": 0.439838,
+        "sink_peak_rss_kib": 12304
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/slow-seed-42-credit-priority-1/gc/collector-1761-gc.json",
+          "sha256": "96dfb60e81e6642e2a506e2087623923a39abb5c9e13577f5cec2d2346eb2c39"
+        },
+        "producer": {
+          "path": "go/on/slow-seed-42-credit-priority-1/gc/producer-1771-gc.json",
+          "sha256": "0b4076b55e361cbfe116285688eeaeeac8c6224a9946114a91981f598cc680ae"
+        },
+        "sink": {
+          "path": "go/on/slow-seed-42-credit-priority-1/gc/sink-1753-gc.json",
+          "sha256": "248f6c48ee4edc16234848199f9cb8cb056fa69f6cecd5c5935d70df42ed86d8"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/slow-seed-42-credit-priority-1/run.json",
+          "sha256": "1383bc502a89b7ed1a52dbd773ace0a5f050fa1eb1d21cea3a488ac45e40f439"
+        },
+        "outcomes.csv": {
+          "path": "go/on/slow-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "e4be09a7971a9664ca1035f99f023f55b823927d44ab5d556ceeb25e812d369b"
+        },
+        "collector.prom": {
+          "path": "go/on/slow-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/slow-seed-42-credit-priority-1/producer.log",
+          "sha256": "fd62407374efd2599ef3d4b8a60ab7a71ff80cf26d566d1422dde318228121cf"
+        },
+        "collector.log": {
+          "path": "go/on/slow-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/slow-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 48,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57186977866105,
+      "finished_monotonic_ns": 57193426624686,
+      "run_path": "cpp/off/outage-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.15584,
+        "producer_peak_rss_kib": 5032,
+        "collector_cpu_seconds": 0.91289,
+        "collector_peak_rss_kib": 4676,
+        "sink_cpu_seconds": 0.224096,
+        "sink_peak_rss_kib": 4168
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/outage-seed-42-push-fifo-1/run.json",
+          "sha256": "2eaa12d1913560b54f9ec4198cac75a5e1fb6f5b5a09ea55ca8c967220a88a70"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/outage-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "18dff08c5e2de8a7f2a117819514b29160b9841bc38b90de25650876d3e26bd6"
+        },
+        "collector.prom": {
+          "path": "cpp/off/outage-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/outage-seed-42-push-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "cpp/off/outage-seed-42-push-fifo-1/collector.log",
+          "sha256": "0a8ed22e252266c5a5e4b5dadd5c531acac29b7d482aad7883c0eb11170e4ebf"
+        },
+        "sink.log": {
+          "path": "cpp/off/outage-seed-42-push-fifo-1/sink.log",
+          "sha256": "6c2805e9aff838a9108776bd4f09ef21550ba5851560475b7a228dfb4172f415"
+        }
+      }
+    },
+    {
+      "index": 49,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57193438337443,
+      "finished_monotonic_ns": 57200010606433,
+      "run_path": "cpp/on/outage-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/events/collector-1826-events.jsonl",
+          "sha256": "a6fa6815c481cf533e6ae6fa20a40a39d3b75e12be67869108fe72965a279d05"
+        },
+        "producer": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/events/producer-1829-events.jsonl",
+          "sha256": "cb5eac1d791a05935164b0e7ef29a099896ece4e89a05879f4f13d26aafb1913"
+        },
+        "sink": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/events/sink-1823-events.jsonl",
+          "sha256": "76cf58e5dcd1341ad4e8ed31bc0ccd7d270fc0a3da646262d21fe8149188ab77"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.129696,
+        "producer_peak_rss_kib": 5136,
+        "collector_cpu_seconds": 0.652888,
+        "collector_peak_rss_kib": 4936,
+        "sink_cpu_seconds": 0.146275,
+        "sink_peak_rss_kib": 4344
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/run.json",
+          "sha256": "df0249c7ef187aa645557b7ffe42ca287434e259589c6580989ad47f9938b780"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "9a29ff6d90c28dcffed7a760b329a0ec36436f69b94089e23e52501b9e21c80a"
+        },
+        "collector.prom": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/collector.log",
+          "sha256": "62b827a59685be8328d5b4bb5cc24f77af35f056d9e700c5292b9150a0979862"
+        },
+        "sink.log": {
+          "path": "cpp/on/outage-seed-42-push-fifo-1/sink.log",
+          "sha256": "12f225a7b2b051991edbc2c9a2f4f726b771669e4cb6665f79f0df4a2c67eaac"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 50,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57200045007419,
+      "finished_monotonic_ns": 57206641877615,
+      "run_path": "go/off/outage-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.214559,
+        "producer_peak_rss_kib": 12856,
+        "collector_cpu_seconds": 0.286765,
+        "collector_peak_rss_kib": 12680,
+        "sink_cpu_seconds": 0.230291,
+        "sink_peak_rss_kib": 12308
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/outage-seed-42-push-fifo-1/gc/collector-1873-gc.json",
+          "sha256": "04f366c8a466f6ee95b28edabe08e4e45fc6a2f870d3a57ab15481575cac50af"
+        },
+        "producer": {
+          "path": "go/off/outage-seed-42-push-fifo-1/gc/producer-1882-gc.json",
+          "sha256": "52aeea108ff1710105bfbb08b30383067c1b9461743c2c39cc20eb682d4c6fa6"
+        },
+        "sink": {
+          "path": "go/off/outage-seed-42-push-fifo-1/gc/sink-1864-gc.json",
+          "sha256": "681d46117dd1e52fa447ef245bde8056334994a8e36436487f506b410db61545"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/outage-seed-42-push-fifo-1/run.json",
+          "sha256": "591b58493cbfaff9d5609326160300fba3341277e54634b10db2cdb299e30711"
+        },
+        "outcomes.csv": {
+          "path": "go/off/outage-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "a5d049d96bd4e960a8dc2a3beba71eddadb05c67e6b1a0d2974f09c5ca865071"
+        },
+        "collector.prom": {
+          "path": "go/off/outage-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/outage-seed-42-push-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "go/off/outage-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/outage-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 51,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57206652322519,
+      "finished_monotonic_ns": 57215046615326,
+      "run_path": "go/on/outage-seed-42-push-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-push-fifo-1/events/collector-1902-events.jsonl",
+          "sha256": "822713e456a94de9d6d979ed2a2fafcdae8a99f1e5c51336106a4028b30cbbb3"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-push-fifo-1/events/producer-1911-events.jsonl",
+          "sha256": "85eff149e3b446a6ac644bcd9575cf71d70f7008b29088d380241c3f9b8186ed"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-push-fifo-1/events/sink-1894-events.jsonl",
+          "sha256": "4b829279cfe0b571b79f5d1c1f05360cbee1d305921b588e0705e8d85211fd4a"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.505987,
+        "producer_peak_rss_kib": 13056,
+        "collector_cpu_seconds": 0.45007,
+        "collector_peak_rss_kib": 12840,
+        "sink_cpu_seconds": 0.345644,
+        "sink_peak_rss_kib": 11956
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-push-fifo-1/gc/collector-1902-gc.json",
+          "sha256": "eb6ad58ff8e26497dc8e573c57e75f6c65343ff098d6c0557e538be4aded7737"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-push-fifo-1/gc/producer-1911-gc.json",
+          "sha256": "6b44fc2b7a1d137bc730d4a53bc4407f650efa44a14b848601f7a37640b21d91"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-push-fifo-1/gc/sink-1894-gc.json",
+          "sha256": "5fe9f3c9caf5139297e4b6aae41669913afe0fc3152efe17120b6387914b6c09"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/outage-seed-42-push-fifo-1/run.json",
+          "sha256": "dcd03be6092db923eb331183a25ec75b92634971d973d36c0ee6d257fda099d2"
+        },
+        "outcomes.csv": {
+          "path": "go/on/outage-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "f7697e0d890a70524648d482bebdd9f426069582466dbcbbb1e162d2f6ac1759"
+        },
+        "collector.prom": {
+          "path": "go/on/outage-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/outage-seed-42-push-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "go/on/outage-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/outage-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 52,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57215078334946,
+      "finished_monotonic_ns": 57221547412529,
+      "run_path": "cpp/off/outage-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.141825,
+        "producer_peak_rss_kib": 4784,
+        "collector_cpu_seconds": 0.862136,
+        "collector_peak_rss_kib": 4812,
+        "sink_cpu_seconds": 0.215521,
+        "sink_peak_rss_kib": 4076
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/outage-seed-42-push-priority-1/run.json",
+          "sha256": "12b4a4ac5a9622a9f5a2d744878e5344b9ea104c323cc6ee9baf6e145b5d6768"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/outage-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "ba032b69c5c667f8e3cf761f4d7ed4475fccea0289515ad6e4d3fc1d66dede46"
+        },
+        "collector.prom": {
+          "path": "cpp/off/outage-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/outage-seed-42-push-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "cpp/off/outage-seed-42-push-priority-1/collector.log",
+          "sha256": "82853feda9426df71f9a8016d39101509ded7fe0e846ef07a4844c2d2edac848"
+        },
+        "sink.log": {
+          "path": "cpp/off/outage-seed-42-push-priority-1/sink.log",
+          "sha256": "af771aaf335d9901abeb12c5397007e95a4655a97ccfea47570d90556d12eb9b"
+        }
+      }
+    },
+    {
+      "index": 53,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57221558021912,
+      "finished_monotonic_ns": 57228274458342,
+      "run_path": "cpp/on/outage-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/events/collector-1969-events.jsonl",
+          "sha256": "9431ed2939ef12c230d899df471d3df883c7b2a15f7fcf7bf4ecc58ab4e6df74"
+        },
+        "producer": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/events/producer-1972-events.jsonl",
+          "sha256": "d1fa969b4521ad966fb9b2da3abad08f17132549007cc737337a07666393db60"
+        },
+        "sink": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/events/sink-1966-events.jsonl",
+          "sha256": "9233085143938d538c30b7293264127d4709a4641504eae0190cd7a9ed1229b4"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.169033,
+        "producer_peak_rss_kib": 4988,
+        "collector_cpu_seconds": 1.001367,
+        "collector_peak_rss_kib": 4956,
+        "sink_cpu_seconds": 0.234529,
+        "sink_peak_rss_kib": 4396
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/run.json",
+          "sha256": "786e3925489204751395e384d99a9f0562026210668b630fac916510aa03fa18"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "61885aea934fd1aca07a7f3c3656cfaca5b6c460e9f33c0387666f136829ed6c"
+        },
+        "collector.prom": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/collector.log",
+          "sha256": "dbc8a7eef50323e80957517cad690fe646fa094f97deba788930467082a483c5"
+        },
+        "sink.log": {
+          "path": "cpp/on/outage-seed-42-push-priority-1/sink.log",
+          "sha256": "b4050efc9aa3ae6a3ab53425fea885e70cd58bd1c9e37098dc8ef90fe160d388"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 54,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57228306446504,
+      "finished_monotonic_ns": 57235173009523,
+      "run_path": "go/off/outage-seed-42-push-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.445147,
+        "producer_peak_rss_kib": 12480,
+        "collector_cpu_seconds": 0.598081,
+        "collector_peak_rss_kib": 12480,
+        "sink_cpu_seconds": 0.444544,
+        "sink_peak_rss_kib": 11824
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/outage-seed-42-push-priority-1/gc/collector-2015-gc.json",
+          "sha256": "db8249c5157ff152c80d5be4cbc545362138834a28c3e175eb8cd33455e8c32a"
+        },
+        "producer": {
+          "path": "go/off/outage-seed-42-push-priority-1/gc/producer-2024-gc.json",
+          "sha256": "3d932b44499df98554786dcb790812923cce3279e8e8aac1d5e25899580b52ec"
+        },
+        "sink": {
+          "path": "go/off/outage-seed-42-push-priority-1/gc/sink-2007-gc.json",
+          "sha256": "86747547a8bc482d8dd59f28d1ce4873972cd4aaf5b80bd1a4e16f2e4684114c"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/outage-seed-42-push-priority-1/run.json",
+          "sha256": "622b559168faef39c47a54f500f2afe0f2b725506b1a20b57e3bd3a24a711876"
+        },
+        "outcomes.csv": {
+          "path": "go/off/outage-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "f589f9ecdb762b5abd0c0fc97de6c2a082d6872536ac3efde04b243ba6f5e719"
+        },
+        "collector.prom": {
+          "path": "go/off/outage-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/outage-seed-42-push-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "go/off/outage-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/outage-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 55,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57235182621826,
+      "finished_monotonic_ns": 57243562345513,
+      "run_path": "go/on/outage-seed-42-push-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-push-priority-1/events/collector-2044-events.jsonl",
+          "sha256": "c0db6211bb873c296c8900d8a2d240b08ca8dd4c1033a61799b34ed6399e79b8"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-push-priority-1/events/producer-2053-events.jsonl",
+          "sha256": "d01cb33c8df5ef7d29faf973aef49adc4a51e21841b1e87c93232ea9075e81fc"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-push-priority-1/events/sink-2036-events.jsonl",
+          "sha256": "d7ec66db64db137e0eaa25036d910d20c3f711b7510584cfd926cede47e044fe"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.644956,
+        "producer_peak_rss_kib": 12732,
+        "collector_cpu_seconds": 0.58929,
+        "collector_peak_rss_kib": 12976,
+        "sink_cpu_seconds": 0.459425,
+        "sink_peak_rss_kib": 12464
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-push-priority-1/gc/collector-2044-gc.json",
+          "sha256": "117c0b8581baa9e52025a93bcb77b45ecba0d77140214a7eaba3347365a9a143"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-push-priority-1/gc/producer-2053-gc.json",
+          "sha256": "0a0e7b911dfb02761611ea8eba57d5ebe84214557f489a491acbd0b13b8f5f91"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-push-priority-1/gc/sink-2036-gc.json",
+          "sha256": "9229f7410f1a18154584d9169ff52f974323b0cac17e80e5e8c31228f55e0aea"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/outage-seed-42-push-priority-1/run.json",
+          "sha256": "e91eaf7dc84399bce080b2f8b3365746b2bbf696c6e20d4eabc6d26e36d4de4c"
+        },
+        "outcomes.csv": {
+          "path": "go/on/outage-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "47e0839a6c9ab121fd09098277a62d4016c1876f89480992eb2204f5c218e53e"
+        },
+        "collector.prom": {
+          "path": "go/on/outage-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/outage-seed-42-push-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "go/on/outage-seed-42-push-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/outage-seed-42-push-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 56,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57243593432547,
+      "finished_monotonic_ns": 57250150543575,
+      "run_path": "cpp/off/outage-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.18259,
+        "producer_peak_rss_kib": 4920,
+        "collector_cpu_seconds": 1.09113,
+        "collector_peak_rss_kib": 4672,
+        "sink_cpu_seconds": 0.229777,
+        "sink_peak_rss_kib": 4216
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/outage-seed-42-credit-fifo-1/run.json",
+          "sha256": "4f8b11d65eecfff211271448bf2657132947a236df12d5641e6ac3b9deb08c0d"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/outage-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "e70a9c525020d219a00d403973d742af799ca19cca39657bcc02312ea0d56614"
+        },
+        "collector.prom": {
+          "path": "cpp/off/outage-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/outage-seed-42-credit-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "cpp/off/outage-seed-42-credit-fifo-1/collector.log",
+          "sha256": "76bd4453408da1d2ab634dee718ef3f5d70762605d77813e6020b91a045912ad"
+        },
+        "sink.log": {
+          "path": "cpp/off/outage-seed-42-credit-fifo-1/sink.log",
+          "sha256": "b059ccf82c3f7fb047f9b035b40a40acb4a7929a13e3836bb5342b1502a1b9a2"
+        }
+      }
+    },
+    {
+      "index": 57,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57250160688593,
+      "finished_monotonic_ns": 57256882527060,
+      "run_path": "cpp/on/outage-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/events/collector-2110-events.jsonl",
+          "sha256": "901baca7f52f34c9a0341376600e02f75a8252df23a19012e7227bea97122d75"
+        },
+        "producer": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/events/producer-2113-events.jsonl",
+          "sha256": "5fba0f95a2d819abde37bbc904531da4383d5ae24fe9706470a354dfc2ed76bf"
+        },
+        "sink": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/events/sink-2107-events.jsonl",
+          "sha256": "7bc4fc09794eccda2803ddd1fa6c34c4abc78e4634240ad529a91d029c0c3637"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.220065,
+        "producer_peak_rss_kib": 4984,
+        "collector_cpu_seconds": 1.087341,
+        "collector_peak_rss_kib": 5180,
+        "sink_cpu_seconds": 0.23956,
+        "sink_peak_rss_kib": 4284
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/run.json",
+          "sha256": "4cdcd7196ab18e7b97d4bfe890999a5292cf08eb76fc199390b53db16df3a8af"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "27502223704db205138cfb735aa9a61ed3b74ca0c3faf03786419f555bbfaa83"
+        },
+        "collector.prom": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/collector.log",
+          "sha256": "6c04fc697a08777fa4c395f808cc06c810cc19214bec33e7c388d588c9770b1e"
+        },
+        "sink.log": {
+          "path": "cpp/on/outage-seed-42-credit-fifo-1/sink.log",
+          "sha256": "652faf84993a6393b2f1aae923daaa1b2e297bbbab19a43b0b0ab13ab29f3ab5"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 58,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57256924355066,
+      "finished_monotonic_ns": 57263676742053,
+      "run_path": "go/off/outage-seed-42-credit-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.470567,
+        "producer_peak_rss_kib": 12312,
+        "collector_cpu_seconds": 0.590226,
+        "collector_peak_rss_kib": 12420,
+        "sink_cpu_seconds": 0.407585,
+        "sink_peak_rss_kib": 12152
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/gc/collector-2156-gc.json",
+          "sha256": "06ed3bdbed77399e3657c357c9273ae5d0d0e15ae04189fb1820ddff45eba262"
+        },
+        "producer": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/gc/producer-2165-gc.json",
+          "sha256": "55bb178a23269e799e399b22e4ca30836c417128c41413e40351bce5608120b0"
+        },
+        "sink": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/gc/sink-2148-gc.json",
+          "sha256": "9fd88a4d5ebe1efd500f024e718fd3ecae394f66f82b46c2822e2a2540af463c"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/run.json",
+          "sha256": "1576015ee4f2fd43e4b67352347e5e5fc051b57525b4399ad63c14ff8df9abb3"
+        },
+        "outcomes.csv": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "2e959772400021fef84c4b55c1466eded2f8848d1daed17baf69253313081c17"
+        },
+        "collector.prom": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/producer.log",
+          "sha256": "4742f0cffec855501a860782af14308415d94ddba1c415c7de02b2846ae65ccb"
+        },
+        "collector.log": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/outage-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 59,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57263697857554,
+      "finished_monotonic_ns": 57272194391838,
+      "run_path": "go/on/outage-seed-42-credit-fifo-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/events/collector-2186-events.jsonl",
+          "sha256": "146f1a72529ffbd8a4feffc5774143afb0e30a1762328dc5822f8979c3c85909"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/events/producer-2196-events.jsonl",
+          "sha256": "4921d0b14723e44add88735f9209158e5f1f895131b12c01348805a83263da3b"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/events/sink-2178-events.jsonl",
+          "sha256": "1c302cca274f0da2bb158feae13b03a1df16b254e6574d6791a5aab2a20fcd20"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.740479,
+        "producer_peak_rss_kib": 12892,
+        "collector_cpu_seconds": 0.718713,
+        "collector_peak_rss_kib": 13012,
+        "sink_cpu_seconds": 0.486158,
+        "sink_peak_rss_kib": 12052
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/gc/collector-2186-gc.json",
+          "sha256": "d92ac4a46ecb4df7be87cee4b84488176a4dbb895b87cbc132010c4fa4022589"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/gc/producer-2196-gc.json",
+          "sha256": "5b1d8a7ffccf2c972c92562b9fc120ff163f2bc4a2e95ef5b5011a1a4477b785"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/gc/sink-2178-gc.json",
+          "sha256": "3348b25664f1b64c3b87871fe2c1f4937c2b2fdab7d531dddeeeefd13388b0ba"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/run.json",
+          "sha256": "ea02fe6f151185c3897b5e9997c99eb861e5d87e798a5f54865496b42926f4c7"
+        },
+        "outcomes.csv": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "20f19431838ce569dcbfd0b620d7a20dcd64fc0edbdc80c97a891f29ad944459"
+        },
+        "collector.prom": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/producer.log",
+          "sha256": "5c0c3a2bbfb8c89cea96007259c13e0bbc5a7480417512504b1a2c8ea4e1b2c3"
+        },
+        "collector.log": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/outage-seed-42-credit-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 60,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57272226972107,
+      "finished_monotonic_ns": 57278700749853,
+      "run_path": "cpp/off/outage-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.180167,
+        "producer_peak_rss_kib": 4776,
+        "collector_cpu_seconds": 0.930763,
+        "collector_peak_rss_kib": 4528,
+        "sink_cpu_seconds": 0.218887,
+        "sink_peak_rss_kib": 4176
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/off/outage-seed-42-credit-priority-1/run.json",
+          "sha256": "44fed357b11f1dbd21e52c74690633600b4c357ffba2a68d268c89605b7d09ce"
+        },
+        "outcomes.csv": {
+          "path": "cpp/off/outage-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "f972a34d9047a8cdae58d3f217ceb8a0842332a68ad5ece1a14e194836f85735"
+        },
+        "collector.prom": {
+          "path": "cpp/off/outage-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/off/outage-seed-42-credit-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "cpp/off/outage-seed-42-credit-priority-1/collector.log",
+          "sha256": "fc6f5a305843ce5cf1dbbc2a16083c5da1330cf51cb0a967ddbcd0634356d673"
+        },
+        "sink.log": {
+          "path": "cpp/off/outage-seed-42-credit-priority-1/sink.log",
+          "sha256": "34f0883d2d3f67790ea659708a9146f8b325965ab90e965eca8253815da367b5"
+        }
+      }
+    },
+    {
+      "index": 61,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57278710705212,
+      "finished_monotonic_ns": 57285403108133,
+      "run_path": "cpp/on/outage-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/events/collector-2252-events.jsonl",
+          "sha256": "b52c188f5c52da24c40d249218be49492e53275c5443d2f262f8894197d9eb63"
+        },
+        "producer": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/events/producer-2255-events.jsonl",
+          "sha256": "d019e548b1214032290257eb606eb1b6d2f77108ae2c543cdbb76ea8236620d0"
+        },
+        "sink": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/events/sink-2249-events.jsonl",
+          "sha256": "b08ce7a239bbeb397594634ed02dc01bb673f439fac68ed3b0e207842c7f2016"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.186605,
+        "producer_peak_rss_kib": 4996,
+        "collector_cpu_seconds": 0.977179,
+        "collector_peak_rss_kib": 4956,
+        "sink_cpu_seconds": 0.210077,
+        "sink_peak_rss_kib": 4392
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/run.json",
+          "sha256": "401b7980014d393eac3864d4b2790b2c08c3e19c5c82ea674816f72dcb6c728f"
+        },
+        "outcomes.csv": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "59e8c1c279ee833bff12217f68cd4fc9c5f7ca6063e0e2ba61aeaa80f4507021"
+        },
+        "collector.prom": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/collector.log",
+          "sha256": "ba52c9117527ef5b6842b0306c4c971c56275543faf9b4a51156a4936898abc6"
+        },
+        "sink.log": {
+          "path": "cpp/on/outage-seed-42-credit-priority-1/sink.log",
+          "sha256": "2ba5736fbeef65236662519017dad64d9125c083cf2358475583384b4cd744e5"
+        }
+      },
+      "outcome_changes": 0
+    },
+    {
+      "index": 62,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 57285437370228,
+      "finished_monotonic_ns": 57292345750491,
+      "run_path": "go/off/outage-seed-42-credit-priority-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.562233,
+        "producer_peak_rss_kib": 12920,
+        "collector_cpu_seconds": 0.725577,
+        "collector_peak_rss_kib": 12596,
+        "sink_cpu_seconds": 0.507912,
+        "sink_peak_rss_kib": 11972
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/off/outage-seed-42-credit-priority-1/gc/collector-2298-gc.json",
+          "sha256": "b852d58d6532f2c83efa700b2e7fba7ae07547c7e978ddf92dd854a1811c5046"
+        },
+        "producer": {
+          "path": "go/off/outage-seed-42-credit-priority-1/gc/producer-2307-gc.json",
+          "sha256": "f8e976f64f47e57f9dd04f4c88f42c2b34b437ae950288f797665e661e0e95a1"
+        },
+        "sink": {
+          "path": "go/off/outage-seed-42-credit-priority-1/gc/sink-2290-gc.json",
+          "sha256": "900012f7ab447161e0f66ed3cb7f8d424d55605e40b596a63c5b9002ea8d64ac"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/off/outage-seed-42-credit-priority-1/run.json",
+          "sha256": "ca8f959a9fc209df3119ebd3e16f5fedc9925e22cb62f4c057414699f77fdd87"
+        },
+        "outcomes.csv": {
+          "path": "go/off/outage-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "d4b6757c53a7c8f76c11e600ee5c599513c0debee0dc6a408655a5cbe7c6903d"
+        },
+        "collector.prom": {
+          "path": "go/off/outage-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/off/outage-seed-42-credit-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "go/off/outage-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/off/outage-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "index": 63,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "events": "on",
+      "status": "completed",
+      "started_monotonic_ns": 57292355824018,
+      "finished_monotonic_ns": 57300957430202,
+      "run_path": "go/on/outage-seed-42-credit-priority-1/run.json",
+      "event_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-credit-priority-1/events/collector-2329-events.jsonl",
+          "sha256": "d938baf1ca816f86111366d74e30cedd5d3415147ff0c6796e724fc9af138ee5"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-credit-priority-1/events/producer-2337-events.jsonl",
+          "sha256": "122ab0149552318fddeef90251b8a6f46a98241f928537ed2550e49a2412168b"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-credit-priority-1/events/sink-2321-events.jsonl",
+          "sha256": "953c8132ae4a3074fdb14a6d446d4ebe1e4ca97751daf56c41cd20ace61f4147"
+        }
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.737121,
+        "producer_peak_rss_kib": 12860,
+        "collector_cpu_seconds": 0.609074,
+        "collector_peak_rss_kib": 12872,
+        "sink_cpu_seconds": 0.421072,
+        "sink_peak_rss_kib": 12752
+      },
+      "gc_files": {
+        "collector": {
+          "path": "go/on/outage-seed-42-credit-priority-1/gc/collector-2329-gc.json",
+          "sha256": "96cd3ce830bdab5647a608e4309e5b956ed05e9359c5138a3e65b2382ce79079"
+        },
+        "producer": {
+          "path": "go/on/outage-seed-42-credit-priority-1/gc/producer-2337-gc.json",
+          "sha256": "3b9cbbf190eb0b50569b0d75a9f3e3b91c3132df3c04fdb60cc0d3f2501b1ff1"
+        },
+        "sink": {
+          "path": "go/on/outage-seed-42-credit-priority-1/gc/sink-2321-gc.json",
+          "sha256": "6ce12c7f541c3b12b9643a623783a511d3aa4cb24946c7ece7144021b6dec766"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "go/on/outage-seed-42-credit-priority-1/run.json",
+          "sha256": "07139af090844dd32c41df9b5d9a986c8abd408770f490d695cf1dc8adb8bf34"
+        },
+        "outcomes.csv": {
+          "path": "go/on/outage-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "ca284f7905e84759bdd6980913eb75fcd6aa0d3a397d4b041850c77462a6e81f"
+        },
+        "collector.prom": {
+          "path": "go/on/outage-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        },
+        "producer.log": {
+          "path": "go/on/outage-seed-42-credit-priority-1/producer.log",
+          "sha256": "f66faedb7c55e2053422b2cea01387bf41eefe6f9484e90c77cc4be3923096c8"
+        },
+        "collector.log": {
+          "path": "go/on/outage-seed-42-credit-priority-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "go/on/outage-seed-42-credit-priority-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "outcome_changes": 0
+    }
+  ],
+  "warmup": [
+    {
+      "index": 0,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56854422819374,
+      "finished_monotonic_ns": 56855933062567,
+      "run_path": "warmup/cpp/off/steady-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.064782,
+        "producer_peak_rss_kib": 4724,
+        "collector_cpu_seconds": 0.072707,
+        "collector_peak_rss_kib": 4724,
+        "sink_cpu_seconds": 0.055246,
+        "sink_peak_rss_kib": 4456
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "warmup/cpp/off/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "a62d3add0ae41e165d52ac4c775ee42aae7c59d9fae60ded4d3bc53f22fa1261"
+        },
+        "outcomes.csv": {
+          "path": "warmup/cpp/off/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "e31df156d7fc11031348d0c25b1e2443ca09e20d7efa12598510f34d2dae1d47"
+        },
+        "collector.prom": {
+          "path": "warmup/cpp/off/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "322e03f62da75e8def44255ccf4e7d9580cbe248e4faf809c6ebea7ae9a4d26a"
+        },
+        "producer.log": {
+          "path": "warmup/cpp/off/steady-seed-42-push-fifo-1/producer.log",
+          "sha256": "04893c37820ffbcac652d8189a6a1824eef2b1ef3710ec8d3f5deacc698bd013"
+        },
+        "collector.log": {
+          "path": "warmup/cpp/off/steady-seed-42-push-fifo-1/collector.log",
+          "sha256": "e1a620aa4291c44b1447142473fa9479a352fd4ad3229cf235f9230183513496"
+        },
+        "sink.log": {
+          "path": "warmup/cpp/off/steady-seed-42-push-fifo-1/sink.log",
+          "sha256": "7279a29eb6f870701df3376d47237a409523c0c28f0d33b63a38630c76b4d0b3"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "events": "off",
+      "status": "completed",
+      "started_monotonic_ns": 56855939311687,
+      "finished_monotonic_ns": 56857629260489,
+      "run_path": "warmup/go/off/steady-seed-42-push-fifo-1/run.json",
+      "event_files": {},
+      "resources": {
+        "producer_cpu_seconds": 0.124636,
+        "producer_peak_rss_kib": 12312,
+        "collector_cpu_seconds": 0.119752,
+        "collector_peak_rss_kib": 11728,
+        "sink_cpu_seconds": 0.11307,
+        "sink_peak_rss_kib": 11152
+      },
+      "gc_files": {
+        "collector": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/gc/collector-58-gc.json",
+          "sha256": "34265dda17fb1147d2660b2a012857239b50b854cdd64e871e32d7997fee1f51"
+        },
+        "producer": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/gc/producer-67-gc.json",
+          "sha256": "794adaf5f1bfa67266fb9f4b9911d971ef39dfa9afb5cbd01d189194bda75aca"
+        },
+        "sink": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/gc/sink-50-gc.json",
+          "sha256": "3339cd1353832e4c395168a6d529360eb2a4bb260cb019442a9ea7f4b045822f"
+        }
+      },
+      "raw_files": {
+        "run.json": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "6627ac632e9aa73164399af7604b40415671f0931215dc7e411b8d769d0261bd"
+        },
+        "outcomes.csv": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "09533d0e11313a5500325105b06072167e518ef1b463e44b7fb3abb582073ac9"
+        },
+        "collector.prom": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "b35b82679580dacbb93ddf17ea3bcd4ce2543dce0aea5d68d10aef9863718135"
+        },
+        "producer.log": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/producer.log",
+          "sha256": "04893c37820ffbcac652d8189a6a1824eef2b1ef3710ec8d3f5deacc698bd013"
+        },
+        "collector.log": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/collector.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sink.log": {
+          "path": "warmup/go/off/steady-seed-42-push-fifo-1/sink.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "source_binaries": {
+    "cpp": {
+      "implementation": "cpp",
+      "path": "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+    },
+    "go": {
+      "implementation": "go",
+      "path": "/src/build/frozen/prento-go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+    },
+    "usage": {
+      "path": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    }
+  },
+  "instrumentation": {
+    "exact_resources": true,
+    "go_gc_sidecars": true,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "resource_launcher": {
+      "path": "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    }
+  },
+  "note": "Diagnostic off/on trials; separate from baseline comparison. Tracing adds clock calls, buffering and locks."
+}

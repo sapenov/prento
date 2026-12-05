@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="230" role="img"><title>Priority effect and 95% confidence interval</title><rect width="100%" height="100%" fill="white"/><text x="12" y="24" font-size="16">Priority reduction %, positive favors priority</text><line x1="650" y1="40" x2="650" y2="215" stroke="#555"/><text x="640" y="38" font-size="10">0%</text>
+<text x="12" y="62" font-size="11">cpp burst</text>
+<rect x="650.00" y="50" width="184.78" height="14" fill="#2563eb"/>
+<line x1="772.19" y1="57" x2="894.00" y2="57" stroke="#111" stroke-width="2"/><line x1="772.19" y1="52" x2="772.19" y2="62" stroke="#111"/><line x1="894.00" y1="52" x2="894.00" y2="62" stroke="#111"/>
+<text x="12" y="97" font-size="11">cpp slow</text>
+<rect x="650.00" y="85" width="222.88" height="14" fill="#2563eb"/>
+<line x1="819.58" y1="92" x2="930.00" y2="92" stroke="#111" stroke-width="2"/><line x1="819.58" y1="87" x2="819.58" y2="97" stroke="#111"/><line x1="930.00" y1="87" x2="930.00" y2="97" stroke="#111"/>
+<text x="12" y="132" font-size="11">go burst</text>
+<rect x="650.00" y="120" width="172.03" height="14" fill="#2563eb"/>
+<line x1="795.45" y1="127" x2="849.15" y2="127" stroke="#111" stroke-width="2"/><line x1="795.45" y1="122" x2="795.45" y2="132" stroke="#111"/><line x1="849.15" y1="122" x2="849.15" y2="132" stroke="#111"/>
+<text x="12" y="167" font-size="11">go slow</text>
+<rect x="650.00" y="155" width="226.03" height="14" fill="#2563eb"/>
+<line x1="841.73" y1="162" x2="913.39" y2="162" stroke="#111" stroke-width="2"/><line x1="841.73" y1="157" x2="841.73" y2="167" stroke="#111"/><line x1="913.39" y1="157" x2="913.39" y2="167" stroke="#111"/>
+</svg>
