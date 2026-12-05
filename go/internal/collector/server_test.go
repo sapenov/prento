@@ -414,10 +414,13 @@ func TestCreditWithheldUntilReservationReleased(t *testing.T) {
 		t.Fatal(err)
 	}
 	second.SetReadDeadline(time.Now().Add(80 * time.Millisecond))
-	if _, err = wire.ReadHeader(second); err == nil {
-		t.Fatal("grant issued while reservation was held")
-	} else if ne, ok := err.(net.Error); !ok || !ne.Timeout() {
-		t.Fatalf("expected timeout while waiting for credit: %v", err)
+	if frame, readErr := wire.ReadHeader(second); readErr == nil {
+		if frame.Type == wire.Grant && frame.ID == h2.ID {
+			t.Fatal("grant issued while reservation was held")
+		}
+		t.Fatalf("unexpected frame while reservation was held: %+v", frame)
+	} else if ne, ok := readErr.(net.Error); !ok || !ne.Timeout() {
+		t.Fatalf("expected timeout while waiting for credit: %v", readErr)
 	}
 	// Release the first sink operation without closing the shared test channel twice.
 	release <- struct{}{}

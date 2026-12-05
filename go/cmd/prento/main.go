@@ -112,7 +112,19 @@ func run(ctx context.Context, argv []string) error {
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	if err := run(ctx, os.Args[1:]); err != nil {
+	args := os.Args[1:]
+	execute := func() error { return run(ctx, args) }
+	var err error
+	if dir := os.Getenv("PRENTO_PROFILE_DIR"); dir != "" {
+		label := "prento"
+		if len(args) > 0 {
+			label = args[0]
+		}
+		err = captureProfiles(dir, label, execute)
+	} else {
+		err = execute()
+	}
+	if err != nil {
 		slog.New(slog.NewTextHandler(os.Stderr, nil)).Error("prento failed", "error", err)
 		os.Exit(1)
 	}

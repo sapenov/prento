@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -160,14 +161,20 @@ func FuzzDecode(f *testing.F) {
 }
 
 func BenchmarkEncode(b *testing.B) {
+	var result [HeaderSize]byte
 	for b.Loop() {
-		_ = Encode(example)
+		result = Encode(example)
 	}
+	runtime.KeepAlive(result)
 }
 
 func BenchmarkDecode(b *testing.B) {
 	encoded := Encode(example)
+	var result Header
+	var err error
 	for b.Loop() {
-		_, _ = Decode(encoded[:])
+		result, err = Decode(encoded[:])
 	}
+	runtime.KeepAlive(result)
+	runtime.KeepAlive(err)
 }

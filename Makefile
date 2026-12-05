@@ -39,11 +39,15 @@ clean:
 
 # Go wire-layer targets; further port and comparison targets arrive by milestone.
 GO ?= go
-.PHONY: go-build go-test go-race go-fuzz-smoke go-wire-interop go-mt-interop go-workload-parity
+.PHONY: go-build go-test go-process-test go-race go-fuzz-smoke go-wire-interop go-mt-interop go-workload-parity go-mutation go-bench go-leak
 go-build: | build
 	cd go && $(GO) build -o ../build/prento-go ./cmd/prento
-go-test:
+go-test: go-process-test
 	cd go && $(GO) test ./...
+go-process-test: go-build
+	PRENTO_BINARY=$(CURDIR)/build/prento-go python3 -m unittest discover -s tests -p test_network.py -v
+	PRENTO_BINARY=$(CURDIR)/build/prento-go python3 -m unittest discover -s tests -p test_scheduling.py -v
+	PRENTO_BINARY=$(CURDIR)/build/prento-go python3 -m unittest discover -s tests -p test_service_priority.py -v
 go-race:
 	cd go && $(GO) test -race ./...
 go-fuzz-smoke:
@@ -58,3 +62,13 @@ go-mt-interop: | build
 
 go-workload-parity: build/prento go-build
 	PRENTO_CPP_BINARY=$(CURDIR)/build/prento PRENTO_GO_BINARY=$(CURDIR)/build/prento-go python3 tests/test_go_workload_parity.py
+
+go-mutation:
+	python3 -m unittest discover -s scripts -p test_go_mutation_checks.py -v
+	GO=$(GO) python3 scripts/go_mutation_checks.py
+
+go-bench:
+	cd go && $(GO) test ./... -run=^$$ -bench=. -benchmem
+
+go-leak:
+	cd go && $(GO) test -race ./internal/collector ./internal/producer ./internal/sink -run "^Test(GoroutineLeakProfileDetectsStrandedWorker|CollectorOwnedGoroutinesExit|ProducerOwnedGoroutinesExit|SinkOwnedGoroutinesExit)$$" -count=1

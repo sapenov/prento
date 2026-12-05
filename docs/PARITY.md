@@ -1,17 +1,17 @@
 # Go parity checklist
 
-This is a source inventory and work list, not evidence of a working Go port. **todo** means no Go counterpart has yet been verified. `done` will mean implemented but not yet proven equivalent; `verified` requires recorded test or interop evidence. The source of truth is the current C++ tree. Line numbers refer to that tree at the start of the port.
+This source inventory records scoped evidence and remaining work; it is not a claim of complete parity. **todo** means no Go counterpart has yet been verified. `done` will mean implemented but not yet proven equivalent; `verified` requires recorded test or interop evidence. The source of truth is the current C++ tree. Line numbers refer to that tree at the start of the port.
 
 ## CLI and configuration
 
-All options use `--name value` pairs. Unknown or duplicate options, malformed numbers and out-of-range values must fail; commands are `producer`, `collector`, `sink`; `--help` exits successfully and no command exits with an error ([main.cpp:10](../src/main.cpp#L10)). Every item below is **todo** in Go.
+All options use `--name value` pairs. Unknown or duplicate options, malformed numbers and out-of-range values must fail; commands are `producer`, `collector`, `sink`; `--help` exits successfully and no command exits with an error ([main.cpp:10](../src/main.cpp#L10)). The Go CLI is implemented; tested defaults and validation are scoped by the numeric limitations below.
 
 | Command | Options (defaults) | Source | Go counterpart/status |
 |---|---|---|---|
-| producer | `target` (127.0.0.1:9000), `admission` (push), `duration-ms` (3000), `rate` (200), `producers` (16), `critical-fraction` (.05), `critical-bytes` (256), `bulk-bytes` (32768), `queue-items` (128), `timeout-ms` (5000), `seed` (42), `output` (outcomes.csv), `burst-factor` (1), `start-delay-ms` (100) | [producer.cpp:23](../src/producer.cpp#L23) | Go producer CLI: todo |
-| collector | `bind` (127.0.0.1), `port` (9000), `metrics-port` (9090), `sink` (127.0.0.1:9001), `admission` (push), `policy` (fifo), `buffer-bytes` (1048576), `max-batch-bytes` (65536), `timeout-ms` (5000), `max-clients` (128), `priority-quota` (4) | [collector.cpp:61](../src/collector.cpp#L61) | Go collector CLI: todo |
-| sink | `bind` (127.0.0.1), `port` (9001), `bytes-per-sec` (1048576), `max-batch-bytes` (16777216), `slow-factor` (10), `slow-start-ms` (1000), `slow-ms` (0), `outage-start-ms` (1000), `outage-ms` (0) | [sink.cpp:10](../src/sink.cpp#L10) | Go sink CLI: todo |
-| suite | `binary`, `output`, `duration-ms`, `rate`, `sink-rate`, `producers`, `queue-items`, `buffer-bytes`, `bulk-bytes`, `critical-bytes`, `critical-fraction`, `timeout-ms`, `drain-timeout`, `seed`, `seeds`, `repeats`, `scenarios` | [bench.py:149](../scripts/bench.py#L149) | Shared harness: todo |
+| producer | `target` (127.0.0.1:9000), `admission` (push), `duration-ms` (3000), `rate` (200), `producers` (16), `critical-fraction` (.05), `critical-bytes` (256), `bulk-bytes` (32768), `queue-items` (128), `timeout-ms` (5000), `seed` (42), `output` (outcomes.csv), `burst-factor` (1), `start-delay-ms` (100) | [producer.cpp:23](../src/producer.cpp#L23) | Go producer CLI: implemented; defaults and process tests pass |
+| collector | `bind` (127.0.0.1), `port` (9000), `metrics-port` (9090), `sink` (127.0.0.1:9001), `admission` (push), `policy` (fifo), `buffer-bytes` (1048576), `max-batch-bytes` (65536), `timeout-ms` (5000), `max-clients` (128), `priority-quota` (4) | [collector.cpp:61](../src/collector.cpp#L61) | Go collector CLI: implemented; defaults and process tests pass |
+| sink | `bind` (127.0.0.1), `port` (9001), `bytes-per-sec` (1048576), `max-batch-bytes` (16777216), `slow-factor` (10), `slow-start-ms` (1000), `slow-ms` (0), `outage-start-ms` (1000), `outage-ms` (0) | [sink.cpp:10](../src/sink.cpp#L10) | Go sink CLI: implemented; defaults and process tests pass |
+| suite | `binary`, `output`, `duration-ms`, `rate`, `sink-rate`, `producers`, `queue-items`, `buffer-bytes`, `bulk-bytes`, `critical-bytes`, `critical-fraction`, `timeout-ms`, `drain-timeout`, `seed`, `seeds`, `repeats`, `scenarios` | [bench.py:149](../scripts/bench.py#L149) | Shared runner: existing behavior verified; mixed-implementation extension todo |
 
 Numeric CLI parsing retains documented edge differences at the normal/subnormal rounding boundary and for exact subnormal literals longer than 4096 characters; see [D8](DECISIONS-go.md).
 
@@ -19,7 +19,7 @@ The runner's defaults differ from binary defaults, notably 256 KiB buffer and qu
 
 ## Runtime behavior
 
-Each row is **todo** until a corresponding Go implementation and verification exist. See [PROTOCOL.md](PROTOCOL.md) and [BEHAVIOR.md](BEHAVIOR.md) for detailed specification.
+Each row records scoped verification; untested aspects remain pending. See [PROTOCOL.md](PROTOCOL.md) and [BEHAVIOR.md](BEHAVIOR.md) for detailed specification.
 
 | C++ behavior | Source | Proposed Go counterpart |
 |---|---|---|
@@ -36,12 +36,12 @@ Each row is **todo** until a corresponding Go implementation and verification ex
 
 ## Metrics and output
 
-All counterparts **todo**. The C++ producer CSV records `id,producer,class,bytes,intended_ns,send_ns,end_ns,latency_ms,producer_wait_ms,status` ([producer.cpp:39](../src/producer.cpp#L39)); it does **not** individually capture creation, enqueue, scheduling, receive or sink completion times. Additional timing instrumentation needs an explicitly documented design and must not be presented as existing evidence.
+Producer and collector schemas are implemented and exercised by process tests; new comparison metrics remain todo. The C++ producer CSV records `id,producer,class,bytes,intended_ns,send_ns,end_ns,latency_ms,producer_wait_ms,status` ([producer.cpp:39](../src/producer.cpp#L39)); it does **not** individually capture creation, enqueue, scheduling, receive or sink completion times. Additional timing instrumentation needs an explicitly documented design and must not be presented as existing evidence.
 
 | C++ output | Source | Go counterpart |
 |---|---|---|
-| `generated`, `completed`, `failed_unknown`, `producer_drop`, `sum_per_producer_peak_queued_bytes` | [producer.cpp:112](../src/producer.cpp#L112) | producer summary: todo |
-| `prento_reserved_bytes`, `prento_reserved_peak_bytes`, `prento_buffer_limit_bytes`, `prento_admitted_total`, `prento_admitted_bytes_total`, `prento_completed_total`, `prento_failed_total`, `prento_waiting_announcements`, `prento_ready_batches` | [collector.cpp:49](../src/collector.cpp#L49) | collector metrics: todo |
+| `generated`, `completed`, `failed_unknown`, `producer_drop`, `sum_per_producer_peak_queued_bytes` | [producer.cpp:112](../src/producer.cpp#L112) | producer summary: process and accounting tests pass |
+| `prento_reserved_bytes`, `prento_reserved_peak_bytes`, `prento_buffer_limit_bytes`, `prento_admitted_total`, `prento_admitted_bytes_total`, `prento_completed_total`, `prento_failed_total`, `prento_waiting_announcements`, `prento_ready_batches` | [collector.cpp:49](../src/collector.cpp#L49) | collector metrics: process tests pass |
 | generated/status counts and bytes, workload hash, class generated/completed/fraction; mean total/pre/post, p50/p99/p999/max, p99-is-max, pre-send p99, offered and completed bytes/s, drain time | [report.py:35](../scripts/report.py#L35) | comparison adapter/report: todo |
 | paired status transitions, faster/slower/tied, paired mean reduction; run-weighted and per-seed aggregates, workload and binary identity validation | [report.py:77](../scripts/report.py#L77) | comparison adapter/report: todo |
 | per-process sampled CPU and RSS, environment metadata, run configuration, logs and raw outcomes | [bench.py:46](../scripts/bench.py#L46), [bench.py:107](../scripts/bench.py#L107) | shared runner: todo |
@@ -50,54 +50,54 @@ The requested stage breakdown, P90, bootstrap intervals, runtime GC pauses, fair
 
 ## Test and tooling parity
 
-Each test below requires its own appropriate Go or shared-harness equivalent; status is **todo**. Utility tests for the existing Python harness may remain Python tests when its functionality remains shared. The names are intentionally retained so omissions can be audited.
+Tests below identify scoped Go or shared-harness evidence; untested cross-language behavior remains pending. Utility tests for the existing Python harness may remain Python tests when its functionality remains shared. The names are intentionally retained so omissions can be audited.
 
 | C++/existing test | Source | Go/shared counterpart |
 |---|---|---|
-| Budget reserve/release/peak/underflow/oversize; FIFO fit and priority quota; FNV known vector; thread reclamation; timed pause precision and cancellation | [core_test.cpp:9](../tests/core_test.cpp#L9) | unit and controlled-time tests: todo |
-| all four modes complete/budget; distinct endpoints; sink loss unknown; overload accounting; oversized header; corrupt body; invalid options; termination; stalled body releases reservation; idle sink reuse; low-rate idle connections | [test_network.py:118](../tests/test_network.py#L118) | real TCP integration cases: todo |
-| later critical overtakes bulk in both admissions; FIFO preserves order; credit withheld while full and resumes after completion | [test_scheduling.py:167](../tests/test_scheduling.py#L167) | real TCP scheduling cases: todo |
-| ready critical overtakes bulk; ready FIFO preserves order | [test_service_priority.py:89](../tests/test_service_priority.py#L89) | real TCP service cases: todo |
-| seed parser invalid inputs; complete shuffled schedule/repeats | [test_bench.py:12](../tests/test_bench.py#L12) | shared runner tests: todo |
-| loss/nearest rank; paired input validation and failures; impossible completed timestamps; mode experiment and binary matching | [test_report.py:10](../tests/test_report.py#L10) | shared reporting tests: todo |
-| diagnostic process artifacts on failure | [test_diagnostics.py:13](../tests/test_diagnostics.py#L13) | shared integration harness: todo |
-| manifest detects changed files; rejects escape/symlinks; strict verifier rejects unlisted files; reserved metadata names rejected | [test_bundle.py:19](../tests/test_bundle.py#L19) | preserve shared bundle tests: todo |
-| mutations: disabled admission priority, disabled service priority, premature grant, each caught for the intended reason | [mutation_checks.py:23](../scripts/mutation_checks.py#L23) | Go mutations: todo |
-| race, decoder fuzz, goroutine leaks, bulk-opportunity and early-release mutations, benchmarks | User's Go requirements | Go-specific additions: todo |
-| C++↔Go golden frames, interop both directions/all modes and workload/outcome parity | User's Go requirements | cross-language tests: todo |
+| Budget reserve/release/peak/underflow/oversize; FIFO fit and priority quota; FNV known vector; thread reclamation; timed pause precision and cancellation | [core_test.cpp:9](../tests/core_test.cpp#L9) | unit, real-TCP and controlled-time cases: verified |
+| all four modes complete/budget; distinct endpoints; sink loss unknown; overload accounting; oversized header; corrupt body; invalid options; termination; stalled body releases reservation; idle sink reuse; low-rate idle connections | [test_network.py:118](../tests/test_network.py#L118) | real TCP Go process cases: verified |
+| later critical overtakes bulk in both admissions; FIFO preserves order; credit withheld while full and resumes after completion | [test_scheduling.py:167](../tests/test_scheduling.py#L167) | real TCP Go process cases: verified |
+| ready critical overtakes bulk; ready FIFO preserves order | [test_service_priority.py:89](../tests/test_service_priority.py#L89) | real TCP Go process cases: verified |
+| seed parser invalid inputs; complete shuffled schedule/repeats | [test_bench.py:12](../tests/test_bench.py#L12) | shared runner tests: verified; mixed-run extensions todo |
+| loss/nearest rank; paired input validation and failures; impossible completed timestamps; mode experiment and binary matching | [test_report.py:10](../tests/test_report.py#L10) | shared reporting tests: verified; mixed-run extensions todo |
+| diagnostic process artifacts on failure | [test_diagnostics.py:13](../tests/test_diagnostics.py#L13) | shared integration harness: verified |
+| manifest detects changed files; rejects escape/symlinks; strict verifier rejects unlisted files; reserved metadata names rejected | [test_bundle.py:19](../tests/test_bundle.py#L19) | shared bundle tests: verified |
+| mutations: disabled admission priority, disabled service priority, premature grant, each caught for the intended reason | [mutation_checks.py:23](../scripts/mutation_checks.py#L23) | five tagged Go mutants rejected by intended assertions: verified |
+| race, decoder fuzz, goroutine leaks, bulk-opportunity and early-release mutations, benchmarks | User's Go requirements | race, 30-second fuzz, leak-profile checks, extra mutations and microbenchmarks: verified within scope |
+| C++↔Go golden frames, interop both directions/all modes and workload/outcome parity | User's Go requirements | wire and workload fixtures verified; full service interop todo |
 
 Status is intentionally conservative: listing a proposed package or test is not a claim that it exists or passes.
 
 ### Individual Python test inventory
 
-Each named test is **todo** for Go or the shared harness.
+The network, scheduling and service tests below passed against the Go binary via `make go-process-test`. Other existing tests remain shared and passed in `make test`; new cross-language reporting still needs its own tests.
 
 | Test | Source | Status |
 |---|---|---|
-| `test_bench.py::test_seed_parser_rejects_ambiguous_and_invalid_inputs` | [tests/test_bench.py:12](../tests/test_bench.py#L12) | todo |
-| `test_bench.py::test_schedule_covers_each_combination_and_repeats_order` | [tests/test_bench.py:18](../tests/test_bench.py#L18) | todo |
-| `test_bundle.py::test_archive_manifest_detects_changed_files` | [tests/test_bundle.py:19](../tests/test_bundle.py#L19) | todo |
-| `test_bundle.py::test_bundle_rejects_escape_and_symlinks` | [tests/test_bundle.py:39](../tests/test_bundle.py#L39) | todo |
-| `test_bundle.py::test_strict_verification_rejects_unlisted_files` | [tests/test_bundle.py:49](../tests/test_bundle.py#L49) | todo |
-| `test_bundle.py::test_bundle_rejects_reserved_metadata_names` | [tests/test_bundle.py:64](../tests/test_bundle.py#L64) | todo |
-| `test_diagnostics.py::test_failed_test_retains_process_artifacts` | [tests/test_diagnostics.py:13](../tests/test_diagnostics.py#L13) | todo |
-| `test_network.py::test_all_four_modes_complete_and_respect_budget` | [tests/test_network.py:118](../tests/test_network.py#L118) | todo |
-| `test_network.py::test_reused_port_candidate_keeps_service_endpoints_distinct` | [tests/test_network.py:133](../tests/test_network.py#L133) | todo |
-| `test_network.py::test_sink_loss_produces_explicit_unknown_outcomes` | [tests/test_network.py:152](../tests/test_network.py#L152) | todo |
-| `test_network.py::test_overload_accounts_for_every_generated_item` | [tests/test_network.py:159](../tests/test_network.py#L159) | todo |
-| `test_network.py::test_oversized_header_is_rejected_without_body` | [tests/test_network.py:166](../tests/test_network.py#L166) | todo |
-| `test_network.py::test_corrupt_body_never_gets_success_ack` | [tests/test_network.py:176](../tests/test_network.py#L176) | todo |
-| `test_network.py::test_invalid_options_fail` | [tests/test_network.py:184](../tests/test_network.py#L184) | todo |
-| `test_network.py::test_producer_termination_interrupts_scheduled_wait` | [tests/test_network.py:197](../tests/test_network.py#L197) | todo |
-| `test_network.py::test_stalled_body_releases_reservation` | [tests/test_network.py:205](../tests/test_network.py#L205) | todo |
-| `test_network.py::test_idle_sink_connection_can_be_reused` | [tests/test_network.py:215](../tests/test_network.py#L215) | todo |
-| `test_network.py::test_low_rate_producers_keep_idle_connections` | [tests/test_network.py:223](../tests/test_network.py#L223) | todo |
-| `test_report.py::test_report_includes_losses_and_uses_nearest_rank` | [tests/test_report.py:10](../tests/test_report.py#L10) | todo |
-| `test_report.py::test_paired_comparison_validates_inputs_and_preserves_failures` | [tests/test_report.py:38](../tests/test_report.py#L38) | todo |
-| `test_report.py::test_impossible_completed_timestamps_are_rejected` | [tests/test_report.py:59](../tests/test_report.py#L59) | todo |
-| `test_report.py::test_matching_modes_require_same_experiment_and_binary` | [tests/test_report.py:67](../tests/test_report.py#L67) | todo |
-| `test_scheduling.py::test_later_critical_overtakes_earlier_bulk_in_both_admission_modes` | [tests/test_scheduling.py:167](../tests/test_scheduling.py#L167) | todo |
-| `test_scheduling.py::test_fifo_preserves_order_in_both_admission_modes` | [tests/test_scheduling.py:172](../tests/test_scheduling.py#L172) | todo |
-| `test_scheduling.py::test_credit_is_withheld_while_full_then_resumes_after_completion` | [tests/test_scheduling.py:177](../tests/test_scheduling.py#L177) | todo |
-| `test_service_priority.py::test_ready_critical_overtakes_ready_bulk` | [tests/test_service_priority.py:89](../tests/test_service_priority.py#L89) | todo |
-| `test_service_priority.py::test_ready_fifo_preserves_order` | [tests/test_service_priority.py:94](../tests/test_service_priority.py#L94) | todo |
+| `test_bench.py::test_seed_parser_rejects_ambiguous_and_invalid_inputs` | [tests/test_bench.py:12](../tests/test_bench.py#L12) | verified: shared suite |
+| `test_bench.py::test_schedule_covers_each_combination_and_repeats_order` | [tests/test_bench.py:18](../tests/test_bench.py#L18) | verified: shared suite |
+| `test_bundle.py::test_archive_manifest_detects_changed_files` | [tests/test_bundle.py:19](../tests/test_bundle.py#L19) | verified: shared suite |
+| `test_bundle.py::test_bundle_rejects_escape_and_symlinks` | [tests/test_bundle.py:39](../tests/test_bundle.py#L39) | verified: shared suite |
+| `test_bundle.py::test_strict_verification_rejects_unlisted_files` | [tests/test_bundle.py:49](../tests/test_bundle.py#L49) | verified: shared suite |
+| `test_bundle.py::test_bundle_rejects_reserved_metadata_names` | [tests/test_bundle.py:64](../tests/test_bundle.py#L64) | verified: shared suite |
+| `test_diagnostics.py::test_failed_test_retains_process_artifacts` | [tests/test_diagnostics.py:13](../tests/test_diagnostics.py#L13) | verified: shared suite |
+| `test_network.py::test_all_four_modes_complete_and_respect_budget` | [tests/test_network.py:118](../tests/test_network.py#L118) | verified: Go process |
+| `test_network.py::test_reused_port_candidate_keeps_service_endpoints_distinct` | [tests/test_network.py:133](../tests/test_network.py#L133) | verified: Go process |
+| `test_network.py::test_sink_loss_produces_explicit_unknown_outcomes` | [tests/test_network.py:152](../tests/test_network.py#L152) | verified: Go process |
+| `test_network.py::test_overload_accounts_for_every_generated_item` | [tests/test_network.py:159](../tests/test_network.py#L159) | verified: Go process |
+| `test_network.py::test_oversized_header_is_rejected_without_body` | [tests/test_network.py:166](../tests/test_network.py#L166) | verified: Go process |
+| `test_network.py::test_corrupt_body_never_gets_success_ack` | [tests/test_network.py:176](../tests/test_network.py#L176) | verified: Go process |
+| `test_network.py::test_invalid_options_fail` | [tests/test_network.py:184](../tests/test_network.py#L184) | verified: Go process |
+| `test_network.py::test_producer_termination_interrupts_scheduled_wait` | [tests/test_network.py:197](../tests/test_network.py#L197) | verified: Go process |
+| `test_network.py::test_stalled_body_releases_reservation` | [tests/test_network.py:205](../tests/test_network.py#L205) | verified: Go process |
+| `test_network.py::test_idle_sink_connection_can_be_reused` | [tests/test_network.py:215](../tests/test_network.py#L215) | verified: Go process |
+| `test_network.py::test_low_rate_producers_keep_idle_connections` | [tests/test_network.py:223](../tests/test_network.py#L223) | verified: Go process |
+| `test_report.py::test_report_includes_losses_and_uses_nearest_rank` | [tests/test_report.py:10](../tests/test_report.py#L10) | verified: shared suite |
+| `test_report.py::test_paired_comparison_validates_inputs_and_preserves_failures` | [tests/test_report.py:38](../tests/test_report.py#L38) | verified: shared suite |
+| `test_report.py::test_impossible_completed_timestamps_are_rejected` | [tests/test_report.py:59](../tests/test_report.py#L59) | verified: shared suite |
+| `test_report.py::test_matching_modes_require_same_experiment_and_binary` | [tests/test_report.py:67](../tests/test_report.py#L67) | verified: shared suite |
+| `test_scheduling.py::test_later_critical_overtakes_earlier_bulk_in_both_admission_modes` | [tests/test_scheduling.py:167](../tests/test_scheduling.py#L167) | verified: Go process |
+| `test_scheduling.py::test_fifo_preserves_order_in_both_admission_modes` | [tests/test_scheduling.py:172](../tests/test_scheduling.py#L172) | verified: Go process |
+| `test_scheduling.py::test_credit_is_withheld_while_full_then_resumes_after_completion` | [tests/test_scheduling.py:177](../tests/test_scheduling.py#L177) | verified: Go process |
+| `test_service_priority.py::test_ready_critical_overtakes_ready_bulk` | [tests/test_service_priority.py:89](../tests/test_service_priority.py#L89) | verified: Go process |
+| `test_service_priority.py::test_ready_fifo_preserves_order` | [tests/test_service_priority.py:94](../tests/test_service_priority.py#L94) | verified: Go process |

@@ -36,6 +36,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 - 2026-12-04: Added Go producer and C++-compatible MT19937-64. C++/Go streams and actual producer workloads match for the tested seeds and scenarios. A retained short Go-only smoke completed 6/6 in each mode; build, current tests, race, wire and PRNG fixtures, workload parity, C++ tests and vet passed. Full cross-language service interop and comparison remain pending.
 
+- 2026-12-04: Go process tests, race checks, a 30-second fuzz run, five tagged mutations, leak-profile controls, and microbenchmarks passed. Captured separate CPU/heap profiles. The subsequent core-test audit added reservation, quota, session-reuse and controlled-time coverage; a fresh full Go race suite and vet passed. Service interop and comparison remain pending.
+
 ## Surprises and open work
 
 - The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.

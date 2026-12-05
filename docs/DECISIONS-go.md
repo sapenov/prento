@@ -49,3 +49,9 @@ Record each substantive decision, alternatives and rationale as the work proceed
 **Decision:** Reject inexact subnormal and nonzero underflow-to-zero inputs as observed with Linux C++ `std::stod`, while accepting tested exact subnormals and zero. Cap exact rational checks at 4096 characters.
 
 **Alternatives:** Accept Go’s default underflow behavior, allow unbounded exact arithmetic, or depend on C library parsing. The first silently accepts configurations rejected by C++; the second permits excessive allocation, and the third complicates static, standard-library-only builds. This is not complete numeric parity: exact subnormal literals longer than 4096 characters and some glibc normal/subnormal rounding-boundary cases differ. Keep these limitations explicit.
+
+## D9 — Isolate mutations and opt-in profiling
+
+**Decision:** Generate each tagged mutant in a temporary Go module copy and require the corresponding baseline to pass, the mutant to compile, and the specific behavioral assertion to fail. The early-release mutation temporarily restores accounting after the tested operation so cleanup does not mask the intended assertion. Capture CPU/heap profiles only with `PRENTO_PROFILE_DIR` and keep those trials separate from comparisons.
+
+**Alternatives:** Count any failing test or compile error as a detected mutation, mutate the checkout in place, or profile normal comparisons. Those could produce false confidence, disturb the working tree, or contaminate resource and latency measurements. Goroutine leak profiles are supplemented with explicit completion checks because the runtime profile does not detect every reachable blocked goroutine.
