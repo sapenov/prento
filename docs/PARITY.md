@@ -22,14 +22,14 @@ Each row is **todo** until a corresponding Go implementation and verification ex
 | C++ behavior | Source | Proposed Go counterpart |
 |---|---|---|
 | Network header framing, message types, byte order, FNV-1a checksum, bounded timed I/O and connection lifecycle | [net.hpp:35](../include/prento/net.hpp#L35) | `internal/wire`: framing and checksum verified with C++ fixture; TCP lifecycle todo |
-| Bounded byte reservations, peak tracking and underflow rejection | [core.hpp:12](../include/prento/core.hpp#L12) | collector reservation budget |
-| FIFO chooses oldest fitting item; priority and bulk quota are independent at admission and service | [core.hpp:38](../include/prento/core.hpp#L38), [collector.cpp:18](../src/collector.cpp#L18) | collector selector and gate |
-| Announcement validation, per-connection sessions, credit after reservation, checksum verification, serial sink service, ACK/rejection, reservation release on failure | [collector.cpp:101](../src/collector.cpp#L101) | collector session |
+| Bounded byte reservations, peak tracking and underflow rejection | [core.hpp:12](../include/prento/core.hpp#L12) | collector gate: focused tests pass; full interop todo |
+| FIFO chooses oldest fitting item; priority and bulk quota are independent at admission and service | [core.hpp:38](../include/prento/core.hpp#L38), [collector.cpp:18](../src/collector.cpp#L18) | collector selector and gate: unit and TCP order tests pass |
+| Announcement validation, per-connection sessions, credit after reservation, checksum verification, serial sink service, ACK/rejection, reservation release on failure | [collector.cpp:101](../src/collector.cpp#L101) | collector session: focused TCP checks pass; full interop todo |
 | Bounded per-producer queues, deterministic seeded class and schedule generation, round-robin routing, burst interval, terminal outcomes and drain | [producer.cpp:23](../src/producer.cpp#L23), [producer.cpp:83](../src/producer.cpp#L83) | producer scheduler and workers |
 | Persistent connections; reconstruct payload from ID; reset connection on error; account delivery unknown, not known loss | [producer.cpp:54](../src/producer.cpp#L54) | producer transport |
-| Sink serializes batch service, waits out any outage and then evaluates slowdown, and validates payload before ACK | [sink.cpp:10](../src/sink.cpp#L10) | Go sink |
+| Sink serializes batch service, waits out any outage and then evaluates slowdown, and validates payload before ACK | [sink.cpp:10](../src/sink.cpp#L10) | Go sink: focused TCP and controlled-time tests pass; full interop todo |
 | Signal stop, interrupt waits and close sessions; reclaim completed worker threads | [main.cpp:44](../src/main.cpp#L44), [threads.hpp:1](../include/prento/threads.hpp#L1), [timing.hpp:1](../include/prento/timing.hpp#L1) | owned goroutines, cancellation and close |
-| `/metrics`, `/readyz`, `/livez` and unknown path 404 | [collector.cpp:79](../src/collector.cpp#L79) | collector HTTP monitor |
+| `/metrics`, `/readyz`, `/livez` and unknown path 404 | [collector.cpp:79](../src/collector.cpp#L79) | collector HTTP monitor: focused tests pass |
 | Real C++ PRNG is `std::mt19937_64` modulo 1,000,000; matching seed alone with a different Go PRNG does not reproduce the class sequence | [producer.cpp:84](../src/producer.cpp#L84) | compatible stream or explicit shared workload fixture |
 
 ## Metrics and output

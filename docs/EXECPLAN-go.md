@@ -32,6 +32,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 - 2026-12-04: Implemented the Go wire package and a fixture using the C++ encoder and decoder. Go build, unit, race, fuzz and cross-language frame checks passed in the Go 1.27.4 container; no collector or producer exists yet.
 
+- 2026-12-04: Added collector gate, TCP service, sink, and command/config parsing for those services. Go build, unit, race, wire interop and vet checks passed; C++ `make test` again passed 18 core checks and 27 Python tests. Producer, whole-system interop and comparative results remain pending.
+
 ## Surprises and open work
 
 - The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.

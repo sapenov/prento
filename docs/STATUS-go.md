@@ -10,8 +10,11 @@ Updated 2026-12-04. This file records observed results, not intended outcomes. S
 | G0 inventory and plan | Recorded | Source, tests, scripts, build, CI, scenario and historical evidence are inventoried in the execution plan; historical raw data are not fresh results. |
 | G1 specs | Drafted and audited | Source-referenced protocol and behavior written; parity checklist contains all 27 named Python tests and all 29 distinct CLI options (checked against source); the 18 core assertions are inventoried by behavior. Go counterparts remain todo. |
 | G2 wire | Verified within scope | `make go-build go-test go-wire-interop` passes in Go 1.27.4 Docker; the fixture exercises C++ encode and decode against Go. The wire package race and decoder fuzz smoke checks also pass; full-port gates remain pending. |
-| G3–G8 | Not started | Collector, producer, full test parity, interoperability, comparisons, CI, reports and publication remain unverified. |
+| G3 collector and sink | Implemented; focused checks pass | `make go-build go-test go-wire-interop go-race` and `go vet ./...` passed in Go 1.27.4 Docker. Controlled-time and real-TCP tests cover gate policies, credits, backend recovery and service/shutdown paths. Full C++/Go service interop and all test parity remain pending. |
+| G4–G8 | Not started | The CLI producer is explicitly unimplemented. Producer, complete test parity, service interoperability, comparisons, CI, reports and publication remain pending. |
 | Toolchain | Partially prepared | `golang:1.27-bookworm` reports Go 1.27.4; no Go build or checks claimed yet. |
+
+The unchanged C++ QA image was rerun after G3: `docker run --rm prento-go-baseline:qa make test` passed 18 core checks and 27 Python tests in 10.781 seconds.
 
 The original recorded benchmark results are historical references only. No fresh C++ or Go comparison, effect size, confidence interval, replication verdict, or P99 result has been established in this work.
 

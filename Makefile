@@ -40,8 +40,8 @@ clean:
 # Go wire-layer targets; further port and comparison targets arrive by milestone.
 GO ?= go
 .PHONY: go-build go-test go-race go-fuzz-smoke go-wire-interop
-go-build:
-	cd go && $(GO) build ./...
+go-build: | build
+	cd go && $(GO) build -o ../build/prento-go ./cmd/prento
 go-test:
 	cd go && $(GO) test ./...
 go-race:

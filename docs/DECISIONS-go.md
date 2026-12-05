@@ -31,3 +31,9 @@ Record each substantive decision, alternatives and rationale as the work proceed
 **Decision:** A test-only fixture calls the existing C++ encoder and socket decoder; Go tests exchange bytes in both directions. The C++ fixture is compiled explicitly by `make go-wire-interop`. The Go package uses only the standard library.
 
 **Alternatives:** Hard-code Go-only golden bytes or replace C++ framing with test code. A shared independent constant alone cannot show that both production implementations agree. The fixture adds no C++ runtime behavior.
+
+## D6 — Own cancellation and record timer differences
+
+**Decision:** Collector and sink own cancellable contexts for listener, session and backend shutdown, including unexpected listener errors; controlled TCP regressions cover these paths. Go sink service waits use a single interruptible timer. The collector monitor uses Go HTTP serving while preserving exposed paths and metric names.
+
+**Alternatives:** Poll for stop at C++’s at-most-1 ms interval or use detached sessions. The Go timer is simple and promptly cancellable, but its wakeup and CPU behavior differ from the C++ polling loop. Record this difference and its measurement implications when comparing resources; it is not proof of performance parity. No C++ algorithms or timing were changed.

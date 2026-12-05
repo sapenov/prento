@@ -1,0 +1,101 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"log/slog"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/sapenov/prento/go/internal/collector"
+	"github.com/sapenov/prento/go/internal/config"
+	"github.com/sapenov/prento/go/internal/sink"
+)
+
+type options struct {
+	args config.Args
+	err  error
+}
+
+func (o *options) number(key string, fallback, max uint64) uint64 {
+	v, err := o.args.Uint(key, fallback)
+	if err == nil && v > max {
+		err = fmt.Errorf("--%s out of range", key)
+	}
+	if err != nil && o.err == nil {
+		o.err = err
+	}
+	return v
+}
+
+func (o *options) real(key string, fallback float64) float64 {
+	v, err := o.args.Float(key, fallback)
+	if err != nil && o.err == nil {
+		o.err = err
+	}
+	return v
+}
+
+func collectorConfig(a config.Args) (collector.Config, error) {
+	o := options{args: a}
+	c := collector.Config{
+		Bind: a.String("bind", "127.0.0.1"), Port: int(o.number("port", 9000, 65535)),
+		MetricsPort: int(o.number("metrics-port", 9090, 65535)), Sink: a.String("sink", "127.0.0.1:9001"),
+		Admission: a.String("admission", "push"), Policy: a.String("policy", "fifo"),
+		BufferBytes: o.number("buffer-bytes", 1048576, 1073741824), MaxBatchBytes: o.number("max-batch-bytes", 65536, 1073741824),
+		Timeout:    time.Duration(o.number("timeout-ms", 5000, 60000)) * time.Millisecond,
+		MaxClients: int(o.number("max-clients", 128, 1024)), PriorityQuota: uint(o.number("priority-quota", 4, 1000)),
+	}
+	return c, o.err
+}
+
+func sinkConfig(a config.Args) (sink.Config, error) {
+	o := options{args: a}
+	c := sink.Config{
+		Bind: a.String("bind", "127.0.0.1"), Port: int(o.number("port", 9001, 65535)),
+		BytesPerSec: o.real("bytes-per-sec", 1048576), MaxBatchBytes: o.number("max-batch-bytes", 16777216, 1073741824),
+		SlowFactor: o.real("slow-factor", 10), SlowStartMS: o.real("slow-start-ms", 1000), SlowMS: o.real("slow-ms", 0),
+		OutageStartMS: o.real("outage-start-ms", 1000), OutageMS: o.real("outage-ms", 0),
+	}
+	return c, o.err
+}
+
+func run(ctx context.Context, argv []string) error {
+	if len(argv) > 0 && argv[0] == "--help" {
+		fmt.Println("prento collector|producer|sink [--option value ...]")
+		return nil
+	}
+	a, err := config.Parse(argv)
+	if err != nil {
+		return err
+	}
+	switch a.Command {
+	case "collector":
+		cfg, err := collectorConfig(a)
+		if err != nil {
+			return err
+		}
+		return collector.Run(ctx, cfg)
+	case "sink":
+		cfg, err := sinkConfig(a)
+		if err != nil {
+			return err
+		}
+		return sink.Run(ctx, cfg)
+	case "producer":
+		return fmt.Errorf("producer is not implemented yet")
+	default:
+		return fmt.Errorf("unknown command")
+	}
+}
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx, os.Args[1:]); err != nil {
+		slog.New(slog.NewTextHandler(os.Stderr, nil)).Error("prento failed", "error", err)
+		os.Exit(1)
+	}
+}
