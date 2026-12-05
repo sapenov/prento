@@ -55,3 +55,9 @@ Record each substantive decision, alternatives and rationale as the work proceed
 **Decision:** Generate each tagged mutant in a temporary Go module copy and require the corresponding baseline to pass, the mutant to compile, and the specific behavioral assertion to fail. The early-release mutation temporarily restores accounting after the tested operation so cleanup does not mask the intended assertion. Capture CPU/heap profiles only with `PRENTO_PROFILE_DIR` and keep those trials separate from comparisons.
 
 **Alternatives:** Count any failing test or compile error as a detected mutation, mutate the checkout in place, or profile normal comparisons. Those could produce false confidence, disturb the working tree, or contaminate resource and latency measurements. Goroutine leak profiles are supplemented with explicit completion checks because the runtime profile does not detect every reachable blocked goroutine.
+
+## D10 — Retain and independently validate the interop matrix
+
+**Decision:** Run all four homogeneous/mixed role combinations in a pinned shared Linux runner; mixed labels identify producer then collector and use the C++ sink. Record each role’s binary hash and command, raw outcomes, collector counters and container limits. The final validator checks all cases and independently verifies seeded classes against an MT19937-64 oracle checked against C++.
+
+**Alternatives:** Treat a short no-critical smoke as sufficient, infer success from process exit, or reuse grouped interop trials as a performance comparison. Those cannot establish the requested class coverage, delivery accounting or drift-controlled comparison. Keep the preliminary report with its weaker validator clearly labeled; the strengthened report is authoritative for this matrix.

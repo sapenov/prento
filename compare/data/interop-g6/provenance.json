@@ -1,0 +1,28 @@
+{
+  "purpose": "Interoperability validation only; not drift-controlled performance evidence",
+  "source_parent_commit": "d66c76f58f4bdffd137f3e232525646149cef6cf",
+  "runner_image": "sha256:3df4285355674a8698c56990704d59df5af895f68654e189f0d312e4235c8e75",
+  "base_images": [
+    "ubuntu:24.04@sha256:69cecf4bbf72d2d44a9eef1b71fb98c7fb973d78af11399deccef19beb008ad9",
+    "golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34"
+  ],
+  "cpu_limit": 4,
+  "memory_limit_bytes": 1073741824,
+  "memory_swap_limit_bytes": 1073741824,
+  "pids_limit": 512,
+  "gomemlimit_per_go_process": "921MiB",
+  "cpp_build": "CMake Release, GNU C++ 13.3.0",
+  "go_build": "Go 1.27.4 default build flags",
+  "scenario_duration_ms": 5000,
+  "seed": 42,
+  "repeats": 1,
+  "role_mapping": "mixed names are producer-collector; mixed sink is C++",
+  "validation": "Final report revalidates raw evidence with strengthened seed oracle; preliminary report retained separately",
+  "script_sha256": {
+    "scripts/bench.py": "619400eb74ea0cc45e9dd7ae6508c2a132ebd394f8969deb4c1e11fa790b5dcb",
+    "scripts/interop.py": "4539eb900624bcf9a0005b08ad58e3803385e02f2c6b9aa96ef8ada332374b56",
+    "compare/Dockerfile.runner": "c1fc7f1f500fc4a0da6a80dac705a0294f6e698b4129a7f0a4fa278bafd0ccf7"
+  },
+  "report_format_update_sha256": "09bf421f992ea93762982bf2384236eb8b9ca69fe11f7a427c0dace35b8639da",
+  "report_format_update": "After validation, only Markdown whitespace formatting changed in the report generator and reports."
+}

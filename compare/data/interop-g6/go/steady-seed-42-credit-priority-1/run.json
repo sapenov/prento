@@ -1,0 +1,131 @@
+{
+  "binary": null,
+  "cpp_binary": "/src/build-cmake/prento",
+  "go_binary": "/src/build/prento-go",
+  "impl": "go",
+  "skip_report": true,
+  "output": "/src/compare/data/interop-g6/go",
+  "duration_ms": 5000,
+  "rate": 100,
+  "sink_rate": 4194304,
+  "producers": 16,
+  "queue_items": 16,
+  "buffer_bytes": 262144,
+  "bulk_bytes": 32768,
+  "critical_bytes": 256,
+  "critical_fraction": 0.05,
+  "timeout_ms": 5000,
+  "drain_timeout": 30,
+  "seed": 42,
+  "seeds": "42",
+  "repeats": 1,
+  "scenarios": "steady,burst,slow,outage",
+  "role_binaries": {
+    "producer": {
+      "implementation": "go",
+      "path": "/src/build/prento-go",
+      "sha256": "c743ef41f9529ac0e4509a6b768644c83da2454fb025f2099fd759feb6083985"
+    },
+    "collector": {
+      "implementation": "go",
+      "path": "/src/build/prento-go",
+      "sha256": "c743ef41f9529ac0e4509a6b768644c83da2454fb025f2099fd759feb6083985"
+    },
+    "sink": {
+      "implementation": "go",
+      "path": "/src/build/prento-go",
+      "sha256": "c743ef41f9529ac0e4509a6b768644c83da2454fb025f2099fd759feb6083985"
+    }
+  },
+  "binary_sha256": "c743ef41f9529ac0e4509a6b768644c83da2454fb025f2099fd759feb6083985",
+  "order_seed": 42,
+  "scenario": "steady",
+  "admission": "credit",
+  "policy": "priority",
+  "repeat": 1,
+  "measurements": {
+    "collector_peak_rss_kib": 12768,
+    "producer_peak_rss_kib": 12716,
+    "sink_peak_rss_kib": 12248,
+    "sink_sampled_cpu_seconds": 0.38,
+    "collector_sampled_cpu_seconds": 0.45,
+    "producer_sampled_cpu_seconds": 0.45,
+    "collector_final_counters": {
+      "prento_reserved_bytes": 0,
+      "prento_reserved_peak_bytes": 65536,
+      "prento_buffer_limit_bytes": 262144,
+      "prento_admitted_total": 500,
+      "prento_admitted_bytes_total": 15668736,
+      "prento_completed_total": 500,
+      "prento_failed_total": 0,
+      "prento_waiting_announcements": 0,
+      "prento_ready_batches": 0
+    }
+  },
+  "producer_summary": {
+    "generated": 500,
+    "completed": 500,
+    "failed_unknown": 0,
+    "producer_drop": 0,
+    "sum_per_producer_peak_queued_bytes": 524288
+  },
+  "elapsed_seconds": 5.256836454005679,
+  "commands": {
+    "sink": [
+      "/src/build/prento-go",
+      "sink",
+      "--port",
+      "46015",
+      "--bytes-per-sec",
+      "4194304"
+    ],
+    "collector": [
+      "/src/build/prento-go",
+      "collector",
+      "--port",
+      "36373",
+      "--metrics-port",
+      "37709",
+      "--sink",
+      "127.0.0.1:46015",
+      "--admission",
+      "credit",
+      "--policy",
+      "priority",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/build/prento-go",
+      "producer",
+      "--target",
+      "127.0.0.1:36373",
+      "--admission",
+      "credit",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/interop-g6/go/steady-seed-42-credit-priority-1/outcomes.csv"
+    ]
+  }
+}

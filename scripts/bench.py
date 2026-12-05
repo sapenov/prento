@@ -74,6 +74,35 @@ def work_items(scenarios, seeds, repeats, order_seed):
     random.Random(order_seed).shuffle(jobs)
     return jobs
 
+def implementation_work_items(scenarios, seeds, repeats, order_seed, implementations):
+    """Create matched sequential jobs, alternating the given implementations."""
+    if not implementations or len(set(implementations)) != len(implementations) or any(
+            impl not in ("cpp", "go", "cpp-go", "go-cpp") for impl in implementations):
+        raise ValueError("implementations must be a nonempty list of unique known values")
+    return [(*job, impl) for job in work_items(scenarios, seeds, repeats, order_seed)
+            for impl in implementations]
+
+def role_binaries(impl, cpp_binary, go_binary):
+    """Resolve and identify each role; mixed labels name producer then collector."""
+    mapping = {
+        "cpp": ("cpp", "cpp", "cpp"),
+        "go": ("go", "go", "go"),
+        "cpp-go": ("cpp", "go", "cpp"),
+        "go-cpp": ("go", "cpp", "cpp"),
+    }
+    if impl not in mapping:
+        raise ValueError("unknown implementation")
+    binaries = {"cpp": cpp_binary, "go": go_binary}
+    resolved = {}
+    for language in set(mapping[impl]):
+        path = Path(binaries[language]).resolve(strict=True)
+        if not path.is_file():
+            raise ValueError(f"{language} binary is not a file: {path}")
+        resolved[language] = {"implementation": language, "path": str(path),
+                              "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    return {role: dict(resolved[language]) for role, language in
+            zip(("producer", "collector", "sink"), mapping[impl])}
+
 def run(args, scenario, admission, policy, seed, repeat, destination):
     folder = destination / f"{scenario}-seed-{seed}-{admission}-{policy}-{repeat}"
     folder.mkdir()
@@ -83,17 +112,20 @@ def run(args, scenario, admission, policy, seed, repeat, destination):
         if candidate not in ports:
             ports.append(candidate)
     sinkport, collectorport, metricsport = ports
-    binary = str(Path(args.binary).resolve())
-    sinkcmd = [binary, "sink", "--port", str(sinkport), "--bytes-per-sec", str(args.sink_rate)]
+    roles = args.role_binaries
+    for item in roles.values():
+        if hashlib.sha256(Path(item["path"]).read_bytes()).hexdigest() != item["sha256"]:
+            raise RuntimeError("binary changed after environment capture: " + item["path"])
+    sinkcmd = [roles["sink"]["path"], "sink", "--port", str(sinkport), "--bytes-per-sec", str(args.sink_rate)]
     if scenario == "slow":
         sinkcmd += ["--slow-start-ms", str(args.duration_ms * .3), "--slow-ms", str(args.duration_ms * .3), "--slow-factor", "10"]
     if scenario == "outage":
         sinkcmd += ["--outage-start-ms", str(args.duration_ms * .3), "--outage-ms", str(args.duration_ms * .3)]
-    collectorcmd = [binary, "collector", "--port", str(collectorport), "--metrics-port", str(metricsport),
+    collectorcmd = [roles["collector"]["path"], "collector", "--port", str(collectorport), "--metrics-port", str(metricsport),
                     "--sink", f"127.0.0.1:{sinkport}", "--admission", admission, "--policy", policy,
                     "--buffer-bytes", str(args.buffer_bytes), "--max-batch-bytes", str(max(args.bulk_bytes, args.critical_bytes)),
                     "--timeout-ms", str(args.timeout_ms)]
-    producercmd = [binary, "producer", "--target", f"127.0.0.1:{collectorport}", "--admission", admission,
+    producercmd = [roles["producer"]["path"], "producer", "--target", f"127.0.0.1:{collectorport}", "--admission", admission,
                    "--duration-ms", str(args.duration_ms), "--rate", str(args.rate), "--producers", str(args.producers),
                    "--bulk-bytes", str(args.bulk_bytes), "--critical-bytes", str(args.critical_bytes),
                    "--critical-fraction", str(args.critical_fraction), "--queue-items", str(args.queue_items),
@@ -147,7 +179,13 @@ def run(args, scenario, admission, policy, seed, repeat, destination):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--binary", default=str(ROOT / "build/prento"))
+    cpp_group = parser.add_mutually_exclusive_group()
+    cpp_group.add_argument("--binary", help="Legacy alias for --cpp-binary")
+    cpp_group.add_argument("--cpp-binary")
+    parser.add_argument("--go-binary", default=str(ROOT / "build/prento-go"))
+    parser.add_argument("--impl", choices=("cpp", "go", "cpp-go", "go-cpp"), default="cpp",
+                        help="Mixed labels name producer then collector; mixed runs use the C++ sink")
+    parser.add_argument("--skip-report", action="store_true", help="Keep raw run data without the single-binary report")
     parser.add_argument("--output", default="results/latest")
     parser.add_argument("--duration-ms", type=int, default=3000)
     parser.add_argument("--rate", type=float, default=100)
@@ -174,14 +212,23 @@ def main():
     scenarios = args.scenarios.split(",")
     if not scenarios or any(s not in ("steady", "burst", "slow", "outage") for s in scenarios):
         parser.error("unknown scenario")
+    if args.impl in ("cpp-go", "go-cpp") and not args.skip_report:
+        parser.error("mixed implementations require --skip-report; the existing report assumes one binary")
+    cpp_binary = args.cpp_binary or args.binary or str(ROOT / "build/prento")
+    try:
+        args.role_binaries = role_binaries(args.impl, cpp_binary, args.go_binary)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     destination = Path(args.output).resolve()
     if destination.exists() and any(destination.iterdir()):
         raise SystemExit("output directory is nonempty; select a new path to preserve evidence")
     destination.mkdir(parents=True, exist_ok=True)
     environment = {"platform": platform.platform(), "cpu_count": os.cpu_count(),
                    "python": sys.version, "argv": sys.argv, "cpu_model": "unknown",
-                   "binary_sha256": hashlib.sha256(Path(args.binary).read_bytes()).hexdigest()}
-    args.binary_sha256=environment['binary_sha256']
+                   "impl": args.impl, "role_binaries": args.role_binaries}
+    if args.impl in ("cpp", "go"):
+        environment["binary_sha256"] = args.role_binaries["producer"]["sha256"]
+        args.binary_sha256 = environment["binary_sha256"]
     for key, path in (("cgroup_cpu_max", "/sys/fs/cgroup/cpu.max"),
                       ("cgroup_memory_max", "/sys/fs/cgroup/memory.max")):
         try:
@@ -196,8 +243,9 @@ def main():
     jobs = work_items(scenarios,seeds,args.repeats,args.seed)
     for scenario, admission, policy, seed, repeat in jobs:
         run(args, scenario, admission, policy, seed, repeat, destination)
-    render(destination)
-    print("report:", destination / "REPORT.md")
+    if not args.skip_report:
+        render(destination)
+        print("report:", destination / "REPORT.md")
 
 if __name__ == "__main__":
     main()

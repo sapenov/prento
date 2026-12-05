@@ -1,6 +1,6 @@
 # Go port design
 
-This is a proposed design, not an implementation or a claim of parity. The C++ source and the specifications in [PROTOCOL.md](PROTOCOL.md) and [BEHAVIOR.md](BEHAVIOR.md) govern behavior. Each item remains **todo** in [PARITY.md](PARITY.md) until implementation and verification. Preserve C++ algorithms and timing; document any change to C++ build, test or output plumbing in [DECISIONS-go.md](DECISIONS-go.md).
+This design describes the port and its intended boundaries; consult status for implemented and verified scope. The C++ source and the specifications in [PROTOCOL.md](PROTOCOL.md) and [BEHAVIOR.md](BEHAVIOR.md) govern behavior. The individual statuses and remaining gaps are tracked in [PARITY.md](PARITY.md). Preserve C++ algorithms and timing; document any change to C++ build, test or output plumbing in [DECISIONS-go.md](DECISIONS-go.md).
 
 ## Components and ownership
 

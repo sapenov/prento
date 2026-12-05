@@ -72,3 +72,15 @@ go-bench:
 
 go-leak:
 	cd go && $(GO) test -race ./internal/collector ./internal/producer ./internal/sink -run "^Test(GoroutineLeakProfileDetectsStrandedWorker|CollectorOwnedGoroutinesExit|ProducerOwnedGoroutinesExit|SinkOwnedGoroutinesExit)$$" -count=1
+
+# Mixed-language correctness runs; select a new output path for each run.
+INTEROP_STAMP ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+INTEROP_OUTPUT ?= results/local-interop-$(INTEROP_STAMP)
+INTEROP_REPORT ?= $(INTEROP_OUTPUT)/PARITY-RESULTS.md
+.PHONY: interop interop-test
+interop-test: go-mt-interop
+	PRENTO_CPP_MT_FIXTURE=$(CURDIR)/build/mt-fixture python3 -m unittest discover -s scripts -p test_interop.py -v
+interop: go-build interop-test
+	cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+	cmake --build build-cmake
+	python3 scripts/interop.py --cpp-binary $(CURDIR)/build-cmake/prento --go-binary $(CURDIR)/build/prento-go --output $(INTEROP_OUTPUT) --report $(INTEROP_REPORT) --duration-ms 5000

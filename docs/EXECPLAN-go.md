@@ -38,6 +38,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 - 2026-12-04: Go process tests, race checks, a 30-second fuzz run, five tagged mutations, leak-profile controls, and microbenchmarks passed. Captured separate CPU/heap profiles. The subsequent core-test audit added reservation, quota, session-reuse and controlled-time coverage; a fresh full Go race suite and vet passed. Service interop and comparison remain pending.
 
+- 2026-12-04: Full interop matrix completed and was independently revalidated with the C++-verified seeded oracle: 64 trials, 35,216 completions, zero drops/unknowns. Raw evidence and role hashes are retained under `compare/data/interop-g6`; this is not the alternating comparison.
+
 ## Surprises and open work
 
 - The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.

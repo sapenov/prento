@@ -23,13 +23,13 @@ Each row records scoped verification; untested aspects remain pending. See [PROT
 
 | C++ behavior | Source | Proposed Go counterpart |
 |---|---|---|
-| Network header framing, message types, byte order, FNV-1a checksum, bounded timed I/O and connection lifecycle | [net.hpp:35](../include/prento/net.hpp#L35) | `internal/wire`: framing and checksum verified with C++ fixture; TCP lifecycle todo |
-| Bounded byte reservations, peak tracking and underflow rejection | [core.hpp:12](../include/prento/core.hpp#L12) | collector gate: focused tests pass; full interop todo |
+| Network header framing, message types, byte order, FNV-1a checksum, bounded timed I/O and connection lifecycle | [net.hpp:35](../include/prento/net.hpp#L35) | `internal/wire`: framing and checksum verified with C++ fixture; TCP lifecycle exercised in full interop matrix |
+| Bounded byte reservations, peak tracking and underflow rejection | [core.hpp:12](../include/prento/core.hpp#L12) | collector gate: focused tests pass; recorded matrix interop verified |
 | FIFO chooses oldest fitting item; priority and bulk quota are independent at admission and service | [core.hpp:38](../include/prento/core.hpp#L38), [collector.cpp:18](../src/collector.cpp#L18) | collector selector and gate: unit and TCP order tests pass |
-| Announcement validation, per-connection sessions, credit after reservation, checksum verification, serial sink service, ACK/rejection, reservation release on failure | [collector.cpp:101](../src/collector.cpp#L101) | collector session: focused TCP checks pass; full interop todo |
+| Announcement validation, per-connection sessions, credit after reservation, checksum verification, serial sink service, ACK/rejection, reservation release on failure | [collector.cpp:101](../src/collector.cpp#L101) | collector session: focused TCP checks pass; recorded matrix interop verified |
 | Bounded per-producer queues, deterministic seeded class and schedule generation, round-robin routing, burst interval, terminal outcomes and drain | [producer.cpp:23](../src/producer.cpp#L23), [producer.cpp:83](../src/producer.cpp#L83) | producer scheduler and workers: focused tests and workload trace match pass; complete parity todo |
-| Persistent connections; reconstruct payload from ID; reset connection on error; account delivery unknown, not known loss | [producer.cpp:54](../src/producer.cpp#L54) | producer transport: push/credit and failure tests pass; cross-service interop todo |
-| Sink serializes batch service, waits out any outage and then evaluates slowdown, and validates payload before ACK | [sink.cpp:10](../src/sink.cpp#L10) | Go sink: focused TCP and controlled-time tests pass; full interop todo |
+| Persistent connections; reconstruct payload from ID; reset connection on error; account delivery unknown, not known loss | [producer.cpp:54](../src/producer.cpp#L54) | producer transport: push/credit and failure tests pass; recorded matrix interop verified |
+| Sink serializes batch service, waits out any outage and then evaluates slowdown, and validates payload before ACK | [sink.cpp:10](../src/sink.cpp#L10) | Go sink: focused TCP and controlled-time tests pass; recorded matrix interop verified |
 | Signal stop, interrupt waits and close sessions; reclaim completed worker threads | [main.cpp:44](../src/main.cpp#L44), [threads.hpp:1](../include/prento/threads.hpp#L1), [timing.hpp:1](../include/prento/timing.hpp#L1) | owned goroutines, cancellation and close |
 | `/metrics`, `/readyz`, `/livez` and unknown path 404 | [collector.cpp:79](../src/collector.cpp#L79) | collector HTTP monitor: focused tests pass |
 | Real C++ PRNG is `std::mt19937_64` modulo 1,000,000; matching seed alone with a different Go PRNG does not reproduce the class sequence | [producer.cpp:84](../src/producer.cpp#L84) | compatible MT19937-64: five seeds match C++ fixture and tested workload traces |
@@ -64,7 +64,7 @@ Tests below identify scoped Go or shared-harness evidence; untested cross-langua
 | manifest detects changed files; rejects escape/symlinks; strict verifier rejects unlisted files; reserved metadata names rejected | [test_bundle.py:19](../tests/test_bundle.py#L19) | shared bundle tests: verified |
 | mutations: disabled admission priority, disabled service priority, premature grant, each caught for the intended reason | [mutation_checks.py:23](../scripts/mutation_checks.py#L23) | five tagged Go mutants rejected by intended assertions: verified |
 | race, decoder fuzz, goroutine leaks, bulk-opportunity and early-release mutations, benchmarks | User's Go requirements | race, 30-second fuzz, leak-profile checks, extra mutations and microbenchmarks: verified within scope |
-| C++↔Go golden frames, interop both directions/all modes and workload/outcome parity | User's Go requirements | wire and workload fixtures verified; full service interop todo |
+| C++↔Go golden frames, interop both directions/all modes and workload/outcome parity | User's Go requirements | wire and workload fixtures and 64-trial service interop verified for the recorded seed and scenarios |
 
 Status is intentionally conservative: listing a proposed package or test is not a claim that it exists or passes.
 
@@ -101,3 +101,5 @@ The network, scheduling and service tests below passed against the Go binary via
 | `test_scheduling.py::test_credit_is_withheld_while_full_then_resumes_after_completion` | [tests/test_scheduling.py:177](../tests/test_scheduling.py#L177) | verified: Go process |
 | `test_service_priority.py::test_ready_critical_overtakes_ready_bulk` | [tests/test_service_priority.py:89](../tests/test_service_priority.py#L89) | verified: Go process |
 | `test_service_priority.py::test_ready_fifo_preserves_order` | [tests/test_service_priority.py:94](../tests/test_service_priority.py#L94) | verified: Go process |
+
+The recorded G6 matrix and its limits are in [PARITY-RESULTS.md](../compare/PARITY-RESULTS.md). Results cover one seed and repeat and do not establish behavior for every workload.
