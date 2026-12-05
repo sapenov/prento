@@ -1,0 +1,37 @@
+# Go port execution plan
+
+This is a living plan. The current C++ source is the reference; changing its algorithms or timing is out of scope. Record decisions and alternatives in [DECISIONS-go.md](DECISIONS-go.md), evidence and pending commands in [STATUS-go.md](STATUS-go.md), and update both at each milestone. No results below are implied by the plan itself.
+
+## Milestones and gates
+
+| Milestone | Deliverable | Validation / exit criterion |
+|---|---|---|
+| G0 Read and plan | Inventory, this plan, status, decisions and AGENTS guidance. Read source, tests, docs, scripts, containers, CI and results tooling. | Existing C++ release build and `make test` pass; record environment and output. |
+| G1 Specs | Source-referenced protocol, behavior and comprehensive parity checklist, before writing Go. | Audit every C++ test, configuration option, metric and behavior against the checklist. |
+| G2 Wire | Standard-library Go framing, checksum, decoder fuzz target and shared C++/Go golden fixtures. | Cross-decode fixtures in both directions; `make go-build go-test go-fuzz-smoke`. |
+| G3 Collector | Budget, admission and ready scheduling, credits and sink implementation; document Go design. | Unit and controlled-time tests exercise policy, fairness, reservation and shutdown. |
+| G4 Producer | Deterministic schedule and class mix, bounded queues, both transport modes and metrics. | Unit tests and a local end-to-end trial pass; compare generated sets with C++. |
+| G5 Test parity | Port C++ tests and add Go race, leak, fuzz and five meaningful mutation checks; add benchmarks. | `make go-test go-race go-fuzz-smoke go-mutation go-bench` and C++ `make test`. |
+| G6 Interop | Bidirectional cross-language runs in all modes and outcome parity report. | `make interop`; all messages complete with verified checksums, or report failures without claiming success. |
+| G7 Comparison | Extend existing runner and report from fresh, alternating, equally constrained trials. Include tail extension, resources, uncertainty, and replication verdicts. | `make compare-quick compare-full report`; inspect data, charts, sample sizes and conclusions. |
+| G8 CI, docs and push | Pin Go workflow actions to SHAs, document commands and results, run all gates. | `make go-build go-test go-race go-fuzz-smoke go-mutation interop compare-quick report` and existing C++ build/tests pass locally. Then push `feat/go-port` and open a draft PR; never merge or force-push. |
+
+The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implementation, plus one-seed/one-repeat cross-language runs per scenario, mode and direction, and burst/slow tail variants with at least 1,000 critical messages each. Trials must alternate implementations, use the same limits and warm-up, and preserve raw evidence. Do not report P99 for fewer than 1,000 samples.
+
+## Initial inventory
+
+- `include/prento/core.hpp` contains the byte budget, fit-aware selector and FNV-1a; `net.hpp` defines TCP framing, deadlines and connections; `app.hpp`, `threads.hpp` and `timing.hpp` provide common lifecycle, thread and time utilities. `src/main.cpp`, `producer.cpp`, `collector.cpp` and `sink.cpp` implement a single three-command binary.
+- `tests/core_test.cpp` exercises budget, selector, checksum, thread reclamation and timed pause. Python suites cover real TCP, admission and service order, reporting, benchmark orchestration, diagnostics and bundle integrity. `scripts/mutation_checks.py` tests disabled admission priority, disabled service priority and a premature credit grant.
+- `scripts/bench.py` defines `steady`, `burst`, `slow` and `outage` and orchestrates trials; `scripts/report.py` analyzes outputs; bundle and verification scripts handle evidence packaging. `Dockerfile`, `compose.yaml`, `deploy/`, `CMakeLists.txt`, `Makefile` and `.github/workflows/` specify build and operational paths. `results/` and `qa/` contain historical evidence, not fresh comparison results.
+- Producer outcomes currently contain `intended_ns`, `send_ns` and `end_ns`, not all of the requested stage timestamps. A comparison must add truthful instrumentation or clearly mark unavailable fields; it cannot infer them from aggregate latency.
+
+## Progress log
+
+- 2026-12-04: Work started in a fresh workspace clone to avoid modifying another checkout. The C++ QA Docker build passed its CMake core test (1/1), and `make test` in that image passed 18 core checks and 27 Python tests. The Go Docker image reports Go 1.27.4. The port, parity checks and comparisons remain pending; see status for commands.
+
+## Surprises and open work
+
+- The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.
+- C++ uses seeded `std::mt19937_64` and a modulo threshold for class selection. Go `math/rand/v2` does not generate the same stream from the same seed: implement or otherwise verify the actual C++ sequence before claiming identical message sets.
+- C++ provides fewer timestamp stages than the requested comparison schema; instrumentation must retain the distinction between actual observations and missing values.
+- A Go image being available does not establish that local race, fuzz, leak profiling, interop, or full Docker comparison gates have passed.

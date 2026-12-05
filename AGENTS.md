@@ -11,3 +11,9 @@
 - Raw benchmark runs, configuration and environment must accompany results. Never replace measurements with estimated improvements. Do not overwrite nonempty run directories.
 - Before packaging claims, run the relevant Docker target and demo. Kubernetes manifests alone do not establish multi-node scalability.
 - Record engineering decisions and verification in docs/ENGINEERING.md. Do not invent execution results or human review decisions.
+
+## Go port
+
+- Treat C++ behavior as authoritative. Finish and audit `docs/PROTOCOL.md`, `docs/BEHAVIOR.md` and `docs/PARITY.md` before writing Go; keep C++ algorithms and timing unchanged.
+- Maintain `docs/EXECPLAN-go.md`, `docs/STATUS-go.md` and `docs/DECISIONS-go.md` at each milestone. Record observations and unavailable checks honestly, including provenance for comparison results.
+- Preserve deterministic message sets, wire interoperability and explicit unknown outcomes; identical seeds alone do not make different random generators equivalent. Run the requested local gates before any push.

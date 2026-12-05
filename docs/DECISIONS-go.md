@@ -1,0 +1,27 @@
+# Go port decisions
+
+Record each substantive decision, alternatives and rationale as the work proceeds. These are initial decisions; no port or measured comparison is implied.
+
+## D1 — Preserve the existing workspace and C++ behavior
+
+**Decision:** Work in an independent Prento clone within the writable workspace. Treat the C++ implementation as the source of truth; permit only documented build/test plumbing, fixtures or measurement adapters that do not alter algorithms or timing.
+
+**Alternatives:** Modify the unrelated current checkout, or edit an existing clone outside the writable root. Both risk unrelated work or exceed the permitted write scope. An independent clone preserves both projects and supports review of the port.
+
+## D2 — Reproduce the actual seeded generator
+
+**Decision:** Exact message-set parity requires validating against C++ `std::mt19937_64` output and its `% 1000000` threshold. Select an implementation of that sequence in Go only after a source-derived test vector and parity spec exist.
+
+**Alternatives:** Use `math/rand/v2` seeded identically, which is deterministic but does not reproduce the C++ random stream; compare only aggregate class proportions, which cannot establish per-ID parity. Do not silently relabel a different stream as parity.
+
+## D3 — Report observed timing stages only
+
+**Decision:** The existing outcome CSV exposes intended schedule, send and end timestamps, not every requested stage. Add explicitly documented instrumentation or report a stage unavailable. Maintain original semantics and account for measurement overhead.
+
+**Alternatives:** Derive creation, enqueue, receive or completion timestamps from the existing three values or assign zeros as real observations. These would invent data or conflate different events. Any C++ output adapter or instrumentation must be documented and evaluated for fairness.
+
+## D4 — Respect milestone and publication gates
+
+**Decision:** Draft and audit source-referenced specs before Go implementation; preserve evidence and run required local gates before any push. Default to the requested `feat/go-port` draft PR only when gates pass.
+
+**Alternatives:** Push an incomplete port or use historical published results as a fresh comparison. Neither would satisfy the requested validation. An unavailable tool or failed gate is recorded with exact commands and is not represented as passing.

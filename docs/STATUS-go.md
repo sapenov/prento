@@ -1,0 +1,35 @@
+# Go port status
+
+Updated 2026-12-04. This file records observed results, not intended outcomes. See [EXECPLAN-go.md](EXECPLAN-go.md) for the plan and [DECISIONS-go.md](DECISIONS-go.md) for choices.
+
+## Current state
+
+| Area | Status | Verification / next step |
+|---|---|---|
+| G0 baseline | Passed | `docker build --target qa -t prento-go-baseline:qa .` passed its CMake core test (1/1); `docker run --rm prento-go-baseline:qa make test` passed 18 core checks and 27 Python tests in 10.655 seconds. |
+| G0 inventory and plan | Draft | Audit entire repository and update the inventory before closing the milestone. |
+| G1 specs | In progress | Complete source-referenced protocol, behavior and parity checklist. Audit all C++ options, metrics and tests before any Go code. |
+| G2–G8 | Not started | Wire, collector, producer, tests, interoperability, comparisons, CI, reports and publication remain unverified. |
+| Toolchain | Partially prepared | `golang:1.27-bookworm` reports Go 1.27.4; no Go build or checks claimed yet. |
+
+The original recorded benchmark results are historical references only. No fresh C++ or Go comparison, effect size, confidence interval, replication verdict, or P99 result has been established in this work.
+
+## Commands to complete the gates
+
+Run from the repository root in a suitable Linux environment. The Go and comparison targets below are planned and do not yet exist.
+
+```sh
+# Existing C++ baseline (passed in this environment)
+docker build --target qa -t prento-go-baseline:qa .
+docker run --rm prento-go-baseline:qa make test
+
+# Go local gates, once implemented
+make go-build go-test go-race go-fuzz-smoke go-mutation interop compare-quick report
+
+# Full comparison, once implemented
+make compare-full
+```
+
+For environments without a native Linux toolchain, the repository's QA container provides the build tools. Record actual output and exit codes after each subsequent execution. The requested Docker and cross-language gates must be run before any push; if unavailable, record the exact blocked commands and stop short of publication.
+
+Known fidelity risks to resolve: the class schedule uses C++ `std::mt19937_64` rather than Go's standard PRNG stream; the current C++ outcome schema does not observe all requested timestamps. Missing measurements must not be fabricated.
