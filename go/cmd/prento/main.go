@@ -11,6 +11,7 @@ import (
 
 	"github.com/sapenov/prento/go/internal/collector"
 	"github.com/sapenov/prento/go/internal/config"
+	"github.com/sapenov/prento/go/internal/producer"
 	"github.com/sapenov/prento/go/internal/sink"
 )
 
@@ -62,6 +63,19 @@ func sinkConfig(a config.Args) (sink.Config, error) {
 	return c, o.err
 }
 
+func producerConfig(a config.Args) (producer.Config, error) {
+	o := options{args: a}
+	c := producer.Config{
+		Target: a.String("target", "127.0.0.1:9000"), Admission: a.String("admission", "push"), Output: a.String("output", "outcomes.csv"),
+		DurationMS: int(o.number("duration-ms", 3000, 3600000)), Producers: int(o.number("producers", 16, 256)),
+		QueueItems: int(o.number("queue-items", 128, 100000)), TimeoutMS: int(o.number("timeout-ms", 5000, 60000)),
+		CriticalBytes: int(o.number("critical-bytes", 256, 16777216)), BulkBytes: int(o.number("bulk-bytes", 32768, 16777216)),
+		StartDelayMS: int(o.number("start-delay-ms", 100, 60000)), Rate: o.real("rate", 200),
+		CriticalFraction: o.real("critical-fraction", .05), BurstFactor: o.real("burst-factor", 1), Seed: o.number("seed", 42, ^uint64(0)),
+	}
+	return c, o.err
+}
+
 func run(ctx context.Context, argv []string) error {
 	if len(argv) > 0 && argv[0] == "--help" {
 		fmt.Println("prento collector|producer|sink [--option value ...]")
@@ -85,7 +99,11 @@ func run(ctx context.Context, argv []string) error {
 		}
 		return sink.Run(ctx, cfg)
 	case "producer":
-		return fmt.Errorf("producer is not implemented yet")
+		cfg, err := producerConfig(a)
+		if err != nil {
+			return err
+		}
+		return producer.Run(ctx, cfg, os.Stdout)
 	default:
 		return fmt.Errorf("unknown command")
 	}

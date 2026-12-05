@@ -1,6 +1,10 @@
 package config
 
-import "testing"
+import (
+	"math"
+	"strings"
+	"testing"
+)
 
 func TestParseCommandOptions(t *testing.T) {
 	a, err := Parse([]string{"collector", "--port", "9000", "--policy", "priority"})
@@ -13,6 +17,17 @@ func TestParseCommandOptions(t *testing.T) {
 	}
 	if a.String("bind", "127.0.0.1") != "127.0.0.1" {
 		t.Fatal("fallback lost")
+	}
+}
+
+func TestLongSubnormalLiteralIsBounded(t *testing.T) {
+	value := "0x1." + strings.Repeat("0", 4096) + "p-1074"
+	a, err := Parse([]string{"sink", "--slow-ms", value})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := a.Float("slow-ms", 0); err == nil {
+		t.Fatal("unbounded subnormal literal accepted")
 	}
 }
 
@@ -71,5 +86,37 @@ func TestCppNumericLeadingSpaceAndPlus(t *testing.T) {
 	f, err := a.Float("bytes-per-sec", 0)
 	if err != nil || f != 1.5 {
 		t.Fatalf("rate: %g, %v", f, err)
+	}
+}
+
+func TestCppFloatUnderflow(t *testing.T) {
+	for _, tc := range []struct {
+		input   string
+		want    float64
+		invalid bool
+	}{
+		{"1e-320", 0, true}, {"-1e-320", 0, true}, {"1e-400", 0, true},
+		{"0x1.8p-1074", 0, true}, {"-0x1p-1075", 0, true},
+		{"0e-400", 0, false}, {"0e-999999999", 0, false},
+		{"-0e-400", math.Copysign(0, -1), false},
+		{"0x1p-1074", math.SmallestNonzeroFloat64, false},
+		{"0x2p-1074", 2 * math.SmallestNonzeroFloat64, false},
+		{"0x0.fffffffffffffp-1022", math.Float64frombits(0x000fffffffffffff), false},
+		{"0x1p-1022", math.Float64frombits(0x0010000000000000), false},
+	} {
+		t.Run(tc.input, func(t *testing.T) {
+			a, err := Parse([]string{"sink", "--slow-ms", tc.input})
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := a.Float("slow-ms", 0)
+			if tc.invalid {
+				if err == nil {
+					t.Fatalf("accepted underflow %q as %g", tc.input, got)
+				}
+			} else if err != nil || math.Float64bits(got) != math.Float64bits(tc.want) {
+				t.Fatalf("got %g, %v; want %g", got, err, tc.want)
+			}
+		})
 	}
 }

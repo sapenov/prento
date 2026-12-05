@@ -37,3 +37,15 @@ Record each substantive decision, alternatives and rationale as the work proceed
 **Decision:** Collector and sink own cancellable contexts for listener, session and backend shutdown, including unexpected listener errors; controlled TCP regressions cover these paths. Go sink service waits use a single interruptible timer. The collector monitor uses Go HTTP serving while preserving exposed paths and metric names.
 
 **Alternatives:** Poll for stop at C++’s at-most-1 ms interval or use detached sessions. The Go timer is simple and promptly cancellable, but its wakeup and CPU behavior differ from the C++ polling loop. Record this difference and its measurement implications when comparing resources; it is not proof of performance parity. No C++ algorithms or timing were changed.
+
+## D7 — Match the C++ workload and keep clock epochs separate
+
+**Decision:** Implement the C++ MT19937-64 stream in Go and verify 625 values for each of five seeds against `std::mt19937_64`, then compare actual producer ID/class/size/worker/relative-schedule traces and validated TCP bodies. The Go producer anchors its timestamp numbers to wall time and advances them with monotonic elapsed time; its durations are computed within its own process.
+
+**Alternatives:** Seed Go’s different generator or compare absolute timestamps from Go and C++ processes. The former changes message classes; the latter compares clock epochs that are not guaranteed to agree. Use normalized schedule offsets and producer-local durations instead. The Go producer allows already-started I/O to finish or reach its deadline on shutdown, as C++ does.
+
+## D8 — Bound exceptional float parsing work
+
+**Decision:** Reject inexact subnormal and nonzero underflow-to-zero inputs as observed with Linux C++ `std::stod`, while accepting tested exact subnormals and zero. Cap exact rational checks at 4096 characters.
+
+**Alternatives:** Accept Go’s default underflow behavior, allow unbounded exact arithmetic, or depend on C library parsing. The first silently accepts configurations rejected by C++; the second permits excessive allocation, and the third complicates static, standard-library-only builds. This is not complete numeric parity: exact subnormal literals longer than 4096 characters and some glibc normal/subnormal rounding-boundary cases differ. Keep these limitations explicit.

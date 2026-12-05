@@ -34,6 +34,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 - 2026-12-04: Added collector gate, TCP service, sink, and command/config parsing for those services. Go build, unit, race, wire interop and vet checks passed; C++ `make test` again passed 18 core checks and 27 Python tests. Producer, whole-system interop and comparative results remain pending.
 
+- 2026-12-04: Added Go producer and C++-compatible MT19937-64. C++/Go streams and actual producer workloads match for the tested seeds and scenarios. A retained short Go-only smoke completed 6/6 in each mode; build, current tests, race, wire and PRNG fixtures, workload parity, C++ tests and vet passed. Full cross-language service interop and comparison remain pending.
+
 ## Surprises and open work
 
 - The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.

@@ -39,7 +39,7 @@ clean:
 
 # Go wire-layer targets; further port and comparison targets arrive by milestone.
 GO ?= go
-.PHONY: go-build go-test go-race go-fuzz-smoke go-wire-interop
+.PHONY: go-build go-test go-race go-fuzz-smoke go-wire-interop go-mt-interop go-workload-parity
 go-build: | build
 	cd go && $(GO) build -o ../build/prento-go ./cmd/prento
 go-test:
@@ -51,3 +51,10 @@ go-fuzz-smoke:
 go-wire-interop: | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/fixtures/wire_fixture.cpp -o build/wire-fixture
 	cd go && PRENTO_CPP_WIRE_FIXTURE=$(CURDIR)/build/wire-fixture $(GO) test ./internal/wire -run TestCPPInterop -count=1
+
+go-mt-interop: | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) tests/fixtures/mt_fixture.cpp -o build/mt-fixture
+	cd go && PRENTO_CPP_MT_FIXTURE=$(CURDIR)/build/mt-fixture $(GO) test ./internal/scenario -run ^TestCPPSequenceAcrossTwists$$ -count=1
+
+go-workload-parity: build/prento go-build
+	PRENTO_CPP_BINARY=$(CURDIR)/build/prento PRENTO_GO_BINARY=$(CURDIR)/build/prento-go python3 tests/test_go_workload_parity.py

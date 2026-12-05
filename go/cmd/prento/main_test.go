@@ -23,6 +23,14 @@ func TestSinkDefaults(t *testing.T) {
 	}
 }
 
+func TestProducerDefaults(t *testing.T) {
+	a, _ := config.Parse([]string{"producer"})
+	c, err := producerConfig(a)
+	if err != nil || c.Target != "127.0.0.1:9000" || c.Admission != "push" || c.DurationMS != 3000 || c.Rate != 200 || c.Producers != 16 || c.CriticalFraction != .05 || c.CriticalBytes != 256 || c.BulkBytes != 32768 || c.QueueItems != 128 || c.TimeoutMS != 5000 || c.Seed != 42 || c.Output != "outcomes.csv" || c.BurstFactor != 1 || c.StartDelayMS != 100 {
+		t.Fatalf("producer defaults: %+v, %v", c, err)
+	}
+}
+
 func TestConfigurationRejectsOverflowAndBadValues(t *testing.T) {
 	for _, args := range [][]string{{"collector", "--port", "18446744073709551615"}, {"collector", "--timeout-ms", "bogus"}, {"sink", "--bytes-per-sec", "NaN"}} {
 		a, err := config.Parse(args)

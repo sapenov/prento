@@ -4,6 +4,7 @@ package config
 import (
 	"fmt"
 	"math"
+	"math/big"
 	"strconv"
 	"strings"
 )
@@ -104,6 +105,36 @@ func (a Args) Float(key string, fallback float64) (float64, error) {
 	}
 	if math.IsInf(result, 0) || math.IsNaN(result) {
 		return 0, fmt.Errorf("invalid --%s", key)
+	}
+	// On the Linux C++ reference, std::stod raises out_of_range for
+	// inexact subnormal conversions and nonzero values rounded to zero,
+	// while exact subnormals and signed zero remain valid. Avoid building
+	// a huge rational for a zero result with an arbitrarily large exponent.
+	if result == 0 {
+		mantissa := strings.TrimLeft(value, "+-")
+		exponents := "eE"
+		if strings.HasPrefix(mantissa, "0x") || strings.HasPrefix(mantissa, "0X") {
+			mantissa = mantissa[2:]
+			exponents = "pP"
+		}
+		if i := strings.IndexAny(mantissa, exponents); i >= 0 {
+			mantissa = mantissa[:i]
+		}
+		if strings.Trim(mantissa, "0.") != "" {
+			return 0, fmt.Errorf("invalid --%s: floating-point underflow", key)
+		}
+	} else if math.Abs(result) < math.Float64frombits(0x0010000000000000) {
+		// Bound arbitrary-precision work on untrusted command-line input.
+		// Exceptionally long exact subnormal literals are rejected as a
+		// deliberate limit rather than risking unbounded integer allocation.
+		const maxSubnormalLiteral = 4096
+		if len(value) > maxSubnormalLiteral {
+			return 0, fmt.Errorf("invalid --%s: subnormal literal too long", key)
+		}
+		exact, ok := new(big.Rat).SetString(value)
+		if !ok || exact.Cmp(new(big.Rat).SetFloat64(result)) != 0 {
+			return 0, fmt.Errorf("invalid --%s: floating-point underflow", key)
+		}
 	}
 	return result, nil
 }

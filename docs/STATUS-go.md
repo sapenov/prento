@@ -11,10 +11,13 @@ Updated 2026-12-04. This file records observed results, not intended outcomes. S
 | G1 specs | Drafted and audited | Source-referenced protocol and behavior written; parity checklist contains all 27 named Python tests and all 29 distinct CLI options (checked against source); the 18 core assertions are inventoried by behavior. Go counterparts remain todo. |
 | G2 wire | Verified within scope | `make go-build go-test go-wire-interop` passes in Go 1.27.4 Docker; the fixture exercises C++ encode and decode against Go. The wire package race and decoder fuzz smoke checks also pass; full-port gates remain pending. |
 | G3 collector and sink | Implemented; focused checks pass | `make go-build go-test go-wire-interop go-race` and `go vet ./...` passed in Go 1.27.4 Docker. Controlled-time and real-TCP tests cover gate policies, credits, backend recovery and service/shutdown paths. Full C++/Go service interop and all test parity remain pending. |
-| G4–G8 | Not started | The CLI producer is explicitly unimplemented. Producer, complete test parity, service interoperability, comparisons, CI, reports and publication remain pending. |
+| G4 producer | Implemented; focused checks pass | `make go-build go-test go-race go-wire-interop go-mt-interop go-workload-parity test` and `go vet ./...` passed in Go 1.27.4 Docker. The C++ suite had 27 passing tests plus the new cross-language test skipped in ordinary discovery; the cross-language target ran it separately and passed. Producer controlled-time coverage and full service interop remain pending. Extreme float parsing still has known C++ differences at the normal/subnormal rounding boundary and for exact subnormal literals over 4096 characters. |
+| G5–G8 | Pending | Complete test parity, mutations, service interoperability, comparisons, CI, reports and publication remain unverified. |
 | Toolchain | Partially prepared | `golang:1.27-bookworm` reports Go 1.27.4; no Go build or checks claimed yet. |
 
 The unchanged C++ QA image was rerun after G3: `docker run --rm prento-go-baseline:qa make test` passed 18 core checks and 27 Python tests in 10.781 seconds.
+
+A short steady smoke run (`--duration-ms 300 --rate 20 --seeds 42 --repeats 1`) completed 6/6 messages in each mode with no drops or unknown outcomes. Its raw output is retained locally under `results/local-go-g4/` (ignored by Git); it is not a performance comparison. Reproduce with the existing runner and a fresh output directory, e.g. `python3 scripts/bench.py --binary build/prento-go --output results/local-go-g4-retry --scenarios steady --seeds 42 --repeats 1 --duration-ms 300 --rate 20`.
 
 The original recorded benchmark results are historical references only. No fresh C++ or Go comparison, effect size, confidence interval, replication verdict, or P99 result has been established in this work.
 
