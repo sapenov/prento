@@ -124,7 +124,7 @@ def validate_commands(config, case):
         for key, value in expected[role].items():
             actual = flags[role][key]
             if key == 'output':
-                path_type = PureWindowsPath if '\\' in config['output'] else PurePosixPath
+                path_type = PureWindowsPath if ('\\' in config['output'] or PureWindowsPath(config['output']).drive) else PurePosixPath
                 root = path_type(config['output'])
                 matches = root.is_absolute() and path_type(actual) == root / case.name / 'outcomes.csv'
             elif key in numeric:

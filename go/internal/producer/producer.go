@@ -15,6 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/sapenov/prento/go/internal/events"
 	"github.com/sapenov/prento/go/internal/scenario"
 	"github.com/sapenov/prento/go/internal/wire"
 )
@@ -48,6 +49,7 @@ type queue struct {
 	items       []wire.Header
 	done        bool
 	bytes, peak uint64
+	events      *events.Recorder
 }
 
 func newQueue() *queue { q := &queue{}; q.changed = sync.NewCond(&q.mu); return q }
@@ -62,6 +64,7 @@ func (q *queue) push(h wire.Header, cap int) bool {
 	if q.bytes > q.peak {
 		q.peak = q.bytes
 	}
+	q.events.Mark(h.ID, "enqueued", "")
 	q.changed.Signal()
 	return true
 }
@@ -77,6 +80,7 @@ func (q *queue) pop() (wire.Header, bool) {
 	h := q.items[0]
 	q.items = q.items[1:]
 	q.bytes -= uint64(h.Bytes)
+	q.events.Mark(h.ID, "dequeued", "")
 	return h, true
 }
 func (q *queue) close() { q.mu.Lock(); q.done = true; q.changed.Broadcast(); q.mu.Unlock() }
@@ -87,10 +91,12 @@ type ledger struct {
 	err                        error
 	now                        func() uint64
 	completed, failed, dropped atomic.Uint64
+	events                     *events.Recorder
 }
 
 func (l *ledger) record(h wire.Header, worker int, sent uint64, status string) {
 	end := l.now()
+	l.events.Mark(h.ID, "terminal", status)
 	wait := float64(0)
 	if sent != 0 {
 		wait = float64(sent-h.IntendedNS) / 1e6
@@ -127,11 +133,13 @@ func Run(ctx context.Context, cfg Config, summary io.Writer) error {
 	origin := time.Now()
 	base := uint64(origin.UnixNano())
 	now := func() uint64 { return base + uint64(time.Since(origin).Nanoseconds()) }
-	l := &ledger{out: w, now: now}
+	recorder := events.From(ctx)
+	l := &ledger{out: w, now: now, events: recorder}
 	queues := make([]*queue, cfg.Producers)
 	var workers sync.WaitGroup
 	for i := range queues {
 		queues[i] = newQueue()
+		queues[i].events = recorder
 		workers.Add(1)
 		go func(id int) { defer workers.Done(); worker(ctx, cfg, queues[id], l, id) }(i)
 	}
@@ -174,6 +182,8 @@ generate:
 			size = cfg.CriticalBytes
 		}
 		h := wire.Header{Type: wire.Announce, Critical: critical, Credit: cfg.Admission == "credit", ID: generated, Bytes: uint32(size), IntendedNS: startNS + offset}
+		recorder.Scheduled(h.ID, intended)
+		recorder.Mark(h.ID, "created", "")
 		id := int((generated - 1) % uint64(cfg.Producers))
 		if !queues[id].push(h, cfg.QueueItems) {
 			l.dropped.Add(1)
@@ -249,6 +259,7 @@ func worker(ctx context.Context, cfg Config, q *queue, l *ledger, id int) {
 			}
 			if err == nil {
 				sent = l.now()
+				l.events.Mark(h.ID, "sent", "")
 				err = send(conn, h, body, timeout)
 			}
 		}

@@ -1,4 +1,9 @@
 #include "prento/app.hpp"
+#ifdef PRENTO_EVENT_TRACING
+#include "prento/events.hpp"
+#include <cstdlib>
+#include <memory>
+#endif
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -52,9 +57,24 @@ int main(int argc,char** argv) {
         }
         prento::Args args(argc,argv);
         std::string cmd=argv[1];
+#ifdef PRENTO_EVENT_TRACING
+        std::unique_ptr<prento::Events> events;
+        if(const char* dir=std::getenv("PRENTO_EVENTS_DIR");dir && *dir) {
+            events=std::make_unique<prento::Events>(dir,cmd);
+            args.set_events(events.get());
+        }
+        int result;
+        if(cmd=="collector") result=prento::collector(args);
+        else if(cmd=="producer") result=prento::producer(args);
+        else if(cmd=="sink") result=prento::sink(args);
+        else throw std::invalid_argument("unknown command");
+        if(events)events->finish();
+        return result;
+#else
         if(cmd=="collector") return prento::collector(args);
         if(cmd=="producer") return prento::producer(args);
         if(cmd=="sink") return prento::sink(args);
         throw std::invalid_argument("unknown command");
+#endif
     } catch(const std::exception& e) { std::cerr<<"error: "<<e.what()<<'\n'; return 1; }
 }

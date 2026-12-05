@@ -40,6 +40,8 @@ The full comparison is 4 scenarios × 4 modes × 3 seeds × 3 repeats per implem
 
 - 2026-12-04: Full interop matrix completed and was independently revalidated with the C++-verified seeded oracle: 64 trials, 35,216 completions, zero drops/unknowns. Raw evidence and role hashes are retained under `compare/data/interop-g6`; this is not the alternating comparison.
 
+- 2026-12-05: The fresh original-scenario comparison completed 288 trials and 158,472/158,472 messages without drops or unknowns; preliminary independent validation succeeded. All 16 longer tail runs reached at least 1,000 completed critical messages, but had 197,368 producer drops in aggregate, so completed-message tail statistics are conditional. A separate G7 interop matrix validated 64 trials and 35,216 completions without drops or unknowns. Trace-off/on diagnostics completed and exported 17,608 observed message rows to [the diagnostic CSV](../compare/data/diagnostic-g7-events.csv). The [integrated report](../compare/REPORT.md) was generated after validation of the baseline and separate diagnostic, saturation and engineering evidence. `make compare-quick report` exited zero on 32 functional-smoke trials (17,608/17,608 completed, no drops or unknowns). The subsequent C++ compile-time opt-in tracing change reproduced the recorded default baseline and event-enabled diagnostic executable SHA-256 values; both CTest builds and six event tests passed. Fresh post-change `make test`, 29 report tests and Go vet exited zero in Docker; remaining gates and publication are pending. See [STATUS-go.md](STATUS-go.md) for evidence and limitations.
+
 ## Surprises and open work
 
 - The current workspace initially contained a different project. The independent Prento clone has its own Git history and rules.

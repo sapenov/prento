@@ -1,0 +1,248 @@
+{
+  "rate": 100.0,
+  "sink_rate": 4194304.0,
+  "producers": 16,
+  "queue_items": 16,
+  "buffer_bytes": 262144,
+  "bulk_bytes": 32768,
+  "critical_bytes": 256,
+  "critical_fraction": 0.05,
+  "timeout_ms": 5000,
+  "drain_timeout": 30.0,
+  "duration_ms": 5000,
+  "impl": "go",
+  "role_binaries": {
+    "producer": {
+      "implementation": "go",
+      "path": "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+    },
+    "collector": {
+      "implementation": "go",
+      "path": "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+    },
+    "sink": {
+      "implementation": "go",
+      "path": "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a"
+    }
+  },
+  "binary_sha256": "8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+  "output": "/src/compare/data/diagnostic-g7/go/on",
+  "seeds": "42",
+  "seed": 42,
+  "repeats": 1,
+  "skip_report": true,
+  "exact_resources": true,
+  "go_metrics": true,
+  "events": true,
+  "usage_binary": "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+  "order_seed": 42,
+  "scenario": "slow",
+  "admission": "credit",
+  "policy": "priority",
+  "repeat": 1,
+  "measurements": {
+    "collector_cpu_seconds": 0.627265,
+    "collector_peak_rss_kib": 12464,
+    "producer_cpu_seconds": 0.650079,
+    "producer_peak_rss_kib": 12420,
+    "sink_cpu_seconds": 0.439838,
+    "sink_peak_rss_kib": 12304,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "resource_launcher": {
+      "path": "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    },
+    "resource_files": {
+      "collector": {
+        "path": "resources/collector.json",
+        "sha256": "34124486620bd3631824a79d17ac4e783d0882d1d489b63502daef8818922373"
+      },
+      "producer": {
+        "path": "resources/producer.json",
+        "sha256": "95aa316d277bdb14241f667d9628bfb860919030aa49a53928c9c0441fb2d1e0"
+      },
+      "sink": {
+        "path": "resources/sink.json",
+        "sha256": "45ba070c6cac52abc76ed1b4dc3bc40313c0d8ece7c0d518a471a26c692a3651"
+      }
+    },
+    "collector_final_counters": {
+      "prento_reserved_bytes": 0,
+      "prento_reserved_peak_bytes": 262144,
+      "prento_buffer_limit_bytes": 262144,
+      "prento_admitted_total": 500,
+      "prento_admitted_bytes_total": 15668736,
+      "prento_completed_total": 500,
+      "prento_failed_total": 0,
+      "prento_waiting_announcements": 0,
+      "prento_ready_batches": 0
+    },
+    "go_gc_files": {
+      "producer": "gc/producer-1771-gc.json",
+      "collector": "gc/collector-1761-gc.json",
+      "sink": "gc/sink-1753-gc.json"
+    },
+    "event_files": {
+      "producer": {
+        "path": "events/producer-1771-events.jsonl",
+        "sha256": "056ea6431a3b573ad59ff0463a55089c87809c36fbc92e5fdebad2728bb8d749"
+      },
+      "collector": {
+        "path": "events/collector-1761-events.jsonl",
+        "sha256": "5fdf565e2ff806f440d09b1b6f97b3a66e481cb512dd7ebc4db5b6f478048f2e"
+      },
+      "sink": {
+        "path": "events/sink-1753-events.jsonl",
+        "sha256": "eceb6c40f92d3dafadeaac6d0e822fee25e59091c2e569ad949e004f8c716317"
+      }
+    }
+  },
+  "producer_summary": {
+    "generated": 500,
+    "completed": 500,
+    "failed_unknown": 0,
+    "producer_drop": 0,
+    "sum_per_producer_peak_queued_bytes": 3998976
+  },
+  "elapsed_seconds": 7.728819505995489,
+  "commands": {
+    "sink": [
+      "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sink",
+      "--port",
+      "50119",
+      "--bytes-per-sec",
+      "4194304.0",
+      "--slow-start-ms",
+      "1500.0",
+      "--slow-ms",
+      "1500.0",
+      "--slow-factor",
+      "10"
+    ],
+    "collector": [
+      "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "collector",
+      "--port",
+      "56055",
+      "--metrics-port",
+      "53857",
+      "--sink",
+      "127.0.0.1:50119",
+      "--admission",
+      "credit",
+      "--policy",
+      "priority",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "producer",
+      "--target",
+      "127.0.0.1:56055",
+      "--admission",
+      "credit",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/diagnostic-g7/go/on/slow-seed-42-credit-priority-1/outcomes.csv"
+    ]
+  },
+  "launch_commands": {
+    "sink": [
+      "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/diagnostic-g7/go/on/slow-seed-42-credit-priority-1/resources/sink.json",
+      "--",
+      "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "sink",
+      "--port",
+      "50119",
+      "--bytes-per-sec",
+      "4194304.0",
+      "--slow-start-ms",
+      "1500.0",
+      "--slow-ms",
+      "1500.0",
+      "--slow-factor",
+      "10"
+    ],
+    "collector": [
+      "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/diagnostic-g7/go/on/slow-seed-42-credit-priority-1/resources/collector.json",
+      "--",
+      "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "collector",
+      "--port",
+      "56055",
+      "--metrics-port",
+      "53857",
+      "--sink",
+      "127.0.0.1:50119",
+      "--admission",
+      "credit",
+      "--policy",
+      "priority",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/diagnostic-g7/go/on/slow-seed-42-credit-priority-1/resources/producer.json",
+      "--",
+      "/src/compare/data/diagnostic-g7/bin/go-8a8ee7fd4cef771b702ea1ec172d82e5b36d0a8d4237408feb329f9acb50639a",
+      "producer",
+      "--target",
+      "127.0.0.1:56055",
+      "--admission",
+      "credit",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/diagnostic-g7/go/on/slow-seed-42-credit-priority-1/outcomes.csv"
+    ]
+  }
+}

@@ -12,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/sapenov/prento/go/internal/events"
 	"github.com/sapenov/prento/go/internal/wire"
 )
 
@@ -149,6 +150,7 @@ func handle(ctx context.Context, c net.Conn, cfg Config, start time.Time, servic
 		}
 		err = simulateService(ctx, cfg, start, h.Bytes)
 		if err == nil {
+			events.From(ctx).Mark(h.ID, "sink_completed", "")
 			h.Type = wire.Ack
 			_ = c.SetWriteDeadline(time.Now().Add(time.Second))
 			err = wire.WriteHeader(c, h)

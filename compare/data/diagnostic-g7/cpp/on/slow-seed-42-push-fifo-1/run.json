@@ -1,0 +1,244 @@
+{
+  "rate": 100.0,
+  "sink_rate": 4194304.0,
+  "producers": 16,
+  "queue_items": 16,
+  "buffer_bytes": 262144,
+  "bulk_bytes": 32768,
+  "critical_bytes": 256,
+  "critical_fraction": 0.05,
+  "timeout_ms": 5000,
+  "drain_timeout": 30.0,
+  "duration_ms": 5000,
+  "impl": "cpp",
+  "role_binaries": {
+    "producer": {
+      "implementation": "cpp",
+      "path": "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+    },
+    "collector": {
+      "implementation": "cpp",
+      "path": "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+    },
+    "sink": {
+      "implementation": "cpp",
+      "path": "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+    }
+  },
+  "binary_sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+  "output": "/src/compare/data/diagnostic-g7/cpp/on",
+  "seeds": "42",
+  "seed": 42,
+  "repeats": 1,
+  "skip_report": true,
+  "exact_resources": true,
+  "go_metrics": true,
+  "events": true,
+  "usage_binary": "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+  "order_seed": 42,
+  "scenario": "slow",
+  "admission": "push",
+  "policy": "fifo",
+  "repeat": 1,
+  "measurements": {
+    "collector_cpu_seconds": 1.054526,
+    "collector_peak_rss_kib": 4640,
+    "producer_cpu_seconds": 0.165945,
+    "producer_peak_rss_kib": 5068,
+    "sink_cpu_seconds": 0.223378,
+    "sink_peak_rss_kib": 4544,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "resource_launcher": {
+      "path": "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    },
+    "resource_files": {
+      "collector": {
+        "path": "resources/collector.json",
+        "sha256": "46c5e6c8ad3e6daf3e60f203c11a6ffff1e10d03442d9176f5f5fe561fc89208"
+      },
+      "producer": {
+        "path": "resources/producer.json",
+        "sha256": "ea2defa263365094364894db403fe4002cca68252096394aa6f29dc183705ac4"
+      },
+      "sink": {
+        "path": "resources/sink.json",
+        "sha256": "052dd9bbc63a11a02888c5c6996bf7520ef4af41d29c464de8ea7613b44ea636"
+      }
+    },
+    "collector_final_counters": {
+      "prento_reserved_bytes": 0,
+      "prento_reserved_peak_bytes": 262144,
+      "prento_buffer_limit_bytes": 262144,
+      "prento_admitted_total": 500,
+      "prento_admitted_bytes_total": 15668736,
+      "prento_completed_total": 500,
+      "prento_failed_total": 0,
+      "prento_waiting_announcements": 0,
+      "prento_ready_batches": 0
+    },
+    "go_gc_files": {},
+    "event_files": {
+      "producer": {
+        "path": "events/producer-1263-events.jsonl",
+        "sha256": "082497d75ba629d042fcacd782e9151ffcbf841e692c4f048be8c107ef4f4a94"
+      },
+      "collector": {
+        "path": "events/collector-1260-events.jsonl",
+        "sha256": "3a083a4505c818b8ffb0b1d877c5aa7c5ad650d79e9477dc755648280394625b"
+      },
+      "sink": {
+        "path": "events/sink-1257-events.jsonl",
+        "sha256": "219a7214c497e124e3bcd5f20bcc35106887db858406eaf05f2b43acca1b1eb0"
+      }
+    }
+  },
+  "producer_summary": {
+    "generated": 500,
+    "completed": 500,
+    "failed_unknown": 0,
+    "producer_drop": 0,
+    "sum_per_producer_peak_queued_bytes": 4031744
+  },
+  "elapsed_seconds": 6.415035799996986,
+  "commands": {
+    "sink": [
+      "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "sink",
+      "--port",
+      "44075",
+      "--bytes-per-sec",
+      "4194304.0",
+      "--slow-start-ms",
+      "1500.0",
+      "--slow-ms",
+      "1500.0",
+      "--slow-factor",
+      "10"
+    ],
+    "collector": [
+      "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "collector",
+      "--port",
+      "38265",
+      "--metrics-port",
+      "43285",
+      "--sink",
+      "127.0.0.1:44075",
+      "--admission",
+      "push",
+      "--policy",
+      "fifo",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "producer",
+      "--target",
+      "127.0.0.1:38265",
+      "--admission",
+      "push",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/diagnostic-g7/cpp/on/slow-seed-42-push-fifo-1/outcomes.csv"
+    ]
+  },
+  "launch_commands": {
+    "sink": [
+      "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/diagnostic-g7/cpp/on/slow-seed-42-push-fifo-1/resources/sink.json",
+      "--",
+      "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "sink",
+      "--port",
+      "44075",
+      "--bytes-per-sec",
+      "4194304.0",
+      "--slow-start-ms",
+      "1500.0",
+      "--slow-ms",
+      "1500.0",
+      "--slow-factor",
+      "10"
+    ],
+    "collector": [
+      "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/diagnostic-g7/cpp/on/slow-seed-42-push-fifo-1/resources/collector.json",
+      "--",
+      "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "collector",
+      "--port",
+      "38265",
+      "--metrics-port",
+      "43285",
+      "--sink",
+      "127.0.0.1:44075",
+      "--admission",
+      "push",
+      "--policy",
+      "fifo",
+      "--buffer-bytes",
+      "262144",
+      "--max-batch-bytes",
+      "32768",
+      "--timeout-ms",
+      "5000"
+    ],
+    "producer": [
+      "/src/compare/data/diagnostic-g7/bin/usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "/src/compare/data/diagnostic-g7/cpp/on/slow-seed-42-push-fifo-1/resources/producer.json",
+      "--",
+      "/src/compare/data/diagnostic-g7/bin/cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "producer",
+      "--target",
+      "127.0.0.1:38265",
+      "--admission",
+      "push",
+      "--duration-ms",
+      "5000",
+      "--rate",
+      "100.0",
+      "--producers",
+      "16",
+      "--bulk-bytes",
+      "32768",
+      "--critical-bytes",
+      "256",
+      "--critical-fraction",
+      "0.05",
+      "--queue-items",
+      "16",
+      "--timeout-ms",
+      "5000",
+      "--seed",
+      "42",
+      "--output",
+      "/src/compare/data/diagnostic-g7/cpp/on/slow-seed-42-push-fifo-1/outcomes.csv"
+    ]
+  }
+}

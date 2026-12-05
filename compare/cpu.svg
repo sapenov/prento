@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="806" role="img">
+<title>Process CPU seconds per 1,000 completed messages</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="12" y="26" font-family="sans-serif" font-size="18">Process CPU seconds per 1,000 completed messages</text>
+<text x="12" y="57" font-family="sans-serif" font-size="11">cpp steady push/fifo</text>
+<rect x="350" y="45" width="277.63" height="14" fill="#2563eb"/>
+<text x="960" y="57" font-family="sans-serif" font-size="11">1.50</text>
+<text x="12" y="80" font-family="sans-serif" font-size="11">cpp steady push/priority</text>
+<rect x="350" y="68" width="263.81" height="14" fill="#2563eb"/>
+<text x="960" y="80" font-family="sans-serif" font-size="11">1.42</text>
+<text x="12" y="103" font-family="sans-serif" font-size="11">cpp steady credit/fifo</text>
+<rect x="350" y="91" width="298.53" height="14" fill="#2563eb"/>
+<text x="960" y="103" font-family="sans-serif" font-size="11">1.61</text>
+<text x="12" y="126" font-family="sans-serif" font-size="11">cpp steady credit/priority</text>
+<rect x="350" y="114" width="287.30" height="14" fill="#2563eb"/>
+<text x="960" y="126" font-family="sans-serif" font-size="11">1.55</text>
+<text x="12" y="149" font-family="sans-serif" font-size="11">cpp burst push/fifo</text>
+<rect x="350" y="137" width="499.44" height="14" fill="#2563eb"/>
+<text x="960" y="149" font-family="sans-serif" font-size="11">2.69</text>
+<text x="12" y="172" font-family="sans-serif" font-size="11">cpp burst push/priority</text>
+<rect x="350" y="160" width="499.87" height="14" fill="#2563eb"/>
+<text x="960" y="172" font-family="sans-serif" font-size="11">2.69</text>
+<text x="12" y="195" font-family="sans-serif" font-size="11">cpp burst credit/fifo</text>
+<rect x="350" y="183" width="556.26" height="14" fill="#2563eb"/>
+<text x="960" y="195" font-family="sans-serif" font-size="11">3.00</text>
+<text x="12" y="218" font-family="sans-serif" font-size="11">cpp burst credit/priority</text>
+<rect x="350" y="206" width="538.65" height="14" fill="#2563eb"/>
+<text x="960" y="218" font-family="sans-serif" font-size="11">2.90</text>
+<text x="12" y="241" font-family="sans-serif" font-size="11">cpp slow push/fifo</text>
+<rect x="350" y="229" width="495.99" height="14" fill="#2563eb"/>
+<text x="960" y="241" font-family="sans-serif" font-size="11">2.67</text>
+<text x="12" y="264" font-family="sans-serif" font-size="11">cpp slow push/priority</text>
+<rect x="350" y="252" width="519.53" height="14" fill="#2563eb"/>
+<text x="960" y="264" font-family="sans-serif" font-size="11">2.80</text>
+<text x="12" y="287" font-family="sans-serif" font-size="11">cpp slow credit/fifo</text>
+<rect x="350" y="275" width="551.19" height="14" fill="#2563eb"/>
+<text x="960" y="287" font-family="sans-serif" font-size="11">2.97</text>
+<text x="12" y="310" font-family="sans-serif" font-size="11">cpp slow credit/priority</text>
+<rect x="350" y="298" width="517.39" height="14" fill="#2563eb"/>
+<text x="960" y="310" font-family="sans-serif" font-size="11">2.79</text>
+<text x="12" y="333" font-family="sans-serif" font-size="11">cpp outage push/fifo</text>
+<rect x="350" y="321" width="523.98" height="14" fill="#2563eb"/>
+<text x="960" y="333" font-family="sans-serif" font-size="11">2.82</text>
+<text x="12" y="356" font-family="sans-serif" font-size="11">cpp outage push/priority</text>
+<rect x="350" y="344" width="512.83" height="14" fill="#2563eb"/>
+<text x="960" y="356" font-family="sans-serif" font-size="11">2.76</text>
+<text x="12" y="379" font-family="sans-serif" font-size="11">cpp outage credit/fifo</text>
+<rect x="350" y="367" width="511.24" height="14" fill="#2563eb"/>
+<text x="960" y="379" font-family="sans-serif" font-size="11">2.76</text>
+<text x="12" y="402" font-family="sans-serif" font-size="11">cpp outage credit/priority</text>
+<rect x="350" y="390" width="596.87" height="14" fill="#2563eb"/>
+<text x="960" y="402" font-family="sans-serif" font-size="11">3.22</text>
+<text x="12" y="425" font-family="sans-serif" font-size="11">go steady push/fifo</text>
+<rect x="350" y="413" width="509.24" height="14" fill="#2563eb"/>
+<text x="960" y="425" font-family="sans-serif" font-size="11">2.75</text>
+<text x="12" y="448" font-family="sans-serif" font-size="11">go steady push/priority</text>
+<rect x="350" y="436" width="545.93" height="14" fill="#2563eb"/>
+<text x="960" y="448" font-family="sans-serif" font-size="11">2.94</text>
+<text x="12" y="471" font-family="sans-serif" font-size="11">go steady credit/fifo</text>
+<rect x="350" y="459" width="600.00" height="14" fill="#2563eb"/>
+<text x="960" y="471" font-family="sans-serif" font-size="11">3.23</text>
+<text x="12" y="494" font-family="sans-serif" font-size="11">go steady credit/priority</text>
+<rect x="350" y="482" width="591.31" height="14" fill="#2563eb"/>
+<text x="960" y="494" font-family="sans-serif" font-size="11">3.19</text>
+<text x="12" y="517" font-family="sans-serif" font-size="11">go burst push/fifo</text>
+<rect x="350" y="505" width="464.82" height="14" fill="#2563eb"/>
+<text x="960" y="517" font-family="sans-serif" font-size="11">2.51</text>
+<text x="12" y="540" font-family="sans-serif" font-size="11">go burst push/priority</text>
+<rect x="350" y="528" width="477.17" height="14" fill="#2563eb"/>
+<text x="960" y="540" font-family="sans-serif" font-size="11">2.57</text>
+<text x="12" y="563" font-family="sans-serif" font-size="11">go burst credit/fifo</text>
+<rect x="350" y="551" width="514.66" height="14" fill="#2563eb"/>
+<text x="960" y="563" font-family="sans-serif" font-size="11">2.77</text>
+<text x="12" y="586" font-family="sans-serif" font-size="11">go burst credit/priority</text>
+<rect x="350" y="574" width="515.81" height="14" fill="#2563eb"/>
+<text x="960" y="586" font-family="sans-serif" font-size="11">2.78</text>
+<text x="12" y="609" font-family="sans-serif" font-size="11">go slow push/fifo</text>
+<rect x="350" y="597" width="579.46" height="14" fill="#2563eb"/>
+<text x="960" y="609" font-family="sans-serif" font-size="11">3.12</text>
+<text x="12" y="632" font-family="sans-serif" font-size="11">go slow push/priority</text>
+<rect x="350" y="620" width="563.47" height="14" fill="#2563eb"/>
+<text x="960" y="632" font-family="sans-serif" font-size="11">3.04</text>
+<text x="12" y="655" font-family="sans-serif" font-size="11">go slow credit/fifo</text>
+<rect x="350" y="643" width="559.25" height="14" fill="#2563eb"/>
+<text x="960" y="655" font-family="sans-serif" font-size="11">3.01</text>
+<text x="12" y="678" font-family="sans-serif" font-size="11">go slow credit/priority</text>
+<rect x="350" y="666" width="558.05" height="14" fill="#2563eb"/>
+<text x="960" y="678" font-family="sans-serif" font-size="11">3.01</text>
+<text x="12" y="701" font-family="sans-serif" font-size="11">go outage push/fifo</text>
+<rect x="350" y="689" width="566.93" height="14" fill="#2563eb"/>
+<text x="960" y="701" font-family="sans-serif" font-size="11">3.06</text>
+<text x="12" y="724" font-family="sans-serif" font-size="11">go outage push/priority</text>
+<rect x="350" y="712" width="549.05" height="14" fill="#2563eb"/>
+<text x="960" y="724" font-family="sans-serif" font-size="11">2.96</text>
+<text x="12" y="747" font-family="sans-serif" font-size="11">go outage credit/fifo</text>
+<rect x="350" y="735" width="593.04" height="14" fill="#2563eb"/>
+<text x="960" y="747" font-family="sans-serif" font-size="11">3.20</text>
+<text x="12" y="770" font-family="sans-serif" font-size="11">go outage credit/priority</text>
+<rect x="350" y="758" width="573.41" height="14" fill="#2563eb"/>
+<text x="960" y="770" font-family="sans-serif" font-size="11">3.09</text>
+</svg>

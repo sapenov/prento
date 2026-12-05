@@ -61,3 +61,21 @@ Record each substantive decision, alternatives and rationale as the work proceed
 **Decision:** Run all four homogeneous/mixed role combinations in a pinned shared Linux runner; mixed labels identify producer then collector and use the C++ sink. Record each role’s binary hash and command, raw outcomes, collector counters and container limits. The final validator checks all cases and independently verifies seeded classes against an MT19937-64 oracle checked against C++.
 
 **Alternatives:** Treat a short no-critical smoke as sufficient, infer success from process exit, or reuse grouped interop trials as a performance comparison. Those cannot establish the requested class coverage, delivery accounting or drift-controlled comparison. Keep the preliminary report with its weaker validator clearly labeled; the strengthened report is authoritative for this matrix.
+
+## D11 — Preserve the original baseline and separate event diagnostics
+
+**Decision:** Use a frozen executable built from the original C++ source before event instrumentation for the C++ comparison baseline. Use a separately identified, instrumented C++ executable only for matched tracing-off/on diagnostic trials, and retain Go diagnostics separately from baseline trials. Record executable and evidence hashes, and distinguish measured tracing overhead from the unmeasured cost of disabled instrumentation relative to the original binary.
+
+**Alternatives:** Run the instrumented C++ source as the baseline or infer stage timestamps from the original three timestamps. Even disabled instrumentation adds runtime checks, and the original outcome CSV does not expose those stages. Neither alternative supports an unchanged baseline with observed stage data.
+
+## D12 — Scope comparison estimates to their evidence
+
+**Decision:** Resample adjacent C++/Go run pairs within each fixed seed, but independently resample the shuffled mode repeats within each fixed seed. State that intervals are conditional on the tested seeds. For the historical pre-send finding, use critical messages from priority push separately in burst and slow scenarios, and divide the equally weighted run-mean pre-send time by the equally weighted run-mean total time; resample each run's two components jointly. Distinguish directional priority evidence from replication of the historical 10.4% and 13.3% magnitudes, and leave magnitude or equivalence claims inconclusive without a predefined margin. Describe credit directions per scenario and leave the historical across-scenario consistency claim inconclusive without a decision criterion.
+
+**Alternatives:** Treat shuffled same-number repeats as time-matched, combine all modes and scenarios into the historical pre-send figure, or interpret a nonsignificant difference as equivalence. Those choices can misstate uncertainty or compare a different quantity. Report tail P99 only with at least 1,000 completed messages in the run, alongside drops and unknowns; a completed-message percentile does not describe the uncompleted messages.
+
+## D13 — Compile tracing out of the default C++ build
+
+**Decision:** Make C++ event hooks a compile-time opt-in using `-DPRENTO_EVENT_TRACING=ON` in a separate CMake build. The default build excludes the hooks, event state and dispatch changes entirely. In the recorded GCC 13.3.0 Release environment, the rebuilt default executable matched the original benchmark SHA-256 `5c134f202b93f7dd60cf6a51a7066add0b89591ade260563c7f2b7609cfac1d0`, while the opt-in executable matched the recorded diagnostic SHA-256 `83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa`. These byte-for-byte matches apply to this toolchain and build configuration.
+
+**Alternatives:** Leave runtime-disabled checks in the default build or substitute traced timings for baseline results. The former changes the default hot path; the latter conflates instrumentation overhead with the comparison. Historical traced data retain their original binary identity and stay separate from baseline measurements.

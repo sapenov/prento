@@ -1,0 +1,1944 @@
+{
+  "schema_version": 1,
+  "status": "execution_completed",
+  "validation": "pending",
+  "profile": "quick",
+  "started_utc": "2026-12-05T04:52:12.348032+00:00",
+  "finished_utc": "2026-12-05T04:55:37.833026+00:00",
+  "seeds": [
+    42
+  ],
+  "repeats": 1,
+  "config": {
+    "rate": 100.0,
+    "sink_rate": 4194304.0,
+    "producers": 16,
+    "queue_items": 16,
+    "buffer_bytes": 262144,
+    "bulk_bytes": 32768,
+    "critical_bytes": 256,
+    "critical_fraction": 0.05,
+    "timeout_ms": 5000,
+    "drain_timeout": 30.0,
+    "duration_ms": 5000
+  },
+  "environment": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "cpu_count": 16,
+    "cgroup_cpu_max": "400000 100000",
+    "cgroup_memory_max": "1073741824",
+    "gomemlimit": "921MiB",
+    "argv": [
+      "scripts/compare_run.py",
+      "--profile",
+      "quick",
+      "--cpp-binary",
+      "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+      "--go-binary",
+      "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+      "--usage-binary",
+      "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "--output",
+      "/src/compare/data/quick-g7"
+    ],
+    "gomaxprocs": null,
+    "gogc": null,
+    "runner_image": "sha256:3df4285355674a8698c56990704d59df5af895f68654e189f0d312e4235c8e75",
+    "runner_image_source": "caller-declared PRENTO_RUNNER_IMAGE"
+  },
+  "role_binaries": {
+    "cpp": {
+      "producer": {
+        "implementation": "cpp",
+        "path": "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+        "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+      },
+      "collector": {
+        "implementation": "cpp",
+        "path": "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+        "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+      },
+      "sink": {
+        "implementation": "cpp",
+        "path": "/src/build/frozen/prento-cpp-83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa",
+        "sha256": "83fa4d968ecaf7a93e0259d7cd63b2229b14ed9079e3e39a8049b6bbd70c67fa"
+      }
+    },
+    "go": {
+      "producer": {
+        "implementation": "go",
+        "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+        "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+      },
+      "collector": {
+        "implementation": "go",
+        "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+        "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+      },
+      "sink": {
+        "implementation": "go",
+        "path": "/src/build/frozen/prento-go-b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a",
+        "sha256": "b28f3e2592b7b082049aa3571d87babf891f0edba7a312f2f0ff8a06fa5e9d2a"
+      }
+    }
+  },
+  "instrumentation": {
+    "exact_resources": true,
+    "go_gc_sidecars": true,
+    "resource_method": "tiny_launcher_wait4_v1",
+    "resource_launcher": {
+      "path": "/src/build/frozen/prento-usage-59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d",
+      "sha256": "59da5e6cb30adb095bc9d9a33b42cf0d1f846d993336901ecd5101751c30868d"
+    },
+    "note": "Go-only runtime sampling adds overhead; histogram and MemStats samples are sequential."
+  },
+  "warmup": {
+    "duration_ms": 1000,
+    "jobs": [
+      {
+        "index": 0,
+        "impl": "cpp",
+        "scenario": "steady",
+        "admission": "push",
+        "policy": "fifo",
+        "seed": 42,
+        "repeat": 1,
+        "duration_ms": 1000,
+        "status": "completed",
+        "started_utc": "2026-12-05T04:52:12.389485+00:00",
+        "finished_utc": "2026-12-05T04:52:13.818185+00:00",
+        "started_monotonic_ns": 46569727613838,
+        "finished_monotonic_ns": 46571156295290,
+        "error": null,
+        "run_path": "warmup/cpp/steady-seed-42-push-fifo-1/run.json",
+        "metrics_path": "warmup/cpp/steady-seed-42-push-fifo-1/gc",
+        "artifacts": {
+          "run.json": {
+            "path": "warmup/cpp/steady-seed-42-push-fifo-1/run.json",
+            "sha256": "37bd3d9bee8603fab33b56b52f2d11d42349aac08402823f3f09fa6bc05cb18c"
+          },
+          "outcomes.csv": {
+            "path": "warmup/cpp/steady-seed-42-push-fifo-1/outcomes.csv",
+            "sha256": "bd505bfa66769af83ac7341f28197fcd66b864368f5fb6a2907edd21d7081093"
+          },
+          "collector.prom": {
+            "path": "warmup/cpp/steady-seed-42-push-fifo-1/collector.prom",
+            "sha256": "322e03f62da75e8def44255ccf4e7d9580cbe248e4faf809c6ebea7ae9a4d26a"
+          }
+        },
+        "producer_summary": {
+          "generated": 100,
+          "completed": 100,
+          "failed_unknown": 0,
+          "producer_drop": 0,
+          "sum_per_producer_peak_queued_bytes": 524288
+        },
+        "resources": {
+          "producer_cpu_seconds": 0.024924,
+          "producer_peak_rss_kib": 4496,
+          "collector_cpu_seconds": 0.025817,
+          "collector_peak_rss_kib": 4588,
+          "sink_cpu_seconds": 0.019912,
+          "sink_peak_rss_kib": 4324
+        }
+      },
+      {
+        "index": 1,
+        "impl": "go",
+        "scenario": "steady",
+        "admission": "push",
+        "policy": "fifo",
+        "seed": 42,
+        "repeat": 1,
+        "duration_ms": 1000,
+        "status": "completed",
+        "started_utc": "2026-12-05T04:52:13.826166+00:00",
+        "finished_utc": "2026-12-05T04:52:15.487680+00:00",
+        "started_monotonic_ns": 46571164284050,
+        "finished_monotonic_ns": 46572825790331,
+        "error": null,
+        "run_path": "warmup/go/steady-seed-42-push-fifo-1/run.json",
+        "metrics_path": "warmup/go/steady-seed-42-push-fifo-1/gc",
+        "artifacts": {
+          "run.json": {
+            "path": "warmup/go/steady-seed-42-push-fifo-1/run.json",
+            "sha256": "56fb0361f7d12d23cb7f9033375d97954addd79b44da2f743acc2a675c851975"
+          },
+          "outcomes.csv": {
+            "path": "warmup/go/steady-seed-42-push-fifo-1/outcomes.csv",
+            "sha256": "cc02fae8ee50b5c035ec519d87ba8f73a2dd04154c7910fd9650b95dc5d60ac7"
+          },
+          "collector.prom": {
+            "path": "warmup/go/steady-seed-42-push-fifo-1/collector.prom",
+            "sha256": "322e03f62da75e8def44255ccf4e7d9580cbe248e4faf809c6ebea7ae9a4d26a"
+          }
+        },
+        "producer_summary": {
+          "generated": 100,
+          "completed": 100,
+          "failed_unknown": 0,
+          "producer_drop": 0,
+          "sum_per_producer_peak_queued_bytes": 524288
+        },
+        "resources": {
+          "producer_cpu_seconds": 0.051577,
+          "producer_peak_rss_kib": 11480,
+          "collector_cpu_seconds": 0.046831,
+          "collector_peak_rss_kib": 12072,
+          "sink_cpu_seconds": 0.052896,
+          "sink_peak_rss_kib": 10936
+        },
+        "gc_sidecars": {
+          "collector": {
+            "path": "warmup/go/steady-seed-42-push-fifo-1/gc/collector-59-gc.json",
+            "sha256": "ed4ffd025cb58306a13a93002c592b946b6692dd6341b6252c1f42164cd6595b"
+          },
+          "producer": {
+            "path": "warmup/go/steady-seed-42-push-fifo-1/gc/producer-68-gc.json",
+            "sha256": "e5e4ad7a1226bea010bffe7ddcb532c10dec37f9b99edf80ab65aa87062c02e5"
+          },
+          "sink": {
+            "path": "warmup/go/steady-seed-42-push-fifo-1/gc/sink-51-gc.json",
+            "sha256": "eaa0c9df0bb653f9b50e5eeb171d02739fbb91a64947f73931ed46f00537ea1d"
+          }
+        }
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:15.496722+00:00",
+      "finished_utc": "2026-12-05T04:52:22.136612+00:00",
+      "started_monotonic_ns": 46572834835286,
+      "finished_monotonic_ns": 46579474722354,
+      "error": null,
+      "run_path": "cpp/burst-seed-42-credit-priority-1/run.json",
+      "metrics_path": "cpp/burst-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/burst-seed-42-credit-priority-1/run.json",
+          "sha256": "6597da7e00af8523481df3901ae2f44482c55f7550d46b88b3adc8662f1462a9"
+        },
+        "outcomes.csv": {
+          "path": "cpp/burst-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "30c7a30821d20dbde49d46fc8a2e1a90d060d47d3fa84437d1d9dca26f9da3c3"
+        },
+        "collector.prom": {
+          "path": "cpp/burst-seed-42-credit-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5900288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.226671,
+        "producer_peak_rss_kib": 4976,
+        "collector_cpu_seconds": 1.329741,
+        "collector_peak_rss_kib": 4484,
+        "sink_cpu_seconds": 0.228521,
+        "sink_peak_rss_kib": 4284
+      }
+    },
+    {
+      "index": 1,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:22.143121+00:00",
+      "finished_utc": "2026-12-05T04:52:29.055961+00:00",
+      "started_monotonic_ns": 46579481231382,
+      "finished_monotonic_ns": 46586394071254,
+      "error": null,
+      "run_path": "go/burst-seed-42-credit-priority-1/run.json",
+      "metrics_path": "go/burst-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/burst-seed-42-credit-priority-1/run.json",
+          "sha256": "4bcb1bddec7f4adbd8c250a9da973af48db8dadb8cefadcb30523a56bfaee661"
+        },
+        "outcomes.csv": {
+          "path": "go/burst-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "171dad2caa7f8ee530306cedd5c38b68bc5435b7250aabe87761ea25def371dd"
+        },
+        "collector.prom": {
+          "path": "go/burst-seed-42-credit-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5440768
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.547957,
+        "producer_peak_rss_kib": 12792,
+        "collector_cpu_seconds": 0.76847,
+        "collector_peak_rss_kib": 12256,
+        "sink_cpu_seconds": 0.522272,
+        "sink_peak_rss_kib": 12068
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/burst-seed-42-credit-priority-1/gc/collector-128-gc.json",
+          "sha256": "f13cc7ed08e831197e90bf167b10eb323446d1f1fc7646adeb39a3275070ece4"
+        },
+        "producer": {
+          "path": "go/burst-seed-42-credit-priority-1/gc/producer-137-gc.json",
+          "sha256": "97388b31d0df158f47f1b300aacf6db5282c324a2e97f3366b493de217c7926e"
+        },
+        "sink": {
+          "path": "go/burst-seed-42-credit-priority-1/gc/sink-120-gc.json",
+          "sha256": "21a99e5b708de67f539a3ed0afdb50fb0c03f4fbc7ec9148a8adea9e6e09eb98"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:29.062822+00:00",
+      "finished_utc": "2026-12-05T04:52:35.286569+00:00",
+      "started_monotonic_ns": 46586400932990,
+      "finished_monotonic_ns": 46592624679879,
+      "error": null,
+      "run_path": "cpp/slow-seed-42-push-priority-1/run.json",
+      "metrics_path": "cpp/slow-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/slow-seed-42-push-priority-1/run.json",
+          "sha256": "edeaa3c203a1fa15fe9733a2461079ac364889ecebee74a1efbb872765b86de5"
+        },
+        "outcomes.csv": {
+          "path": "cpp/slow-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "7c3ad22cf527d1b8efb355f8c35b7e5160f6209e2d202622225281319300e1f4"
+        },
+        "collector.prom": {
+          "path": "cpp/slow-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 3998976
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.113716,
+        "producer_peak_rss_kib": 4904,
+        "collector_cpu_seconds": 0.777082,
+        "collector_peak_rss_kib": 4508,
+        "sink_cpu_seconds": 0.166726,
+        "sink_peak_rss_kib": 4208
+      }
+    },
+    {
+      "index": 3,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:35.293033+00:00",
+      "finished_utc": "2026-12-05T04:52:41.751911+00:00",
+      "started_monotonic_ns": 46592631144587,
+      "finished_monotonic_ns": 46599090023635,
+      "error": null,
+      "run_path": "go/slow-seed-42-push-priority-1/run.json",
+      "metrics_path": "go/slow-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/slow-seed-42-push-priority-1/run.json",
+          "sha256": "aab6b058bf7d5976b2a721ef5e4eac33888b943e0c65670c1d673d0b8639afb5"
+        },
+        "outcomes.csv": {
+          "path": "go/slow-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "5dde8d13b8210216145f9642f81b67c510d993dbf98bd35d80e61bd594db3091"
+        },
+        "collector.prom": {
+          "path": "go/slow-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 3998976
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.331688,
+        "producer_peak_rss_kib": 12944,
+        "collector_cpu_seconds": 0.445727,
+        "collector_peak_rss_kib": 12708,
+        "sink_cpu_seconds": 0.330494,
+        "sink_peak_rss_kib": 12000
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/slow-seed-42-push-priority-1/gc/collector-199-gc.json",
+          "sha256": "470479d02becf1250bf4b869a71da647828cb34a61f4ae06bafe8a2abf5e69a9"
+        },
+        "producer": {
+          "path": "go/slow-seed-42-push-priority-1/gc/producer-207-gc.json",
+          "sha256": "86ee4ea53b7adbcb52842b99df8f2f9a2244f601770f4e2156d29a8e520d07ea"
+        },
+        "sink": {
+          "path": "go/slow-seed-42-push-priority-1/gc/sink-191-gc.json",
+          "sha256": "4b12639b72529072030b070c7c957c1df63a9a31ae70799d426e058c5d3c9f87"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:41.759612+00:00",
+      "finished_utc": "2026-12-05T04:52:48.286728+00:00",
+      "started_monotonic_ns": 46599097731897,
+      "finished_monotonic_ns": 46605624838680,
+      "error": null,
+      "run_path": "cpp/burst-seed-42-push-priority-1/run.json",
+      "metrics_path": "cpp/burst-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/burst-seed-42-push-priority-1/run.json",
+          "sha256": "dcf6946e53b168f91df72b44df8c24fb887913d7e08a1479d8cc06d4641d513d"
+        },
+        "outcomes.csv": {
+          "path": "cpp/burst-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "a9c151f3baebffa8add343529b4e0a93111995ef10ae68e8f2bd285cbf597bf7"
+        },
+        "collector.prom": {
+          "path": "cpp/burst-seed-42-push-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5408256
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.154633,
+        "producer_peak_rss_kib": 4948,
+        "collector_cpu_seconds": 1.085997,
+        "collector_peak_rss_kib": 4588,
+        "sink_cpu_seconds": 0.192511,
+        "sink_peak_rss_kib": 4292
+      }
+    },
+    {
+      "index": 5,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:48.294342+00:00",
+      "finished_utc": "2026-12-05T04:52:55.221240+00:00",
+      "started_monotonic_ns": 46605632480306,
+      "finished_monotonic_ns": 46612559349692,
+      "error": null,
+      "run_path": "go/burst-seed-42-push-priority-1/run.json",
+      "metrics_path": "go/burst-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/burst-seed-42-push-priority-1/run.json",
+          "sha256": "c4124c72c615a876db28c3d6ec3ab3e8264003c5285a569a0c60385f5965e33b"
+        },
+        "outcomes.csv": {
+          "path": "go/burst-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "e1f90b92582ce2639539962a9d3612b3d582a2ad4d7ae8b31a66ffcb9db2b06e"
+        },
+        "collector.prom": {
+          "path": "go/burst-seed-42-push-priority-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5441024
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.441485,
+        "producer_peak_rss_kib": 12624,
+        "collector_cpu_seconds": 0.651963,
+        "collector_peak_rss_kib": 12464,
+        "sink_cpu_seconds": 0.483625,
+        "sink_peak_rss_kib": 11668
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/burst-seed-42-push-priority-1/gc/collector-270-gc.json",
+          "sha256": "831ec35225b1161ba46e4b95fe57faf0d4cfb18423f61ca2bcafb764e6ce3cb8"
+        },
+        "producer": {
+          "path": "go/burst-seed-42-push-priority-1/gc/producer-279-gc.json",
+          "sha256": "918a7499287528e208966fdb67017d714f371aa1948d12e774ded0dee8eb8f45"
+        },
+        "sink": {
+          "path": "go/burst-seed-42-push-priority-1/gc/sink-262-gc.json",
+          "sha256": "cd65398c0b0666f08a3c467e041d2ed8c90da1760054387a5123f906ee724f69"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:52:55.227841+00:00",
+      "finished_utc": "2026-12-05T04:53:01.907382+00:00",
+      "started_monotonic_ns": 46612565952770,
+      "finished_monotonic_ns": 46619245537041,
+      "error": null,
+      "run_path": "cpp/burst-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "cpp/burst-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/burst-seed-42-credit-fifo-1/run.json",
+          "sha256": "1c0337601227f1cd506fa173055bceebb6672be159e0d24ceb3d969495745052"
+        },
+        "outcomes.csv": {
+          "path": "cpp/burst-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "a5ae4d4d45327a0bc6520ca84d2e8443496cdf807416c316837559ef1eea58d9"
+        },
+        "collector.prom": {
+          "path": "cpp/burst-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5604608
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.22789,
+        "producer_peak_rss_kib": 4784,
+        "collector_cpu_seconds": 1.420093,
+        "collector_peak_rss_kib": 4756,
+        "sink_cpu_seconds": 0.232331,
+        "sink_peak_rss_kib": 4496
+      }
+    },
+    {
+      "index": 7,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:01.915912+00:00",
+      "finished_utc": "2026-12-05T04:53:08.975441+00:00",
+      "started_monotonic_ns": 46619254027159,
+      "finished_monotonic_ns": 46626313592702,
+      "error": null,
+      "run_path": "go/burst-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "go/burst-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/burst-seed-42-credit-fifo-1/run.json",
+          "sha256": "39a2d546f30739ac7a611270477f24685759fcfa79069634c1e42adb1edb8af5"
+        },
+        "outcomes.csv": {
+          "path": "go/burst-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "63690314f348ff7e20cc189ee7daa895faa9e0d0c36d80a9fb03ad278c3e2532"
+        },
+        "collector.prom": {
+          "path": "go/burst-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5571840
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.498013,
+        "producer_peak_rss_kib": 12916,
+        "collector_cpu_seconds": 0.682619,
+        "collector_peak_rss_kib": 12644,
+        "sink_cpu_seconds": 0.476929,
+        "sink_peak_rss_kib": 12356
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/burst-seed-42-credit-fifo-1/gc/collector-342-gc.json",
+          "sha256": "c6a70d6013e8c1e7a430ff8c3686a2ba7edf4b7a96891bc44a667f1d91ad2cee"
+        },
+        "producer": {
+          "path": "go/burst-seed-42-credit-fifo-1/gc/producer-351-gc.json",
+          "sha256": "3b5bd3ce7a1f08880882ebd65c379156bdc7f55d64f92b3dcef95051b94cef4b"
+        },
+        "sink": {
+          "path": "go/burst-seed-42-credit-fifo-1/gc/sink-333-gc.json",
+          "sha256": "e1a4ea952bc6ea24c966f26c46c1275108404f370321510b64f4b419b9bc4784"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:08.985745+00:00",
+      "finished_utc": "2026-12-05T04:53:15.353287+00:00",
+      "started_monotonic_ns": 46626323881392,
+      "finished_monotonic_ns": 46632691396708,
+      "error": null,
+      "run_path": "cpp/outage-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "cpp/outage-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/outage-seed-42-credit-fifo-1/run.json",
+          "sha256": "dc0eb07e3075964e42319a849bb3b87ceb92c5d9e70efb95e2ee1ecc3e6ed426"
+        },
+        "outcomes.csv": {
+          "path": "cpp/outage-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "c99130e58363a8c04e6cb6a34285c142a6c7e42277f30f1eed373ce6d83e0504"
+        },
+        "collector.prom": {
+          "path": "cpp/outage-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4556032
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.16558,
+        "producer_peak_rss_kib": 4892,
+        "collector_cpu_seconds": 0.77303,
+        "collector_peak_rss_kib": 4628,
+        "sink_cpu_seconds": 0.173887,
+        "sink_peak_rss_kib": 4236
+      }
+    },
+    {
+      "index": 9,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:15.360488+00:00",
+      "finished_utc": "2026-12-05T04:53:21.972761+00:00",
+      "started_monotonic_ns": 46632698599554,
+      "finished_monotonic_ns": 46639310870454,
+      "error": null,
+      "run_path": "go/outage-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "go/outage-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/outage-seed-42-credit-fifo-1/run.json",
+          "sha256": "2f9b6793d1ec24f85f227670c4ae8770ca52befca582854981fa22b9e1d6893b"
+        },
+        "outcomes.csv": {
+          "path": "go/outage-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "631ff929f525edcc80bd6a06c23190b66466fb573130e90d6f185aff6ae97469"
+        },
+        "collector.prom": {
+          "path": "go/outage-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4556032
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.416279,
+        "producer_peak_rss_kib": 12624,
+        "collector_cpu_seconds": 0.477793,
+        "collector_peak_rss_kib": 12788,
+        "sink_cpu_seconds": 0.332916,
+        "sink_peak_rss_kib": 11928
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/outage-seed-42-credit-fifo-1/gc/collector-413-gc.json",
+          "sha256": "2e1520f144499a7aec37382fc3cd39b24172b66fb478b46e63badd9fdbc2865f"
+        },
+        "producer": {
+          "path": "go/outage-seed-42-credit-fifo-1/gc/producer-422-gc.json",
+          "sha256": "5abb8d33effdfd32699f8d73f3319e497183e76e3626cc688cd361cd635042eb"
+        },
+        "sink": {
+          "path": "go/outage-seed-42-credit-fifo-1/gc/sink-405-gc.json",
+          "sha256": "5767d380717210234284251b326d640a1174cbc4869fbf3737bf2a935134fa04"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:21.979183+00:00",
+      "finished_utc": "2026-12-05T04:53:28.179824+00:00",
+      "started_monotonic_ns": 46639317293909,
+      "finished_monotonic_ns": 46645517936681,
+      "error": null,
+      "run_path": "cpp/slow-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "cpp/slow-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/slow-seed-42-credit-fifo-1/run.json",
+          "sha256": "617bb31a2e3652651b56c3c1651b7ae9e8c12d29944b7512a2e4a7833de0e6b6"
+        },
+        "outcomes.csv": {
+          "path": "cpp/slow-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "87bbde7bf53a036dcf0342ec27554b673ec5e6b777308c27f5cbd06ca3ea1163"
+        },
+        "collector.prom": {
+          "path": "cpp/slow-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4031744
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.162184,
+        "producer_peak_rss_kib": 4752,
+        "collector_cpu_seconds": 0.819045,
+        "collector_peak_rss_kib": 4448,
+        "sink_cpu_seconds": 0.186619,
+        "sink_peak_rss_kib": 4292
+      }
+    },
+    {
+      "index": 11,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:28.189626+00:00",
+      "finished_utc": "2026-12-05T04:53:34.872227+00:00",
+      "started_monotonic_ns": 46645527764737,
+      "finished_monotonic_ns": 46652210336665,
+      "error": null,
+      "run_path": "go/slow-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "go/slow-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/slow-seed-42-credit-fifo-1/run.json",
+          "sha256": "a023f888dfff9709aa94c1a5de8dd3059e3b3ea34370bc8a4b5429d0ce43448e"
+        },
+        "outcomes.csv": {
+          "path": "go/slow-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "639f33ce050bee7b1917fa24f86bb34031be274874a9dd8c837cb0e18057b0ce"
+        },
+        "collector.prom": {
+          "path": "go/slow-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4031744
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.510256,
+        "producer_peak_rss_kib": 12516,
+        "collector_cpu_seconds": 0.675212,
+        "collector_peak_rss_kib": 12464,
+        "sink_cpu_seconds": 0.450951,
+        "sink_peak_rss_kib": 12068
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/slow-seed-42-credit-fifo-1/gc/collector-484-gc.json",
+          "sha256": "11881a280bcad947acccb560150dd220bb73157354609a10d296e1f83632f299"
+        },
+        "producer": {
+          "path": "go/slow-seed-42-credit-fifo-1/gc/producer-493-gc.json",
+          "sha256": "99fd38dd19b2aa73aeb8c628822f7a35fc7d1be966c8bfd26176f297db544d22"
+        },
+        "sink": {
+          "path": "go/slow-seed-42-credit-fifo-1/gc/sink-476-gc.json",
+          "sha256": "e88088b3038e668851c99b10eeaef15c46a51453e0d7c9ca99b8e873b12150f3"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:34.879990+00:00",
+      "finished_utc": "2026-12-05T04:53:41.226338+00:00",
+      "started_monotonic_ns": 46652218121850,
+      "finished_monotonic_ns": 46658564447901,
+      "error": null,
+      "run_path": "cpp/outage-seed-42-push-fifo-1/run.json",
+      "metrics_path": "cpp/outage-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/outage-seed-42-push-fifo-1/run.json",
+          "sha256": "564044dd1c184214d2f18b8ef04c69ba2f5a6a1b70b99a4f7e490fc00d15a294"
+        },
+        "outcomes.csv": {
+          "path": "cpp/outage-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "9925f5c63ded90a50ec2d01b001191939e72f9ef9c9eab6a1238c317ffe8f783"
+        },
+        "collector.prom": {
+          "path": "cpp/outage-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4556032
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.128098,
+        "producer_peak_rss_kib": 4584,
+        "collector_cpu_seconds": 0.759168,
+        "collector_peak_rss_kib": 4836,
+        "sink_cpu_seconds": 0.161592,
+        "sink_peak_rss_kib": 4244
+      }
+    },
+    {
+      "index": 13,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:41.233286+00:00",
+      "finished_utc": "2026-12-05T04:53:48.002794+00:00",
+      "started_monotonic_ns": 46658571397395,
+      "finished_monotonic_ns": 46665340904285,
+      "error": null,
+      "run_path": "go/outage-seed-42-push-fifo-1/run.json",
+      "metrics_path": "go/outage-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/outage-seed-42-push-fifo-1/run.json",
+          "sha256": "f14a4bc88c6e792c55d6a6d2da319c6d6d6f34e511c830e5358be787046c6cad"
+        },
+        "outcomes.csv": {
+          "path": "go/outage-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "66b06a123c344b9d5bae5da1762c98e2e92b1263d3c4a11743b47f07a4ad418b"
+        },
+        "collector.prom": {
+          "path": "go/outage-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4588544
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.386266,
+        "producer_peak_rss_kib": 12904,
+        "collector_cpu_seconds": 0.538198,
+        "collector_peak_rss_kib": 12704,
+        "sink_cpu_seconds": 0.411848,
+        "sink_peak_rss_kib": 11940
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/outage-seed-42-push-fifo-1/gc/collector-555-gc.json",
+          "sha256": "d2bb0724cad46ea7a368016f8dcd58555a2cfd6d0d75d99fad99902f49f21aeb"
+        },
+        "producer": {
+          "path": "go/outage-seed-42-push-fifo-1/gc/producer-565-gc.json",
+          "sha256": "4b15808093b0b52072ce476a19340e7c0004a759892d5f52a939b01f9cd29408"
+        },
+        "sink": {
+          "path": "go/outage-seed-42-push-fifo-1/gc/sink-547-gc.json",
+          "sha256": "2a4f1777e1743bb48d119834897ca8665ced0fc0f0c1b91b97fcb1011f01924c"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:48.010287+00:00",
+      "finished_utc": "2026-12-05T04:53:54.214372+00:00",
+      "started_monotonic_ns": 46665348399393,
+      "finished_monotonic_ns": 46671552482970,
+      "error": null,
+      "run_path": "cpp/slow-seed-42-push-fifo-1/run.json",
+      "metrics_path": "cpp/slow-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/slow-seed-42-push-fifo-1/run.json",
+          "sha256": "827805c2ed15910aa9a435b81df64601c46d1f19c676f2dbe1b1b068cc3b606c"
+        },
+        "outcomes.csv": {
+          "path": "cpp/slow-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "ba134bc9e82f93e34d65d34c4e468bdd8382966718c54f1ffaaab14341fc09ce"
+        },
+        "collector.prom": {
+          "path": "cpp/slow-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4031744
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.143927,
+        "producer_peak_rss_kib": 5016,
+        "collector_cpu_seconds": 0.77064,
+        "collector_peak_rss_kib": 4704,
+        "sink_cpu_seconds": 0.176318,
+        "sink_peak_rss_kib": 4304
+      }
+    },
+    {
+      "index": 15,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:53:54.222305+00:00",
+      "finished_utc": "2026-12-05T04:54:00.778362+00:00",
+      "started_monotonic_ns": 46671560417898,
+      "finished_monotonic_ns": 46678116471223,
+      "error": null,
+      "run_path": "go/slow-seed-42-push-fifo-1/run.json",
+      "metrics_path": "go/slow-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/slow-seed-42-push-fifo-1/run.json",
+          "sha256": "8fa53afc001eaf92615cc5468c9e9d95911d6f81a76da9e422e1bdbfccb0b2e0"
+        },
+        "outcomes.csv": {
+          "path": "go/slow-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "f4b03ae7c245bd53105b2e754e64952ddf24e2937236571771865b1752b48a3f"
+        },
+        "collector.prom": {
+          "path": "go/slow-seed-42-push-fifo-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4031744
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.415909,
+        "producer_peak_rss_kib": 12564,
+        "collector_cpu_seconds": 0.55709,
+        "collector_peak_rss_kib": 12320,
+        "sink_cpu_seconds": 0.418933,
+        "sink_peak_rss_kib": 12164
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/slow-seed-42-push-fifo-1/gc/collector-626-gc.json",
+          "sha256": "b87d6b5632b97d2bdfcfad09b7b39134b96021380e8f87f085c384f308abadd0"
+        },
+        "producer": {
+          "path": "go/slow-seed-42-push-fifo-1/gc/producer-635-gc.json",
+          "sha256": "ef5a0a68477b9c3ec3a3f88bcf3eaf91b131327b9a26589e7e93a0853532b8c4"
+        },
+        "sink": {
+          "path": "go/slow-seed-42-push-fifo-1/gc/sink-618-gc.json",
+          "sha256": "750c1ff033592bfea7488db38778af01a50f17ac48531bd2b863577fe8cef983"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:00.784687+00:00",
+      "finished_utc": "2026-12-05T04:54:06.219915+00:00",
+      "started_monotonic_ns": 46678122796490,
+      "finished_monotonic_ns": 46683558024263,
+      "error": null,
+      "run_path": "cpp/steady-seed-42-push-priority-1/run.json",
+      "metrics_path": "cpp/steady-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/steady-seed-42-push-priority-1/run.json",
+          "sha256": "ccdb8abbf46e84e80b8691d1ebe52fa0810928e3e03105dc269bce7999a8d48a"
+        },
+        "outcomes.csv": {
+          "path": "cpp/steady-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "3e6f967a7430f90dde3bd38bd4c212efcb489ab1569e8705e508f2c30bd88b1a"
+        },
+        "collector.prom": {
+          "path": "cpp/steady-seed-42-push-priority-1/collector.prom",
+          "sha256": "9141a392394385999cafbbca57bd6e07c2b3b86ece8d60acd2015a467603814b"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.200054,
+        "producer_peak_rss_kib": 5012,
+        "collector_cpu_seconds": 0.220792,
+        "collector_peak_rss_kib": 4676,
+        "sink_cpu_seconds": 0.216125,
+        "sink_peak_rss_kib": 4348
+      }
+    },
+    {
+      "index": 17,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:06.237273+00:00",
+      "finished_utc": "2026-12-05T04:54:11.850447+00:00",
+      "started_monotonic_ns": 46683575385058,
+      "finished_monotonic_ns": 46689188556777,
+      "error": null,
+      "run_path": "go/steady-seed-42-push-priority-1/run.json",
+      "metrics_path": "go/steady-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/steady-seed-42-push-priority-1/run.json",
+          "sha256": "9e083296f9bffad118a6697ed7b315c1eabe305f8c2b5aad8235e94b002e27a8"
+        },
+        "outcomes.csv": {
+          "path": "go/steady-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "f62d6cacee94312f876d946a824b6d34d7029772dda74f4c246b0083575a3751"
+        },
+        "collector.prom": {
+          "path": "go/steady-seed-42-push-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.437943,
+        "producer_peak_rss_kib": 12624,
+        "collector_cpu_seconds": 0.426262,
+        "collector_peak_rss_kib": 13044,
+        "sink_cpu_seconds": 0.422511,
+        "sink_peak_rss_kib": 12548
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/steady-seed-42-push-priority-1/gc/collector-697-gc.json",
+          "sha256": "2047c556e38d04278467ae6d873b716805595483ecd71203aa92471534b62e3f"
+        },
+        "producer": {
+          "path": "go/steady-seed-42-push-priority-1/gc/producer-706-gc.json",
+          "sha256": "9dcf9f4484ff6ec7d4539058a07675c69131001a5dde95ba936a6be1fb8b0803"
+        },
+        "sink": {
+          "path": "go/steady-seed-42-push-priority-1/gc/sink-689-gc.json",
+          "sha256": "65bac1d12871a635b8fe3454876980dc55a0d03297ab66b1933f7af7df86da96"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:11.857687+00:00",
+      "finished_utc": "2026-12-05T04:54:17.288655+00:00",
+      "started_monotonic_ns": 46689195801092,
+      "finished_monotonic_ns": 46694626793285,
+      "error": null,
+      "run_path": "cpp/steady-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "cpp/steady-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/steady-seed-42-credit-fifo-1/run.json",
+          "sha256": "096b5744806bdaad67830101ac99dfb07d25b1a16dcc2a23ba1335f81e947660"
+        },
+        "outcomes.csv": {
+          "path": "cpp/steady-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "85ff56ec7a16ce205b9edbec2978ddfc6139b8284260be4e5b40ccd89a7d81d5"
+        },
+        "collector.prom": {
+          "path": "cpp/steady-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "9141a392394385999cafbbca57bd6e07c2b3b86ece8d60acd2015a467603814b"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.136701,
+        "producer_peak_rss_kib": 5036,
+        "collector_cpu_seconds": 0.143067,
+        "collector_peak_rss_kib": 4632,
+        "sink_cpu_seconds": 0.113996,
+        "sink_peak_rss_kib": 4240
+      }
+    },
+    {
+      "index": 19,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:17.295604+00:00",
+      "finished_utc": "2026-12-05T04:54:22.877530+00:00",
+      "started_monotonic_ns": 46694633721337,
+      "finished_monotonic_ns": 46700215640762,
+      "error": null,
+      "run_path": "go/steady-seed-42-credit-fifo-1/run.json",
+      "metrics_path": "go/steady-seed-42-credit-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/steady-seed-42-credit-fifo-1/run.json",
+          "sha256": "b3f619048d5028517b526d6186834045c64f08ea7df354e32fbcf081700c3aaa"
+        },
+        "outcomes.csv": {
+          "path": "go/steady-seed-42-credit-fifo-1/outcomes.csv",
+          "sha256": "a8ab542fe17b1235d40344b69f00570410d4ea91a2afaca98567475c243db531"
+        },
+        "collector.prom": {
+          "path": "go/steady-seed-42-credit-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.408987,
+        "producer_peak_rss_kib": 12880,
+        "collector_cpu_seconds": 0.40033,
+        "collector_peak_rss_kib": 12608,
+        "sink_cpu_seconds": 0.351535,
+        "sink_peak_rss_kib": 11948
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/steady-seed-42-credit-fifo-1/gc/collector-768-gc.json",
+          "sha256": "0f0624c870b24b47a7ba1622c68655226bd55ea99283872a9c470504bbb5f823"
+        },
+        "producer": {
+          "path": "go/steady-seed-42-credit-fifo-1/gc/producer-777-gc.json",
+          "sha256": "c43b9d8b8de256d1dca98aa007f2c9b2a30b797a6ba135a4eda3c8d8e799f7a7"
+        },
+        "sink": {
+          "path": "go/steady-seed-42-credit-fifo-1/gc/sink-760-gc.json",
+          "sha256": "48ad5da1bffb6fa1dfb1486c1717b051af63829e53120df5b4a691b83d4c50d7"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:22.885219+00:00",
+      "finished_utc": "2026-12-05T04:54:29.257443+00:00",
+      "started_monotonic_ns": 46700223328964,
+      "finished_monotonic_ns": 46706595553503,
+      "error": null,
+      "run_path": "cpp/outage-seed-42-push-priority-1/run.json",
+      "metrics_path": "cpp/outage-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/outage-seed-42-push-priority-1/run.json",
+          "sha256": "c9246c73b57499520630d7197f62c21fc3ec166d3e74962910a407b8543d079e"
+        },
+        "outcomes.csv": {
+          "path": "cpp/outage-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "2e5a63861fa4ecf5d9242d16a4c0ac15dfa10a4a3ca176fbc185e2b40dde04a6"
+        },
+        "collector.prom": {
+          "path": "cpp/outage-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4523520
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.140762,
+        "producer_peak_rss_kib": 4908,
+        "collector_cpu_seconds": 0.785223,
+        "collector_peak_rss_kib": 4536,
+        "sink_cpu_seconds": 0.168444,
+        "sink_peak_rss_kib": 4080
+      }
+    },
+    {
+      "index": 21,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "push",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:29.264774+00:00",
+      "finished_utc": "2026-12-05T04:54:35.926256+00:00",
+      "started_monotonic_ns": 46706602884002,
+      "finished_monotonic_ns": 46713264365791,
+      "error": null,
+      "run_path": "go/outage-seed-42-push-priority-1/run.json",
+      "metrics_path": "go/outage-seed-42-push-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/outage-seed-42-push-priority-1/run.json",
+          "sha256": "7f04562f3a61b3b5a2f72cf71be463fca1cdba6f1cef3437466b57156d60b6ba"
+        },
+        "outcomes.csv": {
+          "path": "go/outage-seed-42-push-priority-1/outcomes.csv",
+          "sha256": "404e0068b2cc2a816a4105e55f2b6d6efab2316a527139d60f0b3463ab84a2eb"
+        },
+        "collector.prom": {
+          "path": "go/outage-seed-42-push-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4523520
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.365911,
+        "producer_peak_rss_kib": 12756,
+        "collector_cpu_seconds": 0.460905,
+        "collector_peak_rss_kib": 13004,
+        "sink_cpu_seconds": 0.368764,
+        "sink_peak_rss_kib": 12360
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/outage-seed-42-push-priority-1/gc/collector-839-gc.json",
+          "sha256": "e2af36a837b3290ed77a1076cf12d9e1b13b760eb7a628fbd36f215f102a3b21"
+        },
+        "producer": {
+          "path": "go/outage-seed-42-push-priority-1/gc/producer-848-gc.json",
+          "sha256": "dc5e1db1364a81c9fcbc9f5f3732d5de73f64c5a983abbc8d5dfcf8d6a708857"
+        },
+        "sink": {
+          "path": "go/outage-seed-42-push-priority-1/gc/sink-831-gc.json",
+          "sha256": "21c59b8dfdef6b39eceab6d5504c0fb0cfa83e940234327eea8f78c581d7db9f"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "impl": "cpp",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:35.933848+00:00",
+      "finished_utc": "2026-12-05T04:54:42.374542+00:00",
+      "started_monotonic_ns": 46713271960100,
+      "finished_monotonic_ns": 46719712652312,
+      "error": null,
+      "run_path": "cpp/outage-seed-42-credit-priority-1/run.json",
+      "metrics_path": "cpp/outage-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/outage-seed-42-credit-priority-1/run.json",
+          "sha256": "c81a479b30b0bbb6e6f30663c670ca9c3a9b5ac20394f10d8f35d14a2d8c99e8"
+        },
+        "outcomes.csv": {
+          "path": "cpp/outage-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "f8824fd776c06bf58f77829cef05b2a2ff8859765d71eab1dcbdb47175176157"
+        },
+        "collector.prom": {
+          "path": "cpp/outage-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4523520
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.167124,
+        "producer_peak_rss_kib": 4888,
+        "collector_cpu_seconds": 0.942106,
+        "collector_peak_rss_kib": 4564,
+        "sink_cpu_seconds": 0.201909,
+        "sink_peak_rss_kib": 4284
+      }
+    },
+    {
+      "index": 23,
+      "impl": "go",
+      "scenario": "outage",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:42.382434+00:00",
+      "finished_utc": "2026-12-05T04:54:49.173241+00:00",
+      "started_monotonic_ns": 46719720545593,
+      "finished_monotonic_ns": 46726511351135,
+      "error": null,
+      "run_path": "go/outage-seed-42-credit-priority-1/run.json",
+      "metrics_path": "go/outage-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/outage-seed-42-credit-priority-1/run.json",
+          "sha256": "66a710a97a18840edabad5ac0f62f34e03a90eadaffcfd361d76f952c6ca24d6"
+        },
+        "outcomes.csv": {
+          "path": "go/outage-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "f9e2882e22bd53bec5db19287d63b474251a98d48ea64558acaa8899b95f2986"
+        },
+        "collector.prom": {
+          "path": "go/outage-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 4523520
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.41952,
+        "producer_peak_rss_kib": 12808,
+        "collector_cpu_seconds": 0.55492,
+        "collector_peak_rss_kib": 12456,
+        "sink_cpu_seconds": 0.376661,
+        "sink_peak_rss_kib": 12176
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/outage-seed-42-credit-priority-1/gc/collector-910-gc.json",
+          "sha256": "5d5225df17c921ae6a9bd4b61789d1cd7d8fdb37454f3b9e3354244dea632d3b"
+        },
+        "producer": {
+          "path": "go/outage-seed-42-credit-priority-1/gc/producer-919-gc.json",
+          "sha256": "f7759b9e06fbdcdd2a284c568a77ad834d54836c2240384bb656fa0066d5e28f"
+        },
+        "sink": {
+          "path": "go/outage-seed-42-credit-priority-1/gc/sink-902-gc.json",
+          "sha256": "3c84c87fb9839d8dfc3dbe350c263a5e154ce11f71fa778d1ebb4a39ea9442e5"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "impl": "cpp",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:49.181351+00:00",
+      "finished_utc": "2026-12-05T04:54:55.854801+00:00",
+      "started_monotonic_ns": 46726519467652,
+      "finished_monotonic_ns": 46733192911229,
+      "error": null,
+      "run_path": "cpp/burst-seed-42-push-fifo-1/run.json",
+      "metrics_path": "cpp/burst-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/burst-seed-42-push-fifo-1/run.json",
+          "sha256": "3cb70c04dadfea4e0a7b82822b70bc95131343bdee7fc7d18e727420e5a3f903"
+        },
+        "outcomes.csv": {
+          "path": "cpp/burst-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "f6f594d73c3edbf30825c7276312ed9ee3eb2883bfa0c86ee30d7c34170d54b3"
+        },
+        "collector.prom": {
+          "path": "cpp/burst-seed-42-push-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5572096
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.183249,
+        "producer_peak_rss_kib": 5244,
+        "collector_cpu_seconds": 1.265346,
+        "collector_peak_rss_kib": 4428,
+        "sink_cpu_seconds": 0.234648,
+        "sink_peak_rss_kib": 4312
+      }
+    },
+    {
+      "index": 25,
+      "impl": "go",
+      "scenario": "burst",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:54:55.862388+00:00",
+      "finished_utc": "2026-12-05T04:55:02.796510+00:00",
+      "started_monotonic_ns": 46733200497279,
+      "finished_monotonic_ns": 46740134620793,
+      "error": null,
+      "run_path": "go/burst-seed-42-push-fifo-1/run.json",
+      "metrics_path": "go/burst-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/burst-seed-42-push-fifo-1/run.json",
+          "sha256": "6b8a4da71ef2c3d2df6258bc56436d7582ec0b5ec07c5a3303b040c5af7e1720"
+        },
+        "outcomes.csv": {
+          "path": "go/burst-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "7a93cc39b47bd6fc0fb38dabd4595d48d60defa7aa857525bfcd500b4024d65f"
+        },
+        "collector.prom": {
+          "path": "go/burst-seed-42-push-fifo-1/collector.prom",
+          "sha256": "86ebb00a2fcbbe6c4533d1d27acfdd5494ea31405d873bf9af1ddffff35ef93c"
+        }
+      },
+      "producer_summary": {
+        "generated": 701,
+        "completed": 701,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 5571840
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.489697,
+        "producer_peak_rss_kib": 12864,
+        "collector_cpu_seconds": 0.728411,
+        "collector_peak_rss_kib": 12340,
+        "sink_cpu_seconds": 0.526964,
+        "sink_peak_rss_kib": 12196
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/burst-seed-42-push-fifo-1/gc/collector-981-gc.json",
+          "sha256": "62e63e12b1b0c0725a3b55c41e940ec9b8b9146bbc6cf40852a15f72f2bd1466"
+        },
+        "producer": {
+          "path": "go/burst-seed-42-push-fifo-1/gc/producer-990-gc.json",
+          "sha256": "88b4871f44cbe2b1f1ca95b9b16623f23ec268eee2a5dac2227e1a13034d9959"
+        },
+        "sink": {
+          "path": "go/burst-seed-42-push-fifo-1/gc/sink-973-gc.json",
+          "sha256": "3181cda1c3854d5fc895c6dc656f56db7680e7204fa41fbb55acb2338363c7c4"
+        }
+      }
+    },
+    {
+      "index": 26,
+      "impl": "cpp",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:55:02.804244+00:00",
+      "finished_utc": "2026-12-05T04:55:09.154131+00:00",
+      "started_monotonic_ns": 46740142353910,
+      "finished_monotonic_ns": 46746492240003,
+      "error": null,
+      "run_path": "cpp/slow-seed-42-credit-priority-1/run.json",
+      "metrics_path": "cpp/slow-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/slow-seed-42-credit-priority-1/run.json",
+          "sha256": "2528e529d16ea27aaa17661b43da3106c73e433cad2de549ed1d76b9039d11d8"
+        },
+        "outcomes.csv": {
+          "path": "cpp/slow-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "2824b23be814acd9289cef3d3858a5bab86b8d06c2c276c9559b11af57f2469d"
+        },
+        "collector.prom": {
+          "path": "cpp/slow-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 3998976
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.19148,
+        "producer_peak_rss_kib": 4880,
+        "collector_cpu_seconds": 1.160864,
+        "collector_peak_rss_kib": 4684,
+        "sink_cpu_seconds": 0.239687,
+        "sink_peak_rss_kib": 4196
+      }
+    },
+    {
+      "index": 27,
+      "impl": "go",
+      "scenario": "slow",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:55:09.162431+00:00",
+      "finished_utc": "2026-12-05T04:55:15.650691+00:00",
+      "started_monotonic_ns": 46746500569090,
+      "finished_monotonic_ns": 46752988800622,
+      "error": null,
+      "run_path": "go/slow-seed-42-credit-priority-1/run.json",
+      "metrics_path": "go/slow-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/slow-seed-42-credit-priority-1/run.json",
+          "sha256": "dfbb595a92cdf606d7a2ce614444456671e32e979d878b8a0d18f6b651389d62"
+        },
+        "outcomes.csv": {
+          "path": "go/slow-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "159422677719e9c578b048faa065c64a5edae606548e9c8dd87c65e0e9e5dafa"
+        },
+        "collector.prom": {
+          "path": "go/slow-seed-42-credit-priority-1/collector.prom",
+          "sha256": "5f8ce77255462b93326e76fafca85a3ae3a8946d829c424143a5c65b79219ddb"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 3998976
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.38131,
+        "producer_peak_rss_kib": 12492,
+        "collector_cpu_seconds": 0.468532,
+        "collector_peak_rss_kib": 12760,
+        "sink_cpu_seconds": 0.322119,
+        "sink_peak_rss_kib": 12468
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/slow-seed-42-credit-priority-1/gc/collector-1053-gc.json",
+          "sha256": "6e62adb9191925c2e7bef426b24deb225db00fd12a8235cfb981ffae255b7595"
+        },
+        "producer": {
+          "path": "go/slow-seed-42-credit-priority-1/gc/producer-1061-gc.json",
+          "sha256": "e12af63bf4de2c59e117938bbbe7316b38814d3ed8de16fa910c15b9c94b0562"
+        },
+        "sink": {
+          "path": "go/slow-seed-42-credit-priority-1/gc/sink-1045-gc.json",
+          "sha256": "720706535e6dd1adaf0d86f4dad1ed356a4bcff407aac57d91d04e4d9b8e62d9"
+        }
+      }
+    },
+    {
+      "index": 28,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:55:15.659160+00:00",
+      "finished_utc": "2026-12-05T04:55:21.106745+00:00",
+      "started_monotonic_ns": 46752997283537,
+      "finished_monotonic_ns": 46758444856078,
+      "error": null,
+      "run_path": "cpp/steady-seed-42-push-fifo-1/run.json",
+      "metrics_path": "cpp/steady-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "b0ea02fd4b9a01630cfcd66b49dc6561229bfa0ef3eae88e35f87b35b62b961d"
+        },
+        "outcomes.csv": {
+          "path": "cpp/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "1cfe1c15ff5673762a073816c5d665a30dbe3207a7911f181bc80a90e3bd6dbb"
+        },
+        "collector.prom": {
+          "path": "cpp/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.218436,
+        "producer_peak_rss_kib": 4776,
+        "collector_cpu_seconds": 0.223746,
+        "collector_peak_rss_kib": 4376,
+        "sink_cpu_seconds": 0.217495,
+        "sink_peak_rss_kib": 4428
+      }
+    },
+    {
+      "index": 29,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "push",
+      "policy": "fifo",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:55:21.116091+00:00",
+      "finished_utc": "2026-12-05T04:55:26.787532+00:00",
+      "started_monotonic_ns": 46758454230770,
+      "finished_monotonic_ns": 46764125642471,
+      "error": null,
+      "run_path": "go/steady-seed-42-push-fifo-1/run.json",
+      "metrics_path": "go/steady-seed-42-push-fifo-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/steady-seed-42-push-fifo-1/run.json",
+          "sha256": "64b5d41510cd08e4f17a271b8d9e3bc58e1680bc62da5168ad908fe027112787"
+        },
+        "outcomes.csv": {
+          "path": "go/steady-seed-42-push-fifo-1/outcomes.csv",
+          "sha256": "06be1c0cb3df7db74c9a94de46c8c9240a3afcad5071bc529c61fdf53969f980"
+        },
+        "collector.prom": {
+          "path": "go/steady-seed-42-push-fifo-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.450609,
+        "producer_peak_rss_kib": 12536,
+        "collector_cpu_seconds": 0.454144,
+        "collector_peak_rss_kib": 13096,
+        "sink_cpu_seconds": 0.437262,
+        "sink_peak_rss_kib": 12376
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/steady-seed-42-push-fifo-1/gc/collector-1123-gc.json",
+          "sha256": "1b7bac70070d1d1d3a8489a30223acb965540f11be8a37b9ed13335af16f90d9"
+        },
+        "producer": {
+          "path": "go/steady-seed-42-push-fifo-1/gc/producer-1132-gc.json",
+          "sha256": "9aa8bcbe79b18e72836423480b30f308d5638287f07b0542272bf188cab50fc1"
+        },
+        "sink": {
+          "path": "go/steady-seed-42-push-fifo-1/gc/sink-1115-gc.json",
+          "sha256": "6698e41bf0d4a227b0824a84f1a649d40289bc25bbea10b003e139596334b56d"
+        }
+      }
+    },
+    {
+      "index": 30,
+      "impl": "cpp",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:55:26.795665+00:00",
+      "finished_utc": "2026-12-05T04:55:32.212096+00:00",
+      "started_monotonic_ns": 46764133775579,
+      "finished_monotonic_ns": 46769550205566,
+      "error": null,
+      "run_path": "cpp/steady-seed-42-credit-priority-1/run.json",
+      "metrics_path": "cpp/steady-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "cpp/steady-seed-42-credit-priority-1/run.json",
+          "sha256": "7b5c5b67317978e56b47300c5120bf341a45b8c8e86ff564ae67783908f25963"
+        },
+        "outcomes.csv": {
+          "path": "cpp/steady-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "07ac83bdf09cf0728a2d92e4e298cd5a6646b10733017cb51e1b805649fbddfb"
+        },
+        "collector.prom": {
+          "path": "cpp/steady-seed-42-credit-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.238247,
+        "producer_peak_rss_kib": 4960,
+        "collector_cpu_seconds": 0.253718,
+        "collector_peak_rss_kib": 4260,
+        "sink_cpu_seconds": 0.219618,
+        "sink_peak_rss_kib": 4316
+      }
+    },
+    {
+      "index": 31,
+      "impl": "go",
+      "scenario": "steady",
+      "admission": "credit",
+      "policy": "priority",
+      "seed": 42,
+      "repeat": 1,
+      "duration_ms": 5000,
+      "status": "completed",
+      "started_utc": "2026-12-05T04:55:32.220285+00:00",
+      "finished_utc": "2026-12-05T04:55:37.824769+00:00",
+      "started_monotonic_ns": 46769558396647,
+      "finished_monotonic_ns": 46775162879311,
+      "error": null,
+      "run_path": "go/steady-seed-42-credit-priority-1/run.json",
+      "metrics_path": "go/steady-seed-42-credit-priority-1/gc",
+      "artifacts": {
+        "run.json": {
+          "path": "go/steady-seed-42-credit-priority-1/run.json",
+          "sha256": "fd4f9d4a1a5fff8ff72ad35be845cc33897ae331044c361cac798cd8ebbee277"
+        },
+        "outcomes.csv": {
+          "path": "go/steady-seed-42-credit-priority-1/outcomes.csv",
+          "sha256": "f6909a7c4565df6aeaec440154b8e77c979fb8303dd542f1de327f421a84b55f"
+        },
+        "collector.prom": {
+          "path": "go/steady-seed-42-credit-priority-1/collector.prom",
+          "sha256": "823aeee30bd1ec97928bd2c803f1376d9a05c47399341c0d9bdc4599ea268b8f"
+        }
+      },
+      "producer_summary": {
+        "generated": 500,
+        "completed": 500,
+        "failed_unknown": 0,
+        "producer_drop": 0,
+        "sum_per_producer_peak_queued_bytes": 524288
+      },
+      "resources": {
+        "producer_cpu_seconds": 0.44132,
+        "producer_peak_rss_kib": 12708,
+        "collector_cpu_seconds": 0.425715,
+        "collector_peak_rss_kib": 12832,
+        "sink_cpu_seconds": 0.359419,
+        "sink_peak_rss_kib": 12064
+      },
+      "gc_sidecars": {
+        "collector": {
+          "path": "go/steady-seed-42-credit-priority-1/gc/collector-1193-gc.json",
+          "sha256": "5d902ab1da204a65b71886c2527651c1ccbefe7e1501fc0450f895be7deda83e"
+        },
+        "producer": {
+          "path": "go/steady-seed-42-credit-priority-1/gc/producer-1202-gc.json",
+          "sha256": "3b3c4a708058b32441c8dc46d619b2429b4266904a7347a3fbd7e3c13bcc669c"
+        },
+        "sink": {
+          "path": "go/steady-seed-42-credit-priority-1/gc/sink-1185-gc.json",
+          "sha256": "39c30d3e8d75932b5ddad35c1e94f726ecc10adcd6fb817a5db12eb17c9274ca"
+        }
+      }
+    }
+  ],
+  "tail": {
+    "status": "not_requested",
+    "jobs": []
+  }
+}

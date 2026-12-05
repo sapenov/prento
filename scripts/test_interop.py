@@ -157,6 +157,14 @@ class InteropValidationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'output|command'):
             self.validate()
 
+    def test_windows_drive_with_forward_slashes_is_portable(self):
+        case = self.case()
+        config = json.loads((case / 'run.json').read_text())
+        config['output'] = 'C:/original/results/cpp'
+        cmd = config['commands']['producer']
+        cmd[cmd.index('--output') + 1] = config['output'] + '/' + case.name + '/outcomes.csv'
+        interop.validate_commands(config, case)
+
     def test_extreme_fraction_cannot_contradict_class(self):
         case = self.case()
         conf = json.loads((case / 'run.json').read_text())

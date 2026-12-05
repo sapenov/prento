@@ -3,6 +3,7 @@
 **/__pycache__/
 /results/latest/
 /results/local-*/
+/results/local-comparison-latest.txt
 *.core
 /outcomes.csv
 /dist/

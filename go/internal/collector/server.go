@@ -12,6 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/sapenov/prento/go/internal/events"
 	"github.com/sapenov/prento/go/internal/wire"
 )
 
@@ -229,7 +230,11 @@ func (s *server) process(ctx context.Context, c net.Conn, h wire.Header, item It
 	if c.SetReadDeadline(time.Now().Add(s.cfg.Timeout)) != nil {
 		return false, false
 	}
-	if _, err := io.ReadFull(c, body); err != nil || wire.Checksum(body) != h.Hash {
+	if _, err := io.ReadFull(c, body); err != nil {
+		return false, false
+	}
+	events.From(ctx).Mark(h.ID, "received", "")
+	if wire.Checksum(body) != h.Hash {
 		return false, false
 	}
 	beginCtx, cancel := context.WithTimeout(ctx, s.cfg.Timeout)

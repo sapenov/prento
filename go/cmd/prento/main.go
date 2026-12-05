@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -11,6 +12,8 @@ import (
 
 	"github.com/sapenov/prento/go/internal/collector"
 	"github.com/sapenov/prento/go/internal/config"
+	"github.com/sapenov/prento/go/internal/events"
+	"github.com/sapenov/prento/go/internal/metrics"
 	"github.com/sapenov/prento/go/internal/producer"
 	"github.com/sapenov/prento/go/internal/sink"
 )
@@ -113,13 +116,24 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	args := os.Args[1:]
-	execute := func() error { return run(ctx, args) }
+	label := "prento"
+	if len(args) > 0 {
+		label = args[0]
+	}
+	execute := func() error {
+		var recorder *events.Recorder
+		if label == "producer" || label == "collector" || label == "sink" {
+			var err error
+			recorder, err = events.Start(os.Getenv("PRENTO_EVENTS_DIR"), label)
+			if err != nil {
+				return err
+			}
+		}
+		workErr := metrics.Capture(os.Getenv("PRENTO_METRICS_DIR"), label, func() error { return run(events.WithRecorder(ctx, recorder), args) })
+		return errors.Join(workErr, recorder.Close())
+	}
 	var err error
 	if dir := os.Getenv("PRENTO_PROFILE_DIR"); dir != "" {
-		label := "prento"
-		if len(args) > 0 {
-			label = args[0]
-		}
 		err = captureProfiles(dir, label, execute)
 	} else {
 		err = execute()
