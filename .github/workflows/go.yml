@@ -1,0 +1,81 @@
+name: go-checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Install Go
+        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - name: Build and run Go and real-process tests
+        run: make go-build go-test
+      - name: Vet
+        working-directory: go
+        run: go vet ./...
+      - name: Race, leak, fuzz and mutation checks
+        run: make go-race go-leak go-fuzz-smoke go-mutation
+      - name: Cross-language fixtures and workload checks
+        run: make go-wire-interop go-mt-interop go-workload-parity
+      - name: Test opt-in cross-language event tracing
+        run: |
+          cmake -S . -B build-cpp-default -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-cpp-default
+          cmake -S . -B build-cpp-events -G Ninja -DCMAKE_BUILD_TYPE=Release -DPRENTO_EVENT_TRACING=ON
+          cmake --build build-cpp-events
+          c++ -std=c++20 -O2 -pthread -Iinclude tests/fixtures/events_fixture.cpp -o build-cpp-events/events-fixture
+          PRENTO_CPP_BINARY="$PWD/build-cpp-default/prento" PRENTO_CPP_EVENTS_BINARY="$PWD/build-cpp-events/prento" PRENTO_CPP_EVENTS_FIXTURE="$PWD/build-cpp-events/events-fixture" PRENTO_GO_BINARY="$PWD/build/prento-go" python3 -m unittest tests.test_events -v
+      - name: Test comparison and evidence tooling
+        run: PRENTO_CPP_MT_FIXTURE="$PWD/build/mt-fixture" python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Check Docker availability
+        id: docker
+        shell: bash
+        run: |
+          if docker info >/dev/null 2>&1; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'available=false' >> "$GITHUB_OUTPUT"
+            echo 'Docker unavailable: container builds and quick comparison were not run.'
+          fi
+      - name: Build Go images for amd64 and arm64
+        if: steps.docker.outputs.available == 'true'
+        run: |
+          docker buildx build --platform linux/amd64 --load -f go/Dockerfile -t prento-go-ci:amd64 .
+          docker buildx build --platform linux/arm64 --load -f go/Dockerfile -t prento-go-ci:arm64 .
+      - name: Run quick comparison as a functional smoke test
+        if: steps.docker.outputs.available == 'true'
+        shell: bash
+        run: |
+          # This checks runner integration against the default C++ build;
+          # quick timings are functional smoke, not performance evidence.
+          docker build -f compare/Dockerfile.runner -t prento-runner:ci .
+          image_id="$(docker image inspect --format '{{.Id}}' prento-runner:ci)"
+          docker run --rm --cpus 4 --memory 1g --memory-swap 1g --pids-limit 512 \
+            -e GOMEMLIMIT=921MiB -e PRENTO_RUNNER_IMAGE="$image_id" \
+            --mount "type=bind,source=$PWD,target=/src" -w /src prento-runner:ci sh -euxc '
+              cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+              cmake --build build-cmake
+              make go-build build/prento-usage
+              make compare-quick COMPARE_OUTPUT=results/local-ci-quick
+              make report COMPARE_INPUT=results/local-ci-quick REPORT_OUTPUT=results/local-ci-quick-report
+            '
+      - name: Retain quick comparison artifacts
+        if: always() && steps.docker.outputs.available == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: go-quick-smoke
+          path: |
+            results/local-ci-quick
+            results/local-ci-quick-report
+          if-no-files-found: ignore
